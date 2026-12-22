@@ -4,6 +4,8 @@
 >
 > **真实状态声明**：Phase 1 只完成了文档/结构校验，尚无业务代码、数据库实例或实板测试。下文 **T- 编号是待执行的验收用例**，不是已通过的结果。Phase 2 起每项要记录日期、环境/commit、命令/步骤、观察、结论和证据（日志/命令号/截图）；标为“未执行”不可写成“通过”。
 
+> **Phase 5 进展注记（2026-12-22）**：Flutter 移动端已实现于 `mobile_code/`，本轮实际通过 `dart format` 检查、`flutter analyze`（0 issue）、26/26 unit/widget 测试与 Android debug APK 构建。**没有 Android 真机/模拟器、真实后端/EMQX 的 UI 端到端、无障碍实屏或大历史性能测试**，因此不能把本轮结果写成 T-WS-09…12 或 T-REST-11/12 等用例全部通过；实际证据与未验边界见 [PHASE5_VERIFICATION.md](PHASE5_VERIFICATION.md)。另：第 55 行摘要引用的 `T-UI-01…12` 在正文没有逐条定义，属于待补的测试编号。
+
 ## 1. 已完成的 Phase 1 静态检查（可复查）
 
 | 检查 | 方法 / 证据 | 结果 / 边界 |

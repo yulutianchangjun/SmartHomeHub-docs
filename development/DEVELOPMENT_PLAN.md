@@ -5,6 +5,8 @@
 
 > **执行状态更新（2026-12-22 14:00）：Phase 4 自动化软件范围已交付**：后端规则 CRUD/校验、DEVICE 快照 outbox/版本、BACKEND 评估（迟滞/冷却/优先级）与操作日志已在真实本地 TimescaleDB/EMQX 上用模拟设备通过 59/59 + 26/26 自动检查和 19 个单测；固件自动化逻辑通过 45/45 host 测试、ESP32 编译与 26 条载荷 schema 校验。**没有真机烧录、串口、NVS 掉电或真实传感器触发证据**；真机验收项未完成。实际实现与未验边界见 [PHASE4_VERIFICATION.md](PHASE4_VERIFICATION.md)。下方 §6 及 TEST_PLAN §6.4 中与最终 v1.0 schema 不一致的早期草案字段（多条件、time window、maxTriggeredPerMinute、60 条上限等）为计划时点文字，按 v1.0 AUTOMATION_PROTOCOL/schema 实现。
 
+> **执行状态更新（2026-12-22 19:10）：Phase 5 Flutter 移动端软件范围已完成可做验证**：`mobile_code` 建立 Flutter Android 工程，登录/安全会话、设备总览、环境实时/历史、控制、自动化规则与日志、设置及 ADMIN 操作日志均已实现；`flutter analyze --no-pub` 无 issue，`flutter test --no-pub` **26/26** 通过，`flutter build apk --debug --no-pub` 成功产出 174,727,489 B 的 `app-debug.apk`。**没有 Android 真机/模拟器，也没有真实后端/Broker 的 UI 端到端**，真机、无障碍实屏与 TEST_PLAN T-WS-09…12 全量未当作已通过；实际证据、构建排障与未验边界见 [PHASE5_VERIFICATION.md](PHASE5_VERIFICATION.md)。下方 §7 保留为计划原文；`desktop_code` / Phase 6 仍未开始。
+
 ## 1. 推进原则（硬约束）
 
 - 严格按阶段增量开发，**不一次性生成整个项目/大量空壳模块**；每个阶段可独立构建、测试并修复，完成后输出变更清单、测试结果、遗留问题。

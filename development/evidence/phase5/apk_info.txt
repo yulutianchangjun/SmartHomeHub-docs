@@ -1,0 +1,6 @@
+generatedAt=2026-12-22T19:11:31.1933196+08:00
+apk=E:\Demo\school_demo\graduation_thesis\mobile_code\build\app\outputs\flutter-apk\app-debug.apk
+bytes=174727489
+sha256=2A1F2E1851372BB0A1F0FB8E8E0083FC2405441B42488F0559066DEBD1AF8BF4
+sha1=458a7db070ff7675435eed774d6e6e38bd338648
+build=flutter build apk --debug --no-pub (exit 0)

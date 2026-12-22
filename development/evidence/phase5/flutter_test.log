@@ -1,0 +1,29 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart
+00:00 +0: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +1: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +2: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +3: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +4: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +5: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +6: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +7: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +8: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +9: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +10: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +11: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +12: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +13: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +14: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +15: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +16: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +17: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +18: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +19: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +20: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:00 +21: E:/Demo/school_demo/graduation_thesis/mobile_code/test/app_shell_smoke_test.dart: signed-in app shell renders every primary destination
+00:01 +22: E:/Demo/school_demo/graduation_thesis/mobile_code/test/widget_test.dart: boots to the login page when no saved session exists
+00:01 +23: E:/Demo/school_demo/graduation_thesis/mobile_code/test/widget_test.dart: login form validates an unsupported server scheme locally
+00:01 +24: E:/Demo/school_demo/graduation_thesis/mobile_code/test/widget_test.dart: login form asks for credentials when they are empty
+00:01 +25: E:/Demo/school_demo/graduation_thesis/mobile_code/test/widget_test.dart: an expired cached session shows the re-login notice
+00:02 +26: All tests passed!
