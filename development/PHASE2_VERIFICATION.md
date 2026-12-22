@@ -2,6 +2,7 @@
 
 > 记录：2026-12-22 01:32（Asia/Shanghai）。对应 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) 的 Phase 2 与 [PHASE2_KICKOFF.md](PHASE2_KICKOFF.md) 的范围。
 > **边界**：本页记录实际执行过的检查。无真板连接时，固件/硬件相关项只能记为“未验/阻塞”，编译成功或主机单测不等于真板通过。
+> **时点说明（Phase 3 启动前准备，2026-12-22 12:28 起）**：§2 中的 `smart-env-hub-dev-*` 容器和 18080 端口是本页当时的运行态；现在已经迁移到 `E:\DevTools\Docker` 的共享 `postgresql`/`emqx` 与默认 8080，`local`/`prod` profile 亦已加入。最新状态见 [PHASE3_PREPARATION.md](PHASE3_PREPARATION.md)，本页保留为 Phase 2 实测历史。
 
 ## 1. 结论摘要
 

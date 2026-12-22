@@ -1,6 +1,6 @@
 # Smart Environment Hub · 智能环境感知与设备联动控制系统 · 文档索引
 
-> 版本：v1.2（Phase 0 / Phase 1 交付；Phase 2 第一垂直切片：软件通过、真机未验）
+> 版本：v1.3（Phase 0–2 交付；Phase 3 启动前准备完成，Phase 3 业务未开始）
 > 硬件对象：一块基于 ESP32-WROOM-32 的智能环境监测与控制开发板（`esp32-main`）
 > 业务范围：环境监测、远程控制、设备状态、自动化规则（设备本地 / 后端）、告警记录
 
@@ -10,6 +10,7 @@
 - **Phase 1（架构与协议设计）已完成**，即本索引列出的设计文档、JSON Schema 与数据库 DDL。
 - **Phase 2 已获用户确认开始（2026-12-22）**，实际进度、证据与未验边界以 [PHASE2_VERIFICATION.md](development/PHASE2_VERIFICATION.md) 为准；范围与采用的默认见 [PHASE2_KICKOFF.md](development/PHASE2_KICKOFF.md)。当前 `backend_code` 已有 Spring Boot 多模块后端，`hardware_code` 已有 ESP32 固件源码（构建/配置见 [hardware_code/README.md](../hardware_code/README.md)）；`mobile_code`、`desktop_code` 仍无业务代码。
 - Phase 2 的第一个垂直切片只做 `fan.setPower`。后端已在真实本地 TimescaleDB/EMQX 上用模拟设备走通；固件已通过 PlatformIO 交叉编译（`pio run -e esp32dev`）、15/15 主机协议测试和 schema 载荷校验。**没有真机烧录、串口、WiFi/SNTP/MQTT 实连或真板风扇动作证据，未确认的 GPIO12/14 不驱动**。其他业务命令、自动化规则、移动端、桌面端尚未开始；不能把设计文档当作已实现事实。
+- **Phase 3 启动前准备（2026-12-22）已完成**：本地基础设施迁到 `E:\DevTools\Docker` 共享 PostgreSQL/TimescaleDB 与 EMQX；后端新增 `local`/`prod` profile，本地默认启用 Swagger UI（Bearer Authorize）与 Druid SQL 监控（`prod` 不注册）；`hardware_code` 按 `xxx.h`/`xxx.cpp` 拆分模块。实际验证与边界见 [PHASE3_PREPARATION.md](development/PHASE3_PREPARATION.md)。Phase 3 环境监测业务尚未开始。
 
 ## 2. 文档权威性与冲突处理
 
@@ -73,6 +74,7 @@
 | [development/TEST_PLAN.md](development/TEST_PLAN.md) | 测试分层、关键用例、联调矩阵、验收标准 |
 | [development/PHASE2_KICKOFF.md](development/PHASE2_KICKOFF.md) | Phase 2 开工范围、实际采用的默认决定、证据落点 |
 | [development/PHASE2_VERIFICATION.md](development/PHASE2_VERIFICATION.md) | Phase 2 实际验证结果、失败修复、证据 JSON 与未验边界 |
+| [development/PHASE3_PREPARATION.md](development/PHASE3_PREPARATION.md) | Phase 3 启动前准备：共享环境迁移、local/prod profile、Swagger/Druid、固件结构重构与验证 |
 
 ## 4. 快速约定（所有文档共同遵守）
 

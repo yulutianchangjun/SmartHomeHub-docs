@@ -2,6 +2,8 @@
 
 > 依据：[下载环境约束.md](../下载环境约束.md)、[init_project_doc.md](../init_project_doc.md)、[PROJECT_AUDIT.md](../PROJECT_AUDIT.md) 第 8 节。
 > **Phase 1 只做基线文档，没有安装、升级、移动任何开发工具或服务。** 本文中的 Compose 文件、端口、镜像标签都是 Phase 2 的实施计划，不代表已创建或已验证。
+>
+> **Phase 3 启动前变更（2026-12-22）**：本地共享基础设施已统一迁到 `E:\DevTools\Docker\postgresql` 与 `...\emqx`（各自独立 Compose，容器名 `postgresql`/`emqx`）；仓库根 `docker-compose.yml` 仅用于部署，不是本地开发入口。后端默认 `local` profile、端口 8080，部署用 `prod` profile；详细现状与验证以 [PHASE3_PREPARATION.md](PHASE3_PREPARATION.md) 为准。下文“项目根 Compose 必须用于本地”等描述是 Phase 1/2 的历史计划，已被本段取代。
 
 ## 1. 执行原则（硬约束）
 
