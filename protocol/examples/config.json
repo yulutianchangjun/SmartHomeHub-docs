@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "30000000-0000-4000-8000-000000000003",
+  "timestamp": 1797865795000,
+  "source": "backend",
+  "type": "config",
+  "data": {
+    "configVersion": 3,
+    "telemetryIntervalMs": 10000,
+    "heartbeatIntervalMs": 30000
+  }
+}

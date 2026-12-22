@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "24000000-0000-4000-8000-000000000005",
+  "correlationId": "31000000-0000-4000-8000-000000000004",
+  "timestamp": 1797865796100,
+  "source": "esp32",
+  "type": "event",
+  "data": {
+    "eventType": "automation_applied",
+    "severity": "INFO",
+    "automationVersion": 4,
+    "success": true
+  }
+}

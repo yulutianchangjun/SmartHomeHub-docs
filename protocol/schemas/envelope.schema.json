@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/envelope.schema.json",
+  "title": "SmartEnvHub MQTT envelope v1.0",
+  "description": "Common MQTT JSON envelope. Every concrete message schema composes this schema and narrows type/source/data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "messageId", "timestamp", "source", "type", "data"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "messageId": { "$ref": "#/$defs/messageId" },
+    "correlationId": { "$ref": "#/$defs/messageId" },
+    "timestamp": { "$ref": "#/$defs/epochMillis" },
+    "source": { "enum": ["backend", "esp32"] },
+    "type": {
+      "enum": [
+        "command",
+        "command_ack",
+        "command_result",
+        "telemetry",
+        "state",
+        "event",
+        "availability",
+        "config",
+        "automation"
+      ]
+    },
+    "data": { "type": "object" }
+  },
+  "$defs": {
+    "messageId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{8,64}$",
+      "description": "Unique per MQTT message. Backend uses lowercase UUID v4; device may use bootNonce-sequence."
+    },
+    "epochMillis": {
+      "type": "integer",
+      "minimum": 946684800000,
+      "description": "UTC Unix epoch milliseconds. 946684800000 = 2000-01-01T00:00:00Z."
+    },
+    "errorCode": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{2,63}$",
+      "description": "Stable code from protocol/ERROR_CODES.md; never parse human-readable message text."
+    },
+    "payloadError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "$ref": "#/$defs/errorCode" },
+        "message": { "type": "string", "minLength": 1, "maxLength": 256 }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/availability.schema.json",
+  "title": "SmartEnvHub MQTT availability v1.0",
+  "description": "Device -> backend birth/graceful-offline message. Broker LWT carries the same data with online=false and reason=lwt. Every CONNECT must register a freshly generated LWT envelope (new messageId).",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "source": { "const": "esp32" },
+        "type": { "const": "availability" },
+        "data": { "$ref": "#/$defs/availabilityData" }
+      }
+    }
+  ],
+  "$defs": {
+    "availabilityData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["online"],
+      "properties": {
+        "online": { "type": "boolean" },
+        "reason": { "enum": ["boot", "reconnect", "shutdown", "lwt"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "online": { "const": true } }, "required": ["online"] },
+          "then": { "properties": { "reason": { "enum": ["boot", "reconnect"] } } }
+        },
+        {
+          "if": { "properties": { "online": { "const": false } }, "required": ["online"] },
+          "then": { "properties": { "reason": { "enum": ["shutdown", "lwt"] } } }
+        }
+      ]
+    }
+  }
+}

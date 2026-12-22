@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/event.schema.json",
+  "title": "SmartEnvHub MQTT event v1.0",
+  "description": "Device -> backend non-telemetry incident/status event. data.eventType is the discriminator.",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "source": { "const": "esp32" },
+        "type": { "const": "event" },
+        "data": { "$ref": "#/$defs/eventData" }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "data": { "properties": { "eventType": { "enum": ["config_applied", "automation_applied"] } }, "required": ["eventType"] }
+        }
+      },
+      "then": { "required": ["correlationId"], "description": "correlationId must equal the applied config/automation envelope.messageId." }
+    }
+  ],
+  "$defs": {
+    "severity": { "enum": ["INFO", "WARN", "ERROR"] },
+    "errorValue": {
+      "anyOf": [
+        { "$ref": "envelope.schema.json#/$defs/payloadError" },
+        { "type": "null" }
+      ]
+    },
+    "deviceBoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventType", "severity", "bootId", "firmwareVersion"],
+      "properties": {
+        "eventType": { "const": "device_boot" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "bootId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{8,64}$" },
+        "firmwareVersion": { "type": "string", "minLength": 1, "maxLength": 32 }
+      }
+    },
+    "heartbeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventType", "severity", "uptimeMs"],
+      "properties": {
+        "eventType": { "const": "heartbeat" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "uptimeMs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "buttonPressed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventType", "severity", "button"],
+      "properties": {
+        "eventType": { "const": "button_pressed" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "button": { "enum": ["mode", "up", "down"] }
+      }
+    },
+    "configApplied": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventType", "severity", "configVersion", "success"],
+      "properties": {
+        "eventType": { "const": "config_applied" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "configVersion": { "type": "integer", "minimum": 1 },
+        "success": { "type": "boolean" },
+        "error": { "$ref": "#/$defs/errorValue" }
+      },
+      "if": { "properties": { "success": { "const": false } }, "required": ["success"] },
+      "then": { "required": ["error"], "properties": { "error": { "$ref": "envelope.schema.json#/$defs/payloadError" } } },
+      "else": { "properties": { "error": { "type": "null" } } }
+    },
+    "automationApplied": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventType", "severity", "automationVersion", "success"],
+      "properties": {
+        "eventType": { "const": "automation_applied" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "automationVersion": { "type": "integer", "minimum": 0 },
+        "success": { "type": "boolean" },
+        "error": { "$ref": "#/$defs/errorValue" }
+      },
+      "if": { "properties": { "success": { "const": false } }, "required": ["success"] },
+      "then": { "required": ["error"], "properties": { "error": { "$ref": "envelope.schema.json#/$defs/payloadError" } } },
+      "else": { "properties": { "error": { "type": "null" } } }
+    },
+    "automationExecuted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventType", "severity", "ruleId", "ruleVersion", "edge", "success"],
+      "properties": {
+        "eventType": { "const": "automation_executed" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "ruleId": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+        "ruleVersion": { "type": "integer", "minimum": 1 },
+        "edge": { "enum": ["activated", "deactivated"] },
+        "success": { "type": "boolean" },
+        "error": { "$ref": "#/$defs/errorValue" }
+      },
+      "if": { "properties": { "success": { "const": false } }, "required": ["success"] },
+      "then": { "required": ["error"], "properties": { "error": { "$ref": "envelope.schema.json#/$defs/payloadError" } } },
+      "else": { "properties": { "error": { "type": "null" } } }
+    },
+    "sensorFault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventType", "severity", "metric"],
+      "properties": {
+        "eventType": { "const": "sensor_fault" },
+        "severity": { "$ref": "#/$defs/severity" },
+        "metric": { "enum": ["temperature", "humidity", "pressure", "illuminance", "presence"] },
+        "code": { "$ref": "envelope.schema.json#/$defs/errorCode" },
+        "message": { "type": "string", "minLength": 1, "maxLength": 256 }
+      }
+    },
+    "eventData": {
+      "oneOf": [
+        { "$ref": "#/$defs/deviceBoot" },
+        { "$ref": "#/$defs/heartbeat" },
+        { "$ref": "#/$defs/buttonPressed" },
+        { "$ref": "#/$defs/configApplied" },
+        { "$ref": "#/$defs/automationApplied" },
+        { "$ref": "#/$defs/automationExecuted" },
+        { "$ref": "#/$defs/sensorFault" }
+      ]
+    }
+  }
+}

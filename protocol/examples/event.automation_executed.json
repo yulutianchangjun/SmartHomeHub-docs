@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "24000000-0000-4000-8000-000000000006",
+  "timestamp": 1797865850000,
+  "source": "esp32",
+  "type": "event",
+  "data": {
+    "eventType": "automation_executed",
+    "severity": "INFO",
+    "ruleId": "a0000000-0000-4000-8000-000000000001",
+    "ruleVersion": 2,
+    "edge": "activated",
+    "success": true
+  }
+}

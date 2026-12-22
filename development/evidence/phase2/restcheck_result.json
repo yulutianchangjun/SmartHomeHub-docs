@@ -1,0 +1,217 @@
+[
+  {
+    "name": "health public",
+    "pass": true,
+    "detail": "{'success': True, 'code': 'SUCCESS', 'message': 'OK', 'data': {'status': 'UP', 'components': {'database': 'UP', 'mqtt': 'CONNECTED'}, 'outboxPending': 0, 'timestamp': '2026-12-21T17:15:55.743Z'}, 'timestamp': '2026-12-21"
+  },
+  {
+    "name": "health includes DB/MQTT/outbox",
+    "pass": true,
+    "detail": "{'database': 'UP', 'mqtt': 'CONNECTED'}"
+  },
+  {
+    "name": "health envelope has requestId",
+    "pass": true,
+    "detail": "a77b43b6-e5f2-4a40-a421-eeaa8cf8909e"
+  },
+  {
+    "name": "login returns accessToken/tokenType/expiresAt/user",
+    "pass": true,
+    "detail": "['accessToken', 'tokenType', 'expiresAt', 'user']"
+  },
+  {
+    "name": "auth/me reflects admin",
+    "pass": true,
+    "detail": "admin"
+  },
+  {
+    "name": "unknown login same invalid creds",
+    "pass": true,
+    "detail": "AUTH_INVALID_CREDENTIALS"
+  },
+  {
+    "name": "login missing password -> 400 validation",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "devices list",
+    "pass": true,
+    "detail": "1"
+  },
+  {
+    "name": "device summary fields present",
+    "pass": true,
+    "detail": "['appliedVersion', 'automationAppliedVersion', 'automationVersion', 'availability', 'availabilityChangedAt', 'configVersion', 'deviceId', 'firmwareVersion', 'lastSeenAt', 'model', 'name', 'online', 'stateReportedAt', 'updatedAt']"
+  },
+  {
+    "name": "device name is proper Chinese text",
+    "pass": true,
+    "detail": "'实验室环境感知与控制终端'"
+  },
+  {
+    "name": "device view includes state/config/capabilities",
+    "pass": true,
+    "detail": "['deviceId', 'name', 'model', 'firmwareVersion', 'availability', 'online', 'lastSeenAt', 'availabilityChangedAt', 'configVersion', 'appliedVersion', 'automationVersion', 'automationAppliedVersion', 'stateReportedAt', 'updatedAt', 'state', 'stateReceivedAt', 'stateLastMessageId', 'config', 'capabilities']"
+  },
+  {
+    "name": "unknown device GET -> 404 DEVICE_NOT_FOUND",
+    "pass": true,
+    "detail": "404 DEVICE_NOT_FOUND"
+  },
+  {
+    "name": "unknown route -> 404 ENVELOPE",
+    "pass": true,
+    "detail": "404 ENDPOINT_NOT_FOUND"
+  },
+  {
+    "name": "7 capabilities seeded and returned",
+    "pass": true,
+    "detail": "[('ambient_light', 'setBrightness'), ('ambient_light', 'setColor'), ('ambient_light', 'setPower'), ('buzzer', 'setPower'), ('device', 'setMode'), ('display', 'setPower'), ('fan', 'setPower')]"
+  },
+  {
+    "name": "fan setPower schema requires boolean value",
+    "pass": true,
+    "detail": "{'type': 'object', 'required': ['value'], 'properties': {'value': {'type': 'boolean'}}, 'additionalProperties': False}"
+  },
+  {
+    "name": "config DTO current",
+    "pass": true,
+    "detail": "{'deviceId': 'esp32-main', 'configVersion': 2, 'appliedVersion': 2, 'telemetryIntervalMs': 10000, 'heartbeatIntervalMs': 30000, 'updatedAt': '2026-12-21T17:03:32.836Z'}"
+  },
+  {
+    "name": "config PUT missing expectedVersion -> 400",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "config PUT unknown field -> 400",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "config PUT out-of-range -> 400",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "config PUT stale expectedVersion -> 409 CONFIG_VERSION_CONFLICT",
+    "pass": true,
+    "detail": "409 CONFIG_VERSION_CONFLICT"
+  },
+  {
+    "name": "config conflict did not change version",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "latest telemetry has five valid metrics",
+    "pass": true,
+    "detail": "['humidity', 'illuminance', 'presence', 'pressure', 'temperature']"
+  },
+  {
+    "name": "invalid humidity reading did not leak into latest",
+    "pass": true,
+    "detail": "(48.2, 23.3)"
+  },
+  {
+    "name": "latest presence is boolean true",
+    "pass": true,
+    "detail": "{'deviceId': 'esp32-main', 'metric': 'presence', 'value': True, 'unit': 'boolean', 'recordedAt': '2026-12-21T17:02:43.877Z', 'receivedAt': '2026-12-21T17:02:43.891Z'}"
+  },
+  {
+    "name": "latest telemetry ordering by metric",
+    "pass": true,
+    "detail": "['humidity', 'illuminance', 'presence', 'pressure', 'temperature']"
+  },
+  {
+    "name": "history raw returns ascending points",
+    "pass": true,
+    "detail": "n=6"
+  },
+  {
+    "name": "history 1m aggregation has avg/min/max/count",
+    "pass": true,
+    "detail": "{'bucketStart': '2026-12-21T16:57:00.000Z', 'avg': 23.4, 'min': 23.4, 'max': 23.4, 'count': 1}"
+  },
+  {
+    "name": "history 1h aggregation",
+    "pass": true,
+    "detail": "2"
+  },
+  {
+    "name": "invalid telemetry metric -> 400",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "invalid interval -> 400",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "raw window > 2h rejected not truncated",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "1m window > 24h rejected",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "bad from -> 400 with field error",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "events paging metadata",
+    "pass": true,
+    "detail": "{'page': 1, 'size': 1, 'total': 2, 'totalPages': 2}"
+  },
+  {
+    "name": "event item fields",
+    "pass": true,
+    "detail": "['data', 'deviceId', 'eventId', 'eventType', 'messageId', 'occurredAt', 'receivedAt', 'severity']"
+  },
+  {
+    "name": "eventType filter",
+    "pass": true,
+    "detail": "1"
+  },
+  {
+    "name": "severity filter returns valid empty page",
+    "pass": true,
+    "detail": "{'items': [], 'page': 1, 'size': 20, 'total': 0, 'totalPages': 0}"
+  },
+  {
+    "name": "events page=0 -> 400",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "events size=101 -> 400",
+    "pass": true,
+    "detail": "400 VALIDATION_ERROR"
+  },
+  {
+    "name": "commands history paged",
+    "pass": true,
+    "detail": "(2, 10)"
+  },
+  {
+    "name": "command DTO contains full timeline fields",
+    "pass": true,
+    "detail": "['ackedAt', 'action', 'automationRuleId', 'commandId', 'component', 'createdAt', 'deviceId', 'errorCode', 'errorMessage', 'executingAt', 'expiresAt', 'finishedAt', 'params', 'publishedAt', 'requestedBy', 'result', 'source', 'status', 'timeoutMs']"
+  },
+  {
+    "name": "commands sorted newest-first",
+    "pass": true,
+    "detail": "('2026-12-21T17:14:43.240Z', '2026-12-21T17:14:41.600Z')"
+  },
+  {
+    "name": "commands status filter exists and only SUCCEEDED",
+    "pass": true,
+    "detail": "4"
+  }
+]

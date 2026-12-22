@@ -1,0 +1,40 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 1 tests
+Platform Manager: Installing native
+Downloading 0% 10%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Platform Manager: native@1.2.1 has been installed!
+
+Processing test_protocol in host environment
+--------------------------------------------------------------------------------
+Building...
+Library Manager: Installing bblanchon/ArduinoJson @ 7.4.3
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: ArduinoJson@7.4.3 has been installed!
+Library Manager: Installing throwtheswitch/Unity @ ^2.6.1
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Unity@2.6.1 has been installed!
+Testing...
+test\test_protocol\test_main.cpp:676: test_topics_and_uuid_helpers	[PASSED]
+test\test_protocol\test_main.cpp:677: test_full_default_state_snapshot	[PASSED]
+test\test_protocol\test_main.cpp:678: test_availability_lwt_and_online_snapshots	[PASSED]
+test\test_protocol\test_main.cpp:679: test_ack_accepted_and_rejected_shapes	[PASSED]
+test\test_protocol\test_main.cpp:680: test_result_success_failure_and_event_shapes	[PASSED]
+test\test_protocol\test_main.cpp:681: test_valid_fan_commands_and_expiry_boundary	[PASSED]
+test\test_protocol\test_main.cpp:682: test_other_or_malformed_commands	[PASSED]
+test\test_protocol\test_main.cpp:683: test_handler_ack_then_result_then_full_state	[PASSED]
+test\test_protocol\test_main.cpp:684: test_success_with_unchanged_power_still_sends_state	[PASSED]
+test\test_protocol\test_main.cpp:685: test_duplicate_message_id_replays_cached_replies_without_execution	[PASSED]
+test\test_protocol\test_main.cpp:686: test_same_command_id_new_message_id_after_success_replays	[PASSED]
+test\test_protocol\test_main.cpp:687: test_rejections_change_nothing_and_use_expected_codes	[PASSED]
+test\test_protocol\test_main.cpp:688: test_gpio_failure_keeps_state_and_reports_failure	[PASSED]
+test\test_protocol\test_main.cpp:689: test_abort_pending_prevents_execution_and_allows_fresh_retry	[PASSED]
+test\test_protocol\test_main.cpp:690: test_recent_cache_is_bounded_to_32	[PASSED]
+---------------- host:test_protocol [PASSED] Took 16.25 seconds ----------------
+
+=================================== SUMMARY ===================================
+Environment    Test           Status    Duration
+-------------  -------------  --------  ------------
+host           test_protocol  PASSED    00:00:16.246
+================= 15 test cases: 15 succeeded in 00:00:16.246 =================

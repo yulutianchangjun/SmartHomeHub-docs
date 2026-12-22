@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "21000000-0000-4000-8000-000000000002",
+  "timestamp": 1797865820000,
+  "source": "esp32",
+  "type": "telemetry",
+  "data": {
+    "temperature": { "value": 23.3, "unit": "celsius", "valid": true },
+    "humidity": { "unit": "percent", "valid": false }
+  }
+}

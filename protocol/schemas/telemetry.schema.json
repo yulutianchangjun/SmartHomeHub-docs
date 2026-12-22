@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/telemetry.schema.json",
+  "title": "SmartEnvHub MQTT telemetry v1.0",
+  "description": "Device -> backend environmental sample. data maps metric name directly to a reading object. A failed sensor may still publish valid=false; such a reading must not feed automation.",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "source": { "const": "esp32" },
+        "type": { "const": "telemetry" },
+        "data": { "$ref": "#/$defs/telemetryData" }
+      }
+    }
+  ],
+  "$defs": {
+    "temperatureReading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit", "valid"],
+          "properties": {
+            "value": { "type": "number", "minimum": -40, "maximum": 85 },
+            "unit": { "const": "celsius" },
+            "valid": { "const": true }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "valid"],
+          "properties": { "unit": { "const": "celsius" }, "valid": { "const": false } }
+        }
+      ]
+    },
+    "humidityReading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit", "valid"],
+          "properties": {
+            "value": { "type": "number", "minimum": 0, "maximum": 100 },
+            "unit": { "const": "percent" },
+            "valid": { "const": true }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "valid"],
+          "properties": { "unit": { "const": "percent" }, "valid": { "const": false } }
+        }
+      ]
+    },
+    "pressureReading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit", "valid"],
+          "properties": {
+            "value": { "type": "number", "minimum": 300, "maximum": 1100 },
+            "unit": { "const": "hPa" },
+            "valid": { "const": true }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "valid"],
+          "properties": { "unit": { "const": "hPa" }, "valid": { "const": false } }
+        }
+      ]
+    },
+    "illuminanceReading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit", "valid"],
+          "properties": {
+            "value": { "type": "number", "minimum": 0, "maximum": 65535 },
+            "unit": { "const": "lux" },
+            "valid": { "const": true }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "valid"],
+          "properties": { "unit": { "const": "lux" }, "valid": { "const": false } }
+        }
+      ]
+    },
+    "presenceReading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit", "valid"],
+          "properties": {
+            "value": { "type": "boolean" },
+            "unit": { "const": "boolean" },
+            "valid": { "const": true }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "valid"],
+          "properties": { "unit": { "const": "boolean" }, "valid": { "const": false } }
+        }
+      ]
+    },
+    "telemetryData": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "temperature": { "$ref": "#/$defs/temperatureReading" },
+        "humidity": { "$ref": "#/$defs/humidityReading" },
+        "pressure": { "$ref": "#/$defs/pressureReading" },
+        "illuminance": { "$ref": "#/$defs/illuminanceReading" },
+        "presence": { "$ref": "#/$defs/presenceReading" }
+      }
+    }
+  }
+}

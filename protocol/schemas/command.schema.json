@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/command.schema.json",
+  "title": "SmartEnvHub MQTT command v1.0",
+  "description": "Backend -> device control request. commandId is envelope.correlationId (there is no duplicate commandId field in data).",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "required": ["correlationId"],
+      "properties": {
+        "source": { "const": "backend" },
+        "type": { "const": "command" },
+        "data": { "$ref": "#/$defs/commandData" }
+      }
+    }
+  ],
+  "$defs": {
+    "paramsPower": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": { "value": { "type": "boolean" } }
+    },
+    "paramsBrightness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": { "value": { "type": "integer", "minimum": 0, "maximum": 100 } }
+    },
+    "paramsColor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "value": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["r", "g", "b"],
+          "properties": {
+            "r": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "g": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "b": { "type": "integer", "minimum": 0, "maximum": 255 }
+          }
+        }
+      }
+    },
+    "paramsMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": { "value": { "enum": ["automatic", "manual"] } }
+    },
+    "commandData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "action", "params", "expiresAt"],
+      "properties": {
+        "component": { "enum": ["fan", "ambient_light", "buzzer", "display", "device"] },
+        "action": { "enum": ["setPower", "setBrightness", "setColor", "setMode"] },
+        "params": { "type": "object" },
+        "expiresAt": {
+          "$ref": "envelope.schema.json#/$defs/epochMillis",
+          "description": "UTC epoch ms deadline. The device must not execute after this instant and answers an expired command with accepted=false, code=COMMAND_EXPIRED."
+        }
+      },
+      "oneOf": [
+        {
+          "properties": { "component": { "const": "fan" }, "action": { "const": "setPower" }, "params": { "$ref": "#/$defs/paramsPower" } }
+        },
+        {
+          "properties": { "component": { "const": "ambient_light" }, "action": { "const": "setPower" }, "params": { "$ref": "#/$defs/paramsPower" } }
+        },
+        {
+          "properties": { "component": { "const": "ambient_light" }, "action": { "const": "setBrightness" }, "params": { "$ref": "#/$defs/paramsBrightness" } }
+        },
+        {
+          "properties": { "component": { "const": "ambient_light" }, "action": { "const": "setColor" }, "params": { "$ref": "#/$defs/paramsColor" } }
+        },
+        {
+          "properties": { "component": { "const": "buzzer" }, "action": { "const": "setPower" }, "params": { "$ref": "#/$defs/paramsPower" } }
+        },
+        {
+          "properties": { "component": { "const": "display" }, "action": { "const": "setPower" }, "params": { "$ref": "#/$defs/paramsPower" } }
+        },
+        {
+          "properties": { "component": { "const": "device" }, "action": { "const": "setMode" }, "params": { "$ref": "#/$defs/paramsMode" } }
+        }
+      ]
+    }
+  }
+}

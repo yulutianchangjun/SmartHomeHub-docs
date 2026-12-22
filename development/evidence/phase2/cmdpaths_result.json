@@ -1,0 +1,137 @@
+[
+  {
+    "name": "device online for branch tests",
+    "pass": true,
+    "detail": "{'deviceId': 'esp32-main', 'availability': 'ONLINE', 'online': True, 'lastSeenAt': '2026-12-21T17:13:17.228Z', 'availabilityChangedAt': '2026-12-21T17:13:11.896Z', 'offlineThresholdMs': 90000}"
+  },
+  {
+    "name": "branch1 command PUBLISHED",
+    "pass": true,
+    "detail": "status=PUBLISHED cmd=9b6747ff-e2b0-48d8-a8ce-ededdb8dc750"
+  },
+  {
+    "name": "rejected ACK -> FAILED with ack code/reason",
+    "pass": true,
+    "detail": "status=FAILED code=COMMAND_EXECUTION_FAILED msg=Rejected by simulated device ackedAt=2026-12-21T17:14:32.268Z finishedAt=2026-12-21T17:14:32.268Z"
+  },
+  {
+    "name": "rejected ACK records acked_at/finished_at",
+    "pass": true,
+    "detail": "ackedAt=2026-12-21T17:14:32.268Z finishedAt=2026-12-21T17:14:32.268Z"
+  },
+  {
+    "name": "rejected ACK creates no result row",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "late success result after FAILED keeps FAILED",
+    "pass": true,
+    "detail": "status=FAILED code=COMMAND_EXECUTION_FAILED"
+  },
+  {
+    "name": "late result inserted with late=true",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "duplicate result messageId has no extra result row",
+    "pass": true,
+    "detail": "rows=1"
+  },
+  {
+    "name": "failure result -> FAILED with error",
+    "pass": true,
+    "detail": "status=FAILED code=COMMAND_EXECUTION_FAILED msg=Simulated hardware failure"
+  },
+  {
+    "name": "failure result row persisted success=false late=false",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "failure result does not touch state",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "ACK after terminal FAILED does not change command",
+    "pass": true,
+    "detail": "FAILED"
+  },
+  {
+    "name": "short-timeout command starts PUBLISHED",
+    "pass": true,
+    "detail": "PUBLISHED"
+  },
+  {
+    "name": "no ACK/result before expiresAt -> TIMEOUT",
+    "pass": true,
+    "detail": "status=TIMEOUT code=COMMAND_TIMEOUT finishedAt=2026-12-21T17:14:38.835Z"
+  },
+  {
+    "name": "late success after TIMEOUT keeps TIMEOUT",
+    "pass": true,
+    "detail": "status=TIMEOUT code=COMMAND_TIMEOUT"
+  },
+  {
+    "name": "late result after TIMEOUT late=true and state unchanged",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "result success before ACK -> SUCCEEDED (fast-path allowed)",
+    "pass": true,
+    "detail": "status=SUCCEEDED ackedAt=None finishedAt=2026-12-21T17:14:40.319Z"
+  },
+  {
+    "name": "no-ACK success has null ackedAt (timeline honest)",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "result.state stored only in result row, projection unchanged",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "late ACK after SUCCEEDED does not downgrade",
+    "pass": true,
+    "detail": "SUCCEEDED"
+  },
+  {
+    "name": "ACK stage=executing -> EXECUTING, both timestamps set",
+    "pass": true,
+    "detail": "status=EXECUTING ackedAt=2026-12-21T17:14:41.801Z executingAt=2026-12-21T17:14:41.801Z"
+  },
+  {
+    "name": "older stage=received ACK does not downgrade EXECUTING",
+    "pass": true,
+    "detail": "EXECUTING"
+  },
+  {
+    "name": "EXECUTING -> SUCCEEDED on success result",
+    "pass": true,
+    "detail": "SUCCEEDED"
+  },
+  {
+    "name": "first ACK -> RECEIVED",
+    "pass": true,
+    "detail": "RECEIVED"
+  },
+  {
+    "name": "duplicate ACK messageId appears once in ledger",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mismatching component result ignored (still RECEIVED)",
+    "pass": true,
+    "detail": "RECEIVED"
+  },
+  {
+    "name": "matching result after ignored mismatch -> SUCCEEDED",
+    "pass": true,
+    "detail": ""
+  }
+]

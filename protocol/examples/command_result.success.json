@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "20000000-0000-4000-8000-000000000011",
+  "correlationId": "10000000-0000-4000-8000-000000000001",
+  "timestamp": 1797865802500,
+  "source": "esp32",
+  "type": "command_result",
+  "data": {
+    "component": "fan",
+    "action": "setPower",
+    "success": true,
+    "state": { "power": true },
+    "error": null
+  }
+}

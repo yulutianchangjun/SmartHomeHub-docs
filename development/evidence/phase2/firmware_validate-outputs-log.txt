@@ -1,0 +1,2 @@
+OK: 16 generated payload(s) validate against 5 protocol schema(s) (E:\Demo\school_demo\graduation_thesis\docs\protocol\schemas): availability=2, command_ack=6, command_result=4, event=2, state=2
+Covered message types: availability, command_ack, command_result, event, state

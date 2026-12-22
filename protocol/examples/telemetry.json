@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "21000000-0000-4000-8000-000000000001",
+  "timestamp": 1797865810000,
+  "source": "esp32",
+  "type": "telemetry",
+  "data": {
+    "temperature": { "value": 23.4, "unit": "celsius", "valid": true },
+    "humidity": { "value": 51.2, "unit": "percent", "valid": true },
+    "pressure": { "value": 1013.2, "unit": "hPa", "valid": true },
+    "illuminance": { "value": 320, "unit": "lux", "valid": true },
+    "presence": { "value": true, "unit": "boolean", "valid": true }
+  }
+}

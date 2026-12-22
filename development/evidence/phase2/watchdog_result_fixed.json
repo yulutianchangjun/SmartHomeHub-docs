@@ -1,0 +1,154 @@
+{
+  "commandId": "6fc2e124-3798-41d3-859d-1250e49a3eb5",
+  "final": {
+    "commandId": "6fc2e124-3798-41d3-859d-1250e49a3eb5",
+    "deviceId": "esp32-main",
+    "component": "fan",
+    "action": "setPower",
+    "params": {
+      "value": true
+    },
+    "status": "FAILED",
+    "source": "API",
+    "requestedBy": {
+      "id": "1",
+      "username": "admin"
+    },
+    "automationRuleId": null,
+    "timeoutMs": 120000,
+    "expiresAt": "2026-12-21T17:10:38.591Z",
+    "createdAt": "2026-12-21T17:08:38.591Z",
+    "publishedAt": "2026-12-21T17:08:38.618Z",
+    "ackedAt": null,
+    "executingAt": null,
+    "finishedAt": "2026-12-21T17:10:11.547Z",
+    "errorCode": "COMMAND_DEVICE_OFFLINE",
+    "errorMessage": "Device went offline",
+    "result": null
+  },
+  "availability": {
+    "deviceId": "esp32-main",
+    "availability": "OFFLINE",
+    "online": false,
+    "lastSeenAt": "2026-12-21T17:08:37.507Z",
+    "availabilityChangedAt": "2026-12-21T17:10:11.531Z",
+    "offlineThresholdMs": 90000
+  },
+  "wsEvents": [
+    {
+      "type": "device.availability",
+      "sequence": 1,
+      "data": {
+        "deviceId": "esp32-main",
+        "availability": "ONLINE",
+        "online": true,
+        "lastSeenAt": "2026-12-21T17:08:37.507Z",
+        "availabilityChangedAt": "2026-12-21T17:08:37.507Z",
+        "offlineThresholdMs": 90000
+      }
+    },
+    {
+      "type": "command.status",
+      "sequence": 2,
+      "data": {
+        "commandId": "6fc2e124-3798-41d3-859d-1250e49a3eb5",
+        "deviceId": "esp32-main",
+        "component": "fan",
+        "action": "setPower",
+        "params": {
+          "value": true
+        },
+        "status": "CREATED",
+        "source": "API",
+        "requestedBy": {
+          "id": "1",
+          "username": "admin"
+        },
+        "automationRuleId": null,
+        "timeoutMs": 120000,
+        "expiresAt": "2026-12-21T17:10:38.591Z",
+        "createdAt": "2026-12-21T17:08:38.591Z",
+        "publishedAt": null,
+        "ackedAt": null,
+        "executingAt": null,
+        "finishedAt": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "result": null
+      }
+    },
+    {
+      "type": "command.status",
+      "sequence": 3,
+      "data": {
+        "commandId": "6fc2e124-3798-41d3-859d-1250e49a3eb5",
+        "deviceId": "esp32-main",
+        "component": "fan",
+        "action": "setPower",
+        "params": {
+          "value": true
+        },
+        "status": "PUBLISHED",
+        "source": "API",
+        "requestedBy": {
+          "id": "1",
+          "username": "admin"
+        },
+        "automationRuleId": null,
+        "timeoutMs": 120000,
+        "expiresAt": "2026-12-21T17:10:38.591Z",
+        "createdAt": "2026-12-21T17:08:38.591Z",
+        "publishedAt": "2026-12-21T17:08:38.618Z",
+        "ackedAt": null,
+        "executingAt": null,
+        "finishedAt": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "result": null
+      }
+    },
+    {
+      "type": "device.availability",
+      "sequence": 4,
+      "data": {
+        "deviceId": "esp32-main",
+        "availability": "OFFLINE",
+        "online": false,
+        "lastSeenAt": "2026-12-21T17:08:37.507Z",
+        "availabilityChangedAt": "2026-12-21T17:10:11.531Z",
+        "offlineThresholdMs": 90000
+      }
+    },
+    {
+      "type": "command.status",
+      "sequence": 5,
+      "data": {
+        "commandId": "6fc2e124-3798-41d3-859d-1250e49a3eb5",
+        "deviceId": "esp32-main",
+        "component": "fan",
+        "action": "setPower",
+        "params": {
+          "value": true
+        },
+        "status": "FAILED",
+        "source": "API",
+        "requestedBy": {
+          "id": "1",
+          "username": "admin"
+        },
+        "automationRuleId": null,
+        "timeoutMs": 120000,
+        "expiresAt": "2026-12-21T17:10:38.591Z",
+        "createdAt": "2026-12-21T17:08:38.591Z",
+        "publishedAt": "2026-12-21T17:08:38.618Z",
+        "ackedAt": null,
+        "executingAt": null,
+        "finishedAt": "2026-12-21T17:10:11.547Z",
+        "errorCode": "COMMAND_DEVICE_OFFLINE",
+        "errorMessage": "Device went offline",
+        "result": null
+      }
+    }
+  ],
+  "observedAt": "2026-12-21T17:10:13.083Z"
+}

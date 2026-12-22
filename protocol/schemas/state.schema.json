@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/state.schema.json",
+  "title": "SmartEnvHub MQTT state v1.0",
+  "description": "Device -> backend complete actuator/mode snapshot. This message is the only source that replaces iot_device_state. command_result.state never replaces it.",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "source": { "const": "esp32" },
+        "type": { "const": "state" },
+        "data": { "$ref": "#/$defs/stateData" }
+      }
+    }
+  ],
+  "$defs": {
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["r", "g", "b"],
+      "properties": {
+        "r": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "g": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "b": { "type": "integer", "minimum": 0, "maximum": 255 }
+      }
+    },
+    "stateData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fan", "ambient_light", "buzzer", "display", "mode"],
+      "properties": {
+        "fan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["power"],
+          "properties": { "power": { "type": "boolean" } }
+        },
+        "ambient_light": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["power", "brightness", "color"],
+          "properties": {
+            "power": { "type": "boolean" },
+            "brightness": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "color": { "$ref": "#/$defs/color" }
+          }
+        },
+        "buzzer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["power"],
+          "properties": { "power": { "type": "boolean" } }
+        },
+        "display": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["power"],
+          "properties": { "power": { "type": "boolean" } }
+        },
+        "mode": { "enum": ["automatic", "manual"] }
+      }
+    }
+  }
+}

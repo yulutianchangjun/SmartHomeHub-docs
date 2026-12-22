@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "10000000-0000-4000-8000-000000000003",
+  "correlationId": "10000000-0000-4000-8000-000000000003",
+  "timestamp": 1797865802000,
+  "source": "backend",
+  "type": "command",
+  "data": {
+    "component": "ambient_light",
+    "action": "setBrightness",
+    "params": { "value": 60 },
+    "expiresAt": 1797865832000
+  }
+}

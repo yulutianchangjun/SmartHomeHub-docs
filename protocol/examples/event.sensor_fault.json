@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "24000000-0000-4000-8000-000000000007",
+  "timestamp": 1797865870000,
+  "source": "esp32",
+  "type": "event",
+  "data": {
+    "eventType": "sensor_fault",
+    "severity": "WARN",
+    "metric": "humidity",
+    "code": "SENSOR_TIMEOUT",
+    "message": "AHT20 did not answer within 100 ms"
+  }
+}

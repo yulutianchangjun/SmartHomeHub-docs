@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "10000000-0000-4000-8000-000000000004",
+  "correlationId": "10000000-0000-4000-8000-000000000004",
+  "timestamp": 1797865803000,
+  "source": "backend",
+  "type": "command",
+  "data": {
+    "component": "ambient_light",
+    "action": "setColor",
+    "params": { "value": { "r": 255, "g": 180, "b": 100 } },
+    "expiresAt": 1797865833000
+  }
+}

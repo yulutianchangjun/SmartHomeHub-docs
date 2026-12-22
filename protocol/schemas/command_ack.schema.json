@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/command_ack.schema.json",
+  "title": "SmartEnvHub MQTT command_ack v1.0",
+  "description": "Device -> backend acknowledgement of the receive/validity stage. It never proves hardware execution. correlationId is the commandId.",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "required": ["correlationId"],
+      "properties": {
+        "source": { "const": "esp32" },
+        "type": { "const": "command_ack" },
+        "data": { "$ref": "#/$defs/ackData" }
+      }
+    }
+  ],
+  "$defs": {
+    "ackData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted", "reason"],
+      "properties": {
+        "accepted": { "type": "boolean" },
+        "reason": { "type": ["string", "null"], "maxLength": 256 },
+        "stage": {
+          "enum": ["received", "executing"],
+          "description": "Optional; omitted means received. 'executing' is optional progress information only."
+        },
+        "code": {
+          "anyOf": [
+            { "$ref": "envelope.schema.json#/$defs/errorCode" },
+            { "type": "null" }
+          ],
+          "description": "Stable error code when accepted=false."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "accepted": { "const": false } }, "required": ["accepted"] },
+          "then": { "required": ["code"] }
+        }
+      ]
+    }
+  }
+}

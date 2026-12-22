@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/command_result.schema.json",
+  "title": "SmartEnvHub MQTT command_result v1.0",
+  "description": "Device -> backend terminal execution feedback. correlationId is the commandId. state is feedback for this command only and never overwrites iot_device_state directly.",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "required": ["correlationId"],
+      "properties": {
+        "source": { "const": "esp32" },
+        "type": { "const": "command_result" },
+        "data": { "$ref": "#/$defs/resultData" }
+      }
+    }
+  ],
+  "$defs": {
+    "fanState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["power"],
+      "properties": { "power": { "type": "boolean" } }
+    },
+    "ambientLightState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["power", "brightness", "color"],
+      "properties": {
+        "power": { "type": "boolean" },
+        "brightness": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "color": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["r", "g", "b"],
+          "properties": {
+            "r": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "g": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "b": { "type": "integer", "minimum": 0, "maximum": 255 }
+          }
+        }
+      }
+    },
+    "buzzerState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["power"],
+      "properties": { "power": { "type": "boolean" } }
+    },
+    "displayState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["power"],
+      "properties": { "power": { "type": "boolean" } }
+    },
+    "modeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": { "mode": { "enum": ["automatic", "manual"] } }
+    },
+    "resultData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "action", "success"],
+      "properties": {
+        "component": { "enum": ["fan", "ambient_light", "buzzer", "display", "device"] },
+        "action": { "enum": ["setPower", "setBrightness", "setColor", "setMode"] },
+        "success": { "type": "boolean" },
+        "state": {
+          "description": "Complete state of the targeted component after a successful action; may be null on failure. For device.setMode this is {\"mode\": ...}.",
+          "anyOf": [
+            { "$ref": "#/$defs/fanState" },
+            { "$ref": "#/$defs/ambientLightState" },
+            { "$ref": "#/$defs/buzzerState" },
+            { "$ref": "#/$defs/displayState" },
+            { "$ref": "#/$defs/modeState" },
+            { "type": "null" }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            { "$ref": "envelope.schema.json#/$defs/payloadError" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": {
+        "required": ["state"],
+        "properties": { "state": { "type": "object" } },
+        "allOf": [
+          {
+            "if": { "properties": { "component": { "const": "fan" } }, "required": ["component"] },
+            "then": { "properties": { "state": { "$ref": "#/$defs/fanState" } } }
+          },
+          {
+            "if": { "properties": { "component": { "const": "ambient_light" } }, "required": ["component"] },
+            "then": { "properties": { "state": { "$ref": "#/$defs/ambientLightState" } } }
+          },
+          {
+            "if": { "properties": { "component": { "const": "buzzer" } }, "required": ["component"] },
+            "then": { "properties": { "state": { "$ref": "#/$defs/buzzerState" } } }
+          },
+          {
+            "if": { "properties": { "component": { "const": "display" } }, "required": ["component"] },
+            "then": { "properties": { "state": { "$ref": "#/$defs/displayState" } } }
+          },
+          {
+            "if": { "properties": { "component": { "const": "device" } }, "required": ["component"] },
+            "then": { "properties": { "state": { "$ref": "#/$defs/modeState" } } }
+          }
+        ]
+      },
+      "else": {
+        "required": ["error"],
+        "properties": { "error": { "$ref": "envelope.schema.json#/$defs/payloadError" } }
+      }
+    }
+  }
+}

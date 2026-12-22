@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "20000000-0000-4000-8000-000000000012",
+  "correlationId": "10000000-0000-4000-8000-000000000005",
+  "timestamp": 1797865804900,
+  "source": "esp32",
+  "type": "command_result",
+  "data": {
+    "component": "buzzer",
+    "action": "setPower",
+    "success": false,
+    "state": null,
+    "error": {
+      "code": "COMMAND_EXECUTION_FAILED",
+      "message": "Buzzer driver did not respond"
+    }
+  }
+}

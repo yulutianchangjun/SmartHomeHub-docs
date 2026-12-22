@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "20000000-0000-4000-8000-000000000002",
+  "correlationId": "10000000-0000-4000-8000-000000000003",
+  "timestamp": 1797865900000,
+  "source": "esp32",
+  "type": "command_ack",
+  "data": {
+    "accepted": false,
+    "reason": "Command expired before execution",
+    "stage": "received",
+    "code": "COMMAND_EXPIRED"
+  }
+}

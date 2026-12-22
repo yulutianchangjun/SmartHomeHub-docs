@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "10000000-0000-4000-8000-000000000002",
+  "correlationId": "10000000-0000-4000-8000-000000000002",
+  "timestamp": 1797865801000,
+  "source": "backend",
+  "type": "command",
+  "data": {
+    "component": "ambient_light",
+    "action": "setPower",
+    "params": { "value": true },
+    "expiresAt": 1797865831000
+  }
+}

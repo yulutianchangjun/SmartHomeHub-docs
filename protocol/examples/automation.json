@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "31000000-0000-4000-8000-000000000004",
+  "timestamp": 1797865796000,
+  "source": "backend",
+  "type": "automation",
+  "data": {
+    "automationVersion": 4,
+    "rules": [
+      {
+        "ruleId": "a0000000-0000-4000-8000-000000000001",
+        "name": "High temperature fan",
+        "version": 2,
+        "priority": 100,
+        "trigger": { "metric": "temperature" },
+        "condition": { "operator": "gt", "value": 30, "hysteresis": 1 },
+        "onTrue": [
+          { "component": "fan", "action": "setPower", "params": { "value": true } }
+        ],
+        "onFalse": [
+          { "component": "fan", "action": "setPower", "params": { "value": false } }
+        ],
+        "cooldownMs": 5000
+      },
+      {
+        "ruleId": "a0000000-0000-4000-8000-000000000002",
+        "name": "Presence night light",
+        "version": 1,
+        "priority": 200,
+        "trigger": { "metric": "presence" },
+        "condition": { "operator": "eq", "value": true },
+        "onTrue": [
+          { "component": "ambient_light", "action": "setPower", "params": { "value": true } },
+          { "component": "ambient_light", "action": "setBrightness", "params": { "value": 80 } },
+          { "component": "ambient_light", "action": "setColor", "params": { "value": { "r": 255, "g": 180, "b": 100 } } }
+        ],
+        "onFalse": [
+          { "component": "ambient_light", "action": "setPower", "params": { "value": false } }
+        ]
+      }
+    ]
+  }
+}

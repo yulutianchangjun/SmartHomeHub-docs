@@ -1,0 +1,103 @@
+# Smart Environment Hub · 智能环境感知与设备联动控制系统 · 文档索引
+
+> 版本：v1.2（Phase 0 / Phase 1 交付；Phase 2 第一垂直切片：软件通过、真机未验）
+> 硬件对象：一块基于 ESP32-WROOM-32 的智能环境监测与控制开发板（`esp32-main`）
+> 业务范围：环境监测、远程控制、设备状态、自动化规则（设备本地 / 后端）、告警记录
+
+## 1. 当前阶段
+
+- **Phase 0（现有项目审计）已完成**，结论见 [PROJECT_AUDIT.md](PROJECT_AUDIT.md)（该报告是 2026-12-21 的时点快照）。
+- **Phase 1（架构与协议设计）已完成**，即本索引列出的设计文档、JSON Schema 与数据库 DDL。
+- **Phase 2 已获用户确认开始（2026-12-22）**，实际进度、证据与未验边界以 [PHASE2_VERIFICATION.md](development/PHASE2_VERIFICATION.md) 为准；范围与采用的默认见 [PHASE2_KICKOFF.md](development/PHASE2_KICKOFF.md)。当前 `backend_code` 已有 Spring Boot 多模块后端，`hardware_code` 已有 ESP32 固件源码（构建/配置见 [hardware_code/README.md](../hardware_code/README.md)）；`mobile_code`、`desktop_code` 仍无业务代码。
+- Phase 2 的第一个垂直切片只做 `fan.setPower`。后端已在真实本地 TimescaleDB/EMQX 上用模拟设备走通；固件已通过 PlatformIO 交叉编译（`pio run -e esp32dev`）、15/15 主机协议测试和 schema 载荷校验。**没有真机烧录、串口、WiFi/SNTP/MQTT 实连或真板风扇动作证据，未确认的 GPIO12/14 不驱动**。其他业务命令、自动化规则、移动端、桌面端尚未开始；不能把设计文档当作已实现事实。
+
+## 2. 文档权威性与冲突处理
+
+1. 原始任务书 [init_project_doc.md](init_project_doc.md)、[元器件清单列表.md](元器件清单列表.md)、[下载环境约束.md](下载环境约束.md) 是需求背景与约束来源，**不改写原文**。
+2. 本目录中的 v1.0 设计文档是对任务书的**细化与定稿**：凡任务书用“建议”而本套文档明确写为约定的，以本套文档为准；任务书中与硬件事实或本套协议冲突的地方，见 [PROJECT_AUDIT.md](PROJECT_AUDIT.md) 的冲突表。
+3. 业务字段的唯一机器可读定义是 [protocol/schemas/](protocol/schemas/) 下的 JSON Schema；字段说明在 [MESSAGE_SCHEMA.md](protocol/MESSAGE_SCHEMA.md)。
+4. 某个主题同时出现在概览与专项文档时，**专项文档 + JSON Schema 优先**；发现不一致应在同一提交内同步修订所有引用处。
+5. 所有未获用户确认的设计选择集中在 [OPEN_QUESTIONS.md](development/OPEN_QUESTIONS.md)，不是既成硬件事实。
+
+## 3. 文档地图
+
+### 3.1 审计与架构
+
+| 文档 | 内容 |
+| --- | --- |
+| [PROJECT_AUDIT.md](PROJECT_AUDIT.md) | 工作区审计、已有内容、缺失、冲突、需修改项、硬件事实证据 |
+| [architecture/SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md) | 系统上下文、四端职责、部署/通信拓扑、非功能、ADR |
+| [architecture/DOMAIN_MODEL.md](architecture/DOMAIN_MODEL.md) | 业务领域模型、术语、聚合、状态机、领域事件与规则 |
+| [architecture/MODULE_DESIGN.md](architecture/MODULE_DESIGN.md) | 模块边界、依赖、事务边界、MQTT 消息流水线与各端模块 |
+| [architecture/DATA_FLOW.md](architecture/DATA_FLOW.md) | 端到端数据流：命令、状态、遥测、配置、自动化、离线/超时/重复 |
+| [development/OPEN_QUESTIONS.md](development/OPEN_QUESTIONS.md) | 需要用户确认/硬件实测的问题、当前建议默认值 |
+
+### 3.2 统一协议（V1.0）
+
+| 文档 | 内容 |
+| --- | --- |
+| [protocol/MQTT_PROTOCOL.md](protocol/MQTT_PROTOCOL.md) | MQTT 5.0 连接、主题、QoS、Retain、LWT、订阅、去重、限流、安全 |
+| [protocol/MQTT_TOPIC.md](protocol/MQTT_TOPIC.md) | Topic 模板、方向、发布/订阅者、QoS/Retain 矩阵、设备清单 |
+| [protocol/MESSAGE_SCHEMA.md](protocol/MESSAGE_SCHEMA.md) | 统一信封、9 种消息类型逐字段说明、校验规则、示例索引 |
+| [protocol/COMMAND_SPECIFICATION.md](protocol/COMMAND_SPECIFICATION.md) | 7 条命令、参数、状态机、ACK/Result 语义、超时、幂等 |
+| [protocol/DEVICE_STATE.md](protocol/DEVICE_STATE.md) | 完整状态模型、状态与命令/配置/模式的关系、固件持久性 |
+| [protocol/AUTOMATION_PROTOCOL.md](protocol/AUTOMATION_PROTOCOL.md) | 本地规则快照、版本、边沿/迟滞/冷却、优先级、后端规则、日志 |
+| [protocol/ERROR_CODES.md](protocol/ERROR_CODES.md) | 统一错误码、HTTP 映射、ACK/Result/Event 中的用法 |
+| [protocol/schemas/](protocol/schemas/) | 10 份 JSON Schema 文件（envelope + 9 类消息） |
+| [protocol/examples/](protocol/examples/) | 25 份合法示例 JSON（每份都可直接对照原文） |
+
+### 3.3 API 与数据库
+
+| 文档 | 内容 |
+| --- | --- |
+| [api/REST_API.md](api/REST_API.md) | REST 资源、请求/响应 DTO、状态码、鉴权、分页、操作审计 |
+| [api/WEBSOCKET_PROTOCOL.md](api/WEBSOCKET_PROTOCOL.md) | STOMP over WebSocket 连接、订阅目的地、事件信封、序号与重连 |
+| [database/DATABASE_DESIGN.md](database/DATABASE_DESIGN.md) | PostgreSQL + TimescaleDB 表设计、约束、索引、保留策略、投影逻辑 |
+| [database/ER_DIAGRAM.md](database/ER_DIAGRAM.md) | Mermaid ER 图与关系说明 |
+| [database/schema.sql](database/schema.sql) | 可执行 DDL（v1.0） |
+| [database/seed.sql](database/seed.sql) | 默认设备、配置版本 1、能力目录种子（幂等） |
+
+### 3.4 硬件
+
+| 文档 | 内容 |
+| --- | --- |
+| [hardware/HARDWARE_COMPONENTS.md](hardware/HARDWARE_COMPONENTS.md) | 元器件清单、原理图/3D 观察、模块能力映射、限制与待核实项 |
+| [hardware/GPIO_MAPPING.md](hardware/GPIO_MAPPING.md) | ESP32 引脚分配（来源/用途/方向/电平）、复用与冲突、启动电平风险 |
+
+### 3.5 开发过程
+
+| 文档 | 内容 |
+| --- | --- |
+| [development/DEVELOPMENT_ENVIRONMENT.md](development/DEVELOPMENT_ENVIRONMENT.md) | 工具链实测、目录约定、依赖版本兼容性、Docker Compose/凭据规范 |
+| [development/DEVELOPMENT_PLAN.md](development/DEVELOPMENT_PLAN.md) | 从 Phase 0 到 Phase 7 的分阶段计划、交付物、退出条件与模块依赖 |
+| [development/TEST_PLAN.md](development/TEST_PLAN.md) | 测试分层、关键用例、联调矩阵、验收标准 |
+| [development/PHASE2_KICKOFF.md](development/PHASE2_KICKOFF.md) | Phase 2 开工范围、实际采用的默认决定、证据落点 |
+| [development/PHASE2_VERIFICATION.md](development/PHASE2_VERIFICATION.md) | Phase 2 实际验证结果、失败修复、证据 JSON 与未验边界 |
+
+## 4. 快速约定（所有文档共同遵守）
+
+- **设备 ID**：`esp32-main`（规则 `^[a-z0-9][a-z0-9-]{2,31}$`）；**消息 ID**：UUID v4 或匹配 `^[A-Za-z0-9._:-]{8,64}$` 的唯一字符串，接入端生成，全局唯一用于去重。
+- **关联 ID**：`correlationId` 在 command / command_ack / command_result 中等于 `commandId`；在 config_applied / automation_applied 中等于对应 config / automation 消息的 `messageId`（见 [MESSAGE_SCHEMA.md](protocol/MESSAGE_SCHEMA.md) 的逐类型规则）。
+- **时间**：MQTT 信封 `timestamp` 为 Unix 毫秒（UTC）；REST/WS 的 JSON 时间字段为 ISO-8601 UTC 毫秒 `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`；数据库为 `TIMESTAMPTZ`。字段名以各 DTO 表为准。
+- **主题前缀**：`smarthome/v1/devices/{deviceId}`；完整矩阵见 [MQTT_TOPIC.md](protocol/MQTT_TOPIC.md)。
+- **状态机**：命令 `CREATED → PUBLISHED → RECEIVED → EXECUTING → SUCCEEDED / FAILED / TIMEOUT`；终态不可逆；**MQTT Publish/PUBACK 从不等于硬件执行成功**。
+- **真值**：设备输出状态只由设备发布的 `…/state` 完整快照更新；`command_result.state` 仅是反馈，不写状态表。
+- **版本号**：配置 `configVersion` / `appliedVersion`；本地规则快照 `automationVersion` / `automationAppliedVersion`；规则实体 `version`（乐观锁）。版本递增只发生在文档规定的情形。
+- **错误码**：统一大写 `SNAKE_CASE`，完整清单见 [ERROR_CODES.md](protocol/ERROR_CODES.md)。
+- **安全**：不向 Git 提交任何密码、JWT 密钥、Broker 凭据；文档示例里的值均为占位符。生产必须 TLS + MQTT 账号 ACL；REST/WS 必须认证。
+- **不要凭空扩硬件**：所有命令都必须能在 [HARDWARE_COMPONENTS.md](hardware/HARDWARE_COMPONENTS.md) 找到硬件依据；未确认的引脚（GPIO12/GPIO14）不得写入固件常量。
+
+## 5. 应该先读什么
+
+1. 新产品/新成员：本页 → [PROJECT_AUDIT.md](PROJECT_AUDIT.md) → [SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md) → [DATA_FLOW.md](architecture/DATA_FLOW.md) → [DOMAIN_MODEL.md](architecture/DOMAIN_MODEL.md)。
+2. 固件开发： [HARDWARE_COMPONENTS.md](hardware/HARDWARE_COMPONENTS.md) → [GPIO_MAPPING.md](hardware/GPIO_MAPPING.md) → [MQTT_PROTOCOL.md](protocol/MQTT_PROTOCOL.md) → [COMMAND_SPECIFICATION.md](protocol/COMMAND_SPECIFICATION.md) → [DEVICE_STATE.md](protocol/DEVICE_STATE.md) → [AUTOMATION_PROTOCOL.md](protocol/AUTOMATION_PROTOCOL.md) → [MODULE_DESIGN.md](architecture/MODULE_DESIGN.md) 的硬件/设备部分。
+3. 后端开发： [SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md) → [MODULE_DESIGN.md](architecture/MODULE_DESIGN.md) → [DATABASE_DESIGN.md](database/DATABASE_DESIGN.md) → [REST_API.md](api/REST_API.md) → [WEBSOCKET_PROTOCOL.md](api/WEBSOCKET_PROTOCOL.md) → [MQTT_PROTOCOL.md](protocol/MQTT_PROTOCOL.md)。
+4. Flutter / Desktop： [REST_API.md](api/REST_API.md) → [WEBSOCKET_PROTOCOL.md](api/WEBSOCKET_PROTOCOL.md) → [DEVICE_STATE.md](protocol/DEVICE_STATE.md) → [COMMAND_SPECIFICATION.md](protocol/COMMAND_SPECIFICATION.md)。
+5. 联调测试： [TEST_PLAN.md](development/TEST_PLAN.md) → [COMMAND_SPECIFICATION.md](protocol/COMMAND_SPECIFICATION.md) → [MQTT_PROTOCOL.md](protocol/MQTT_PROTOCOL.md) → [ERROR_CODES.md](protocol/ERROR_CODES.md)。
+
+## 6. 变更与版本
+
+- 当前全部设计文档为 **v1.0（2026-12-21 定稿，待确认）**。
+- 消息信封 `schemaVersion` 固定 `"1.0"`；MQTT 主题前缀含 `v1`。不兼容的字段删除/改名/语义变化必须升级 major 版本并新增主题命名空间，**不原地修改已发布语义**。
+- 任何协议调整都应同时更新：JSON Schema、示例、本索引相关说明、后端 DTO/校验、固件校验、客户端解析与测试用例。实现必须与文档保持同步（任务书约束 19）。
+- 未决事项见 [OPEN_QUESTIONS.md](development/OPEN_QUESTIONS.md)；Phase 2 按 [PHASE2_KICKOFF.md](development/PHASE2_KICKOFF.md) 记录的建议默认执行，任何默认都不是用户逐项确认的事实；阻塞的真板/引脚问题仍未关闭。

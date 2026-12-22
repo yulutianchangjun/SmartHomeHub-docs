@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "23000000-0000-4000-8000-000000000001",
+  "timestamp": 1797865800100,
+  "source": "esp32",
+  "type": "availability",
+  "data": { "online": true, "reason": "boot" }
+}

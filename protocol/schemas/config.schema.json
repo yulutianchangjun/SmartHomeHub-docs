@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartenvhub.local/schemas/mqtt/config.schema.json",
+  "title": "SmartEnvHub MQTT config v1.0",
+  "description": "Backend -> device full configuration snapshot. The device persists it in NVS and acknowledges with a config_applied event whose correlationId equals this envelope.messageId.",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "source": { "const": "backend" },
+        "type": { "const": "config" },
+        "data": { "$ref": "#/$defs/configData" }
+      }
+    }
+  ],
+  "$defs": {
+    "configData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["configVersion", "telemetryIntervalMs", "heartbeatIntervalMs"],
+      "properties": {
+        "configVersion": { "type": "integer", "minimum": 1 },
+        "telemetryIntervalMs": { "type": "integer", "minimum": 2000, "maximum": 3600000 },
+        "heartbeatIntervalMs": { "type": "integer", "minimum": 5000, "maximum": 600000 }
+      }
+    }
+  }
+}

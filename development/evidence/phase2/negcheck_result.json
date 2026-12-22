@@ -1,0 +1,117 @@
+[
+  {
+    "name": "login wrong password rejected",
+    "pass": true,
+    "detail": "HTTP 401 AUTH_INVALID_CREDENTIALS"
+  },
+  {
+    "name": "login correct succeeds",
+    "pass": true,
+    "detail": "HTTP 200 code=SUCCESS dataKeys=['accessToken', 'tokenType', 'expiresAt', 'user']"
+  },
+  {
+    "name": "protected endpoint without token rejected",
+    "pass": true,
+    "detail": "HTTP 401 AUTH_TOKEN_MISSING"
+  },
+  {
+    "name": "protected endpoint with forged token rejected",
+    "pass": true,
+    "detail": "HTTP 401 AUTH_TOKEN_INVALID"
+  },
+  {
+    "name": "protected endpoint with token succeeds",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "name": "command on offline device rejected",
+    "pass": true,
+    "detail": "HTTP 409 DEVICE_OFFLINE"
+  },
+  {
+    "name": "offline rejection creates no command row",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "bad params rejected 422",
+    "pass": true,
+    "detail": "HTTP 422 COMMAND_PARAMS_INVALID"
+  },
+  {
+    "name": "unknown capability rejected",
+    "pass": true,
+    "detail": "HTTP 404 CAPABILITY_NOT_FOUND"
+  },
+  {
+    "name": "unknown device command rejected",
+    "pass": true,
+    "detail": "HTTP 404 DEVICE_NOT_FOUND"
+  },
+  {
+    "name": "extra server-owned request field rejected (docs: 400)",
+    "pass": true,
+    "detail": "HTTP 400 VALIDATION_ERROR"
+  },
+  {
+    "name": "unknown command returns 404",
+    "pass": true,
+    "detail": "HTTP 404 COMMAND_NOT_FOUND"
+  },
+  {
+    "name": "invalid schema is dropped without ledger row",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "unknown device is dropped without ledger row",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "availability online accepted",
+    "pass": true,
+    "detail": "{'deviceId': 'esp32-main', 'availability': 'ONLINE', 'online': True, 'lastSeenAt': '2026-12-21T17:13:11.896Z', 'availabilityChangedAt': '2026-12-21T17:13:11.896Z', 'offlineThresholdMs': 90000}"
+  },
+  {
+    "name": "state snapshot accepted",
+    "pass": true,
+    "detail": "{'deviceId': 'esp32-main', 'state': {'fan': {'power': False}, 'mode': 'automatic', 'buzzer': {'power': False}, 'display': {'power': True}, 'ambient_light': {'color': {'b': 255, 'g': 255, 'r': 255}, 'power': False, 'brightness': 100}}, 'stateReportedAt': '2026-12-21T17:13:12.608Z', 'stateReceivedAt': '2026-12-21T17:13:12.615Z', 'stateLastMessageId': '9aa5471d-454f-472d-901a-15b34b2ecdb0'}"
+  },
+  {
+    "name": "older state timestamp does not overwrite snapshot",
+    "pass": true,
+    "detail": "{'deviceId': 'esp32-main', 'state': {'fan': {'power': False}, 'mode': 'automatic', 'buzzer': {'power': False}, 'display': {'power': True}, 'ambient_light': {'color': {'b': 255, 'g': 255, 'r': 255}, 'power': False, 'brightness': 100}}, 'stateReportedAt': '2026-12-21T17:13:12.608Z', 'stateReceivedAt': '2026-12-21T17:13:12.615Z', 'stateLastMessageId': '9aa5471d-454f-472d-901a-15b34b2ecdb0'}"
+  },
+  {
+    "name": "older state is still recorded in ledger",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "older state creates no extra state history",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "valid telemetry stored",
+    "pass": true,
+    "detail": "delta=2"
+  },
+  {
+    "name": "duplicate telemetry has no additional side effects",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "invalid reading keeps audit but only valid metric is stored",
+    "pass": true,
+    "detail": "rows='temperature=23.3'"
+  },
+  {
+    "name": "telemetry did not alter state projection",
+    "pass": true,
+    "detail": "{'fan': {'power': False}, 'mode': 'automatic', 'buzzer': {'power': False}, 'display': {'power': True}, 'ambient_light': {'color': {'b': 255, 'g': 255, 'r': 255}, 'power': False, 'brightness': 100}}"
+  }
+]

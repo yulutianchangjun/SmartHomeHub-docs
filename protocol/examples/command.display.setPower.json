@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "messageId": "10000000-0000-4000-8000-000000000006",
+  "correlationId": "10000000-0000-4000-8000-000000000006",
+  "timestamp": 1797865805000,
+  "source": "backend",
+  "type": "command",
+  "data": {
+    "component": "display",
+    "action": "setPower",
+    "params": { "value": true },
+    "expiresAt": 1797865835000
+  }
+}
