@@ -174,7 +174,7 @@ E:\DevTools\Dart_JDK\flutter\bin\flutter.bat build apk --debug --no-pub
 
 ## 6. 复现与相关入口
 
-- 运行与命令说明：[mobile_code/README.md](../../mobile_code/README.md)。
+- 运行与命令说明：[mobile_code/README.md](https://github.com/yulutianchangjun/SmartHomeHub-mobile/blob/main/README.md)。
 - 证据目录：[evidence/phase5](evidence/phase5/)。
 - 对应契约：[REST_API.md](../api/REST_API.md)、
   [WEBSOCKET_PROTOCOL.md](../api/WEBSOCKET_PROTOCOL.md)、

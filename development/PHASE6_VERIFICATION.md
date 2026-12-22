@@ -189,11 +189,11 @@ pnpm exec tauri build --no-bundle
 
 ## 6. 复现与相关入口
 
-- 运行、测试与构建说明：[desktop_code/README.md](../../desktop_code/README.md)。
+- 运行、测试与构建说明：[desktop_code/README.md](https://github.com/yulutianchangjun/SmartHomeHub-desktop/blob/main/README.md)。
 - 证据目录：[evidence/phase6](evidence/phase6/)。
 - 对应契约：[REST_API.md](../api/REST_API.md)、
   [WEBSOCKET_PROTOCOL.md](../api/WEBSOCKET_PROTOCOL.md)、
   [COMMAND_SPECIFICATION.md](../protocol/COMMAND_SPECIFICATION.md)、
   [AUTOMATION_PROTOCOL.md](../protocol/AUTOMATION_PROTOCOL.md)。
 - Flutter 移动端：[PHASE5_VERIFICATION.md](PHASE5_VERIFICATION.md)、
-  [mobile_code/README.md](../../mobile_code/README.md)。
+  [mobile_code/README.md](https://github.com/yulutianchangjun/SmartHomeHub-mobile/blob/main/README.md)。

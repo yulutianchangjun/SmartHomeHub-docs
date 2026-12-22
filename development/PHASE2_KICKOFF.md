@@ -32,7 +32,7 @@
 
 ## 3. 交付与证据落点
 
-- 基础设施：项目根 [docker-compose.yml](../../docker-compose.yml)、[.env.example](../../.env.example)、被忽略的本地 `.env`；真实实例导入与健康证据写入 [PHASE2_VERIFICATION.md](PHASE2_VERIFICATION.md)。
+- 基础设施：项目根 [docker-compose.yml](https://github.com/yulutianchangjun/SmartHomeHub-backend/blob/main/docker-compose.yml)、[.env.example](https://github.com/yulutianchangjun/SmartHomeHub-backend/blob/main/.env.example)、被忽略的本地 `.env`；真实实例导入与健康证据写入 [PHASE2_VERIFICATION.md](PHASE2_VERIFICATION.md)。
 - 后端：`backend_code/`（Spring Boot 3 + Java 17）；固件：`hardware_code/`（PlatformIO）；只新增第一个垂直切片所需文件。
 - 退出条件与测试编号引用 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) §4.2、[TEST_PLAN.md](TEST_PLAN.md) 的 T-CMD / T-MQTT / T-GPIO / T-AUTH；未执行的真实硬件项写“阻塞/未验”，不能以 Mock 或编译通过替代。
 

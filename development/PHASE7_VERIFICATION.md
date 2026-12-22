@@ -98,7 +98,7 @@
   7 schema）。日志见 [evidence/phase7](../development/evidence/phase7/) 的 `hardware_pio_host_test.log`、
   `hardware_pio_esp32dev_build.log`、`hardware_validate_outputs.log`。
 - 未验证：烧录、串口启动、手机浏览器实际打开门户、真实 Wi-Fi/DHCP/SNTP、真实 EMQX 连接、
-  NVS 掉电恢复、SoftAP/DNS/WebServer 在板上的行为。详见 [hardware README](../../hardware_code/README.md)
+  NVS 掉电恢复、SoftAP/DNS/WebServer 在板上的行为。详见 [hardware README](https://github.com/yulutianchangjun/SmartHomeHub-hardware/blob/main/README.md)
   的 Phase7 段与「未验证项与风险」。
 
 ## 4. 前端适配与品牌统一

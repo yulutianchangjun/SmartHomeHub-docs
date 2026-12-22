@@ -130,7 +130,7 @@
 
 ## 6. ESP32 固件 — 编译与主机测试通过，真机未验
 
-固件源码、构建与烧录说明、协议范围和风险见 [hardware_code/README.md](../../hardware_code/README.md)。子任务已完成写入；根代理随后在 2026-12-22 01:30 独立复跑了下列命令。
+固件源码、构建与烧录说明、协议范围和风险见 [hardware_code/README.md](https://github.com/yulutianchangjun/SmartHomeHub-hardware/blob/main/README.md)。子任务已完成写入；根代理随后在 2026-12-22 01:30 独立复跑了下列命令。
 
 | 检查 | 实际结果 | 证据 |
 |---|---|---|
