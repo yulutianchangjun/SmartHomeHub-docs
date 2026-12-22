@@ -1,0 +1,30 @@
+Connectivity fix evidence — 2026-12-22 22:01:15 +08:00
+backend: java -jar backend_code/iot-app-boot/target/iot-app-boot-0.1.0-SNAPSHOT.jar --spring.profiles.active=local --server.port=8080
+listener: PID=46220 address=:: port=8080 executable=E:\DevTools\JDK_Version\jdk-17.0.12\bin\java.exe
+health 127.0.0.1:8080: HTTP 200 status=UP database=UP mqtt=CONNECTED
+host probe http://10.12.86.121:8080/api/v1/health -> HTTP 200 success=True
+host probe http://172.31.240.1:8080/api/v1/health -> HTTP 200 success=True
+host probe http://localhost:8080/api/v1/health -> HTTP 200 success=True
+
+CORS preflight (no Authorization header, as browsers send it)
+Origin=http://tauri.localhost -> HTTP 200 ACAO=[http://tauri.localhost] ACAM=[GET,POST,PUT,PATCH,DELETE,OPTIONS] ACAH=[authorization, content-type] MaxAge=[3600] Credentials=[]
+Origin=https://tauri.localhost -> HTTP 200 ACAO=[https://tauri.localhost] ACAM=[GET,POST,PUT,PATCH,DELETE,OPTIONS] ACAH=[authorization, content-type] MaxAge=[3600] Credentials=[]
+Origin=tauri://localhost -> HTTP 200 ACAO=[tauri://localhost] ACAM=[GET,POST,PUT,PATCH,DELETE,OPTIONS] ACAH=[authorization, content-type] MaxAge=[3600] Credentials=[]
+Origin=http://localhost:5173 -> HTTP 200 ACAO=[http://localhost:5173] ACAM=[GET,POST,PUT,PATCH,DELETE,OPTIONS] ACAH=[authorization, content-type] MaxAge=[3600] Credentials=[]
+Origin=http://127.0.0.1:5173 -> HTTP 200 ACAO=[http://127.0.0.1:5173] ACAM=[GET,POST,PUT,PATCH,DELETE,OPTIONS] ACAH=[authorization, content-type] MaxAge=[3600] Credentials=[]
+Origin=https://evil.example -> HTTP 403 ACAO=[] ACAM=[] ACAH=[] MaxAge=[] Credentials=[]
+
+Actual cross-origin login (Origin: http://tauri.localhost)
+POST /api/v1/auth/login -> HTTP 200 code=SUCCESS role=ADMIN ACAO=[http://tauri.localhost] tokenLength=171
+GET /api/v1/devices (Bearer) -> HTTP 200 code=SUCCESS deviceCount=1 ACAO=[http://tauri.localhost]
+
+startup log: E:\Temp\phase7-backend-8080.out.log
+Using generated security password lines: 0
+inMemoryUserDetailsManager lines: 0
+
+Unit tests (targeted new class): RestCorsTest tests=4 failures=0 errors=0 skipped=0
+Full maven test: 26 tests, 0 failures, 0 errors (mvn -q test exit=0). See maven_test_summary.txt.
+
+Android mobile: adb devices -l => empty (no device/emulator connected during this verification).
+Android network facts (Windows host): WLAN 2 = 10.12.86.121/24, profile Public; vEthernet (WSL) = 172.31.240.1/20; host Test-NetConnection 10.12.86.121:8080 = True.
+Windows Firewall: inbound Allow rules exist for E:\DevTools\JDK_Version\jdk-17.0.12\bin\java.exe (Private and Public).
