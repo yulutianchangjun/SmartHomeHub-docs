@@ -154,6 +154,8 @@
 
 ### 6.4 自动化（按 AUTOMATION_PROTOCOL 的分引擎/版控/outbox）
 
+> **时点注记（2026-12-22）**：本表 T-AUTO-01..20 是 Phase 1 早期草案，包含 `time_window_ms`、`debounceMs`、`maxTriggeredPerMinute`、多条件 AND 等最终 v1.0 [AUTOMATION_PROTOCOL.md](../protocol/AUTOMATION_PROTOCOL.md) 与 automation.schema.json 中**不存在**的字段（v1.0 为单 trigger + 单 condition、同 device+engine 最多 16 条 enabled、无 schedule）。Phase 4 实现与验收以最终 v1.0 契约和 [PHASE4_VERIFICATION.md](PHASE4_VERIFICATION.md) 的 59 项自动化 E2E 为准；本表只保留为草稿历史，**不把旧草案用例计为通过**。
+
 | ID | 步骤 | 期望 |
 | --- | --- | --- |
 | T-AUTO-01 | 规则 JSON schema/字段 base：非法阈值范围、未知 metric、空 condition、`trigger` 唯一、多于 6 条件(AND 上限)、mode 非白名单、schedule 或 not-notAllowed | 422 `RULE_SCHEMA_INVALID`/具体；无持久化；v1.0 无 schedule，不暴露调度；规则定义上限 6 |

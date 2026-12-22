@@ -1,6 +1,6 @@
 # Smart Environment Hub · 智能环境感知与设备联动控制系统 · 文档索引
 
-> 版本：v1.4（Phase 0–3 软件范围已交付；Phase 3 真机传感器项未验）
+> 版本：v1.5（Phase 0–4 软件范围已交付；Phase 3/4 真机项未验）
 > 硬件对象：一块基于 ESP32-WROOM-32 的智能环境监测与控制开发板（`esp32-main`）
 > 业务范围：环境监测、远程控制、设备状态、自动化规则（设备本地 / 后端）、告警记录
 
@@ -9,9 +9,10 @@
 - **Phase 0（现有项目审计）已完成**，结论见 [PROJECT_AUDIT.md](PROJECT_AUDIT.md)（该报告是 2026-12-21 的时点快照）。
 - **Phase 1（架构与协议设计）已完成**，即本索引列出的设计文档、JSON Schema 与数据库 DDL。
 - **Phase 2 已获用户确认开始（2026-12-22）**，实际进度、证据与未验边界以 [PHASE2_VERIFICATION.md](development/PHASE2_VERIFICATION.md) 为准；范围与采用的默认见 [PHASE2_KICKOFF.md](development/PHASE2_KICKOFF.md)。当前 `backend_code` 已有 Spring Boot 多模块后端，`hardware_code` 已有 ESP32 固件源码（构建/配置见 [hardware_code/README.md](../hardware_code/README.md)）；`mobile_code`、`desktop_code` 仍无业务代码。
-- Phase 2 的第一个垂直切片只做 `fan.setPower`。后端已在真实本地 TimescaleDB/EMQX 上用模拟设备走通；固件已通过 PlatformIO 交叉编译（`pio run -e esp32dev`）、15/15 主机协议测试和 schema 载荷校验。**没有真机烧录、串口、WiFi/SNTP/MQTT 实连或真板风扇动作证据，未确认的 GPIO12/14 不驱动**。其他业务命令、自动化规则、移动端、桌面端尚未开始；不能把设计文档当作已实现事实。
+- Phase 2 的第一个垂直切片只做 `fan.setPower`。后端已在真实本地 TimescaleDB/EMQX 上用模拟设备走通；固件已通过 PlatformIO 交叉编译（`pio run -e esp32dev`）、15/15 主机协议测试和 schema 载荷校验。**没有真机烧录、串口、WiFi/SNTP/MQTT 实连或真板风扇动作证据，未确认的 GPIO12/14 不驱动**。其他业务命令、移动端、桌面端尚未开始（自动化规则自 2026-12-22 起进入 Phase 4，见下）；不能把设计文档当作已实现事实。
 - **Phase 3 启动前准备（2026-12-22）已完成**：本地基础设施迁到 `E:\DevTools\Docker` 共享 PostgreSQL/TimescaleDB 与 EMQX；后端新增 `local`/`prod` profile，本地默认启用 Swagger UI（Bearer Authorize）与 Druid SQL 监控（`prod` 不注册）；`hardware_code` 按 `xxx.h`/`xxx.cpp` 拆分模块。实际验证与边界见 [PHASE3_PREPARATION.md](development/PHASE3_PREPARATION.md)。
-- **Phase 3（环境监测，2026-12-22 获用户确认开始）已完成可做的软件范围**：后端环境遥测入站、校验、去重、最新值、历史查询与 30 天保留链路，已在真实本地 TimescaleDB/EMQX 上用 MQTT5 模拟设备通过 30/30 自动检查；固件增加传感器驱动、遥测/配置运行逻辑，通过 `esp32dev` 编译、30/30 host 测试与 21 条载荷 schema 校验。**没有真机烧录、串口或真实传感器读数证据**；未验边界、证据和 TEST_PLAN 覆盖见 [PHASE3_VERIFICATION.md](development/PHASE3_VERIFICATION.md)。移动端/桌面端 UI、自动化规则仍未开始。
+- **Phase 3（环境监测，2026-12-22 获用户确认开始）已完成可做的软件范围**：后端环境遥测入站、校验、去重、最新值、历史查询与 30 天保留链路，已在真实本地 TimescaleDB/EMQX 上用 MQTT5 模拟设备通过 30/30 自动检查；固件增加传感器驱动、遥测/配置运行逻辑，通过 `esp32dev` 编译、30/30 host 测试与 21 条载荷 schema 校验。**没有真机烧录、串口或真实传感器读数证据**；未验边界、证据和 TEST_PLAN 覆盖见 [PHASE3_VERIFICATION.md](development/PHASE3_VERIFICATION.md)。当时移动端/桌面端 UI、自动化规则尚未开始；自动化规则在随后的 Phase 4 实现。
+- **Phase 4（自动化规则与设备联动，2026-12-22 获用户确认开始）已完成可做的软件范围**：后端规则 CRUD/校验、DEVICE 快照 outbox/版本、BACKEND 实时评估（迟滞/冷却/优先级）、DEVICE applied/executed 日志与操作日志查询，已在真实本地 TimescaleDB/EMQX 上用 MQTT5 模拟设备通过 59/59 + 26/26 自动检查、后端单测 19/19；固件自动化引擎通过 45/45 host 测试、ESP32 编译与 26 条载荷校验。**没有真机烧录、串口、NVS 掉电、真实传感器触发或实板本地自动化证据**；未验边界与证据见 [PHASE4_VERIFICATION.md](development/PHASE4_VERIFICATION.md)。移动端/桌面端 UI 仍未开始。
 
 ## 2. 文档权威性与冲突处理
 
@@ -77,6 +78,7 @@
 | [development/PHASE2_VERIFICATION.md](development/PHASE2_VERIFICATION.md) | Phase 2 实际验证结果、失败修复、证据 JSON 与未验边界 |
 | [development/PHASE3_PREPARATION.md](development/PHASE3_PREPARATION.md) | Phase 3 启动前准备：共享环境迁移、local/prod profile、Swagger/Druid、固件结构重构与验证 |
 | [development/PHASE3_VERIFICATION.md](development/PHASE3_VERIFICATION.md) | Phase 3 遥测/历史查询/30 天保留验证、固件编译与 host 测试、证据及未验边界 |
+| [development/PHASE4_VERIFICATION.md](development/PHASE4_VERIFICATION.md) | Phase 4 自动化规则/评估/快照/操作日志验证、固件 host 与编译、证据、修复与未验边界 |
 
 ## 4. 快速约定（所有文档共同遵守）
 

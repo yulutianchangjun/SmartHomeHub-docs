@@ -1,0 +1,42 @@
+Phase 4 runtime snapshot - 2026-12-22 ~13:56 Asia/Shanghai
+
+Health: {"status":"UP","components":{"database":"UP","mqtt":"CONNECTED"},"outboxPending":0,"timestamp":"2026-12-22T05:56:45.902Z"}
+Backend PID: 48036
+
+            t             |  n  
+--------------------------+-----
+ iot_device               |   1
+ iot_command              |  52
+ iot_command_result       |  47
+ iot_device_event         |  10
+ iot_telemetry            | 145
+ latest_telemetry         |   5
+ iot_mqtt_message         | 304
+ iot_mqtt_outbox          |  13
+ iot_automation_rule      |   0
+ iot_automation_runtime   |   0
+ iot_automation_log       |  45
+ iot_operation_log        | 161
+ iot_device_state_history |   5
+(13 rows)
+
+
+ device_id  | availability | firmware_version | automation_version | automation_applied_version 
+------------+--------------+------------------+--------------------+----------------------------
+ esp32-main | OFFLINE      | 1.0.0            |                 12 |                         12
+(1 row)
+
+
+      kind      |  status   | n  
+----------------+-----------+----
+ command_status | FAILED    |  4
+ command_status | TIMEOUT   |  5
+ command_status | SUCCEEDED | 43
+ outbox_status  | SENT      | 13
+(4 rows)
+
+
+Leftover phase4 test rules/users:
+rules=0
+phase4_users=0
+pending_outbox=0

@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-12-22T05:56:13.520Z",
+  "passed": 26,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "successful login is audited as LOGIN_SUCCESS/SUCCESS",
+      "status": "PASS",
+      "detail": {
+        "requestId": "d5a6b2ad-9e72-4261-863c-1a61a3b494dd"
+      }
+    },
+    {
+      "name": "failed login is audited as LOGIN_FAILURE/FAILURE",
+      "status": "PASS",
+      "detail": {
+        "requestId": "56d43bd3-2b3d-4f4a-8134-d2ba5f05ae97"
+      }
+    },
+    {
+      "name": "GET /operation-logs returns PageResult<OperationLogDto> with documented fields",
+      "status": "PASS",
+      "detail": {
+        "total": 150
+      }
+    },
+    {
+      "name": "operation-log pagination is stable: createdAt DESC, id DESC across pages",
+      "status": "PASS",
+      "detail": {
+        "page1First": "150",
+        "page2First": "147"
+      }
+    },
+    {
+      "name": "operation-log filters userId/action/resourceType/result narrow the result set",
+      "status": "PASS",
+      "detail": {
+        "matched": 41
+      }
+    },
+    {
+      "name": "operation-log invalid query -> 400 VALIDATION_ERROR: page=0",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "operation-log invalid query -> 400 VALIDATION_ERROR: size=101",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "operation-log invalid query -> 400 VALIDATION_ERROR: bad result",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "operation-log invalid query -> 400 VALIDATION_ERROR: non-numeric userId",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "operation-log invalid query -> 400 VALIDATION_ERROR: from after to",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "operation-log query without JWT -> 401",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "USER role can read rules but GET /operation-logs -> 403 ACCESS_DENIED",
+      "status": "PASS",
+      "detail": {
+        "status": 403,
+        "code": "ACCESS_DENIED",
+        "oldUserRows": ""
+      }
+    },
+    {
+      "name": "CREATE_RULE success is audited with requestId/resourceId/actor",
+      "status": "PASS",
+      "detail": {
+        "ruleId": "62e62d1b-e96b-4f18-8726-061aa1882937",
+        "logId": "152"
+      }
+    },
+    {
+      "name": "UPDATE_RULE success is audited",
+      "status": "PASS",
+      "detail": {
+        "logId": "153",
+        "version": 2
+      }
+    },
+    {
+      "name": "enabled toggle success is audited as UPDATE_RULE",
+      "status": "PASS",
+      "detail": {
+        "logId": "154"
+      }
+    },
+    {
+      "name": "UPDATE_RULE failure is audited with errorCode RULE_VERSION_CONFLICT",
+      "status": "PASS",
+      "detail": {
+        "logId": "155"
+      }
+    },
+    {
+      "name": "DELETE_RULE success is audited",
+      "status": "PASS",
+      "detail": {
+        "logId": "156"
+      }
+    },
+    {
+      "name": "CREATE_RULE failure is audited with errorCode RULE_SCHEMA_INVALID",
+      "status": "PASS",
+      "detail": {
+        "logId": "157"
+      }
+    },
+    {
+      "name": "UPDATE_CONFIG success (no-op) is audited without bumping configVersion",
+      "status": "PASS",
+      "detail": {
+        "logId": "158",
+        "configVersion": 2
+      }
+    },
+    {
+      "name": "UPDATE_CONFIG failure is audited with errorCode CONFIG_VERSION_CONFLICT",
+      "status": "PASS",
+      "detail": {
+        "logId": "159"
+      }
+    },
+    {
+      "name": "device simulator availability boot accepted (for command-create audit)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "CREATE_COMMAND success is audited with commandId",
+      "status": "PASS",
+      "detail": {
+        "logId": "160",
+        "commandId": "05cd6b36-5602-484c-a560-02fc40d9a307"
+      }
+    },
+    {
+      "name": "CREATE_COMMAND failure is audited with errorCode COMMAND_PARAMS_INVALID",
+      "status": "PASS",
+      "detail": {
+        "logId": "161"
+      }
+    },
+    {
+      "name": "short-timeout command reached TIMEOUT and device returned offline",
+      "status": "PASS",
+      "detail": {
+        "status": "TIMEOUT"
+      }
+    },
+    {
+      "name": "audit detail contains no credentials/token/Authorization/JWT/secret markers",
+      "status": "PASS",
+      "detail": {
+        "checkedItems": 100,
+        "actors": [
+          "admin",
+          "phase4_oplog_user"
+        ]
+      }
+    },
+    {
+      "name": "operation-log read stays append-only and ADMIN-only; total increased during the run",
+      "status": "PASS",
+      "detail": {
+        "total": 161
+      }
+    }
+  ]
+}

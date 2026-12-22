@@ -3,6 +3,8 @@
 > 依据：[init_project_doc.md](../init_project_doc.md) §16–§18、[SYSTEM_ARCHITECTURE.md](../architecture/SYSTEM_ARCHITECTURE.md)、[OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)。
 > **执行状态更新（2026-12-22 13:05）：Phase 0、Phase 1 已交付；用户已确认并推进了 Phase 2 第一垂直切片与 Phase 3 环境遥测的软件部分。Phase 2 的 `fan.setPower` 后端软件验证与模拟设备闭环通过，ESP32 固件通过 PlatformIO 交叉编译、15/15 主机测试和载荷 schema 校验；Phase 3 的环境遥测、历史聚合与 30 天保留通过真实数据库+MQTT 模拟设备 30/30 检查，固件通过 `esp32dev` 编译、30/30 host 测试与 21 条载荷 schema 校验。** 两个阶段仍无真机烧录/串口/实板动作或传感器读数证据，真机验收项未完成。实际实现、验证证据与未验边界见 [PHASE2_VERIFICATION.md](PHASE2_VERIFICATION.md) 与 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md)。下方 §2 的“未开始”、§4 的“下一阶段，未开始”及“等待确认”等句子保留为 Phase 1 计划时点的快照，不表示当前状态；本计划的阶段门禁原文仍然适用。
 
+> **执行状态更新（2026-12-22 14:00）：Phase 4 自动化软件范围已交付**：后端规则 CRUD/校验、DEVICE 快照 outbox/版本、BACKEND 评估（迟滞/冷却/优先级）与操作日志已在真实本地 TimescaleDB/EMQX 上用模拟设备通过 59/59 + 26/26 自动检查和 19 个单测；固件自动化逻辑通过 45/45 host 测试、ESP32 编译与 26 条载荷 schema 校验。**没有真机烧录、串口、NVS 掉电或真实传感器触发证据**；真机验收项未完成。实际实现与未验边界见 [PHASE4_VERIFICATION.md](PHASE4_VERIFICATION.md)。下方 §6 及 TEST_PLAN §6.4 中与最终 v1.0 schema 不一致的早期草案字段（多条件、time window、maxTriggeredPerMinute、60 条上限等）为计划时点文字，按 v1.0 AUTOMATION_PROTOCOL/schema 实现。
+
 ## 1. 推进原则（硬约束）
 
 - 严格按阶段增量开发，**不一次性生成整个项目/大量空壳模块**；每个阶段可独立构建、测试并修复，完成后输出变更清单、测试结果、遗留问题。
@@ -88,6 +90,8 @@ flowchart TD
 Phase 3 完成后，UI 只通过 REST/WS 消费环境数据；后端新增测量指标若需要 schema 新字段须升协议版本（v1.1+），不在代码偷偷扩字段。
 
 ## 6. Phase 4：数据库与自动化（后端规则 + 设备本地规则）
+
+> **v1.0 实现口径（2026-12-22 时点注记）**：本节第 2 项中的「最多 6 条件、mode 白名单、`maxTriggeredPerMinute`、共 60 条上限、调度」是 Phase 1 计划初稿。最终 v1.0 [AUTOMATION_PROTOCOL.md](../protocol/AUTOMATION_PROTOCOL.md) 与 JSON Schema 为**单 trigger + 单 condition、同 device+engine 最多 16 条 enabled、无 schedule**；本轮按最终 v1.0 契约实现，实测见 [PHASE4_VERIFICATION.md](PHASE4_VERIFICATION.md)。
 
 1. **数据库完整落地**：把已设计的 17 张表在真实实例验证；补全种子默认 capability；state 历史/自动化日志/操作日志有写读；不得破坏已积累有效数据（迁移要有序）。
 2. **BACKEND 引擎**：规则 CRUD（[REST_API.md](../api/REST_API.md) 与 [AUTOMATION_PROTOCOL.md](../protocol/AUTOMATION_PROTOCOL.md)）、`isValidRule` 校验（metric 枚举、阈值范围、最多 6 条件、mode 白名单、`trigger` 唯一、v1.0 不支持 schedule）、调度/评估（`automation_runtime`、`telemetry_recorded` 事件）、priority（小=高）、`maxTriggeredPerMinute` 受控、共 60 条上限、只计量已创建的命令结果。

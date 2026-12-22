@@ -1,0 +1,61 @@
+[PASS] backend health UP
+[PASS] admin login
+[PASS] baseline device automationVersion read
+[PASS] MQTT simulator connected and subscribed to command + automation
+[PASS] device online via availability boot
+[PASS] create BACKEND rule 201/version1/null automationVersion/no desired bump
+[PASS] rule detail + filtered list return the created rule
+[PASS] unknown top-level rule field rejected 400 VALIDATION_ERROR
+[PASS] unknown nested trigger field rejected 422 RULE_SCHEMA_INVALID
+[PASS] server-owned version in create body rejected 400 VALIDATION_ERROR
+[PASS] missing trigger rejected 422
+[PASS] presence hysteresis rejected 422
+[PASS] numeric eq nonzero hysteresis rejected 422
+[PASS] device.setMode automation action rejected 422
+[PASS] cooldownMs outside 0..3600000 rejected 422
+[PASS] blank name rejected 422
+[PASS] invalid create attempts did not persist rules or consume versions
+[PASS] no-op PATCH returns same version without new automationVersion
+[PASS] PATCH priority increments rule version to 2; BACKEND does not bump desired
+[PASS] stale PATCH version -> 409 RULE_VERSION_CONFLICT
+[PASS] changing engine rejected 422
+[PASS] boundary 30 does not enter gt 30 (h=2): no log / no command
+[PASS] 31 enters -> automation log activated + fan command SUCCEEDED via MQTT simulator
+[PASS] WS automation.log broadcast received for the new log
+[PASS] 29 stays active inside hysteresis band (>28) with no new log
+[PASS] 28 exits -> deactivated onFalse fan.setPower(false), command SUCCEEDED
+[PASS] inactive at 30, then 31 re-enters -> third activated log
+[PASS] duplicate telemetry messageId deduped (ledger=1) and did not re-evaluate
+[PASS] invalid temperature reading persists ledger only; no evaluation / no state change
+[PASS] rule update with cooldownMs resets runtime to inactive
+[PASS] cooldown suppresses onFalse and re-entry actions while active still toggles
+[PASS] after cooldown expires, new deactivated edge logs/acts normally
+[PASS] log filters success=true total=5; invalid success filter -> 400
+[PASS] DELETE with stale version -> 409
+[PASS] DELETE correct version 200, GET -> 404, logs retained (5) after delete
+[PASS] same-sample priority ASC order: low-priority log inserted before high-priority log
+[PASS] both conflicting-priority automation commands were delivered and succeeded
+[PASS] presence eq true activates once; repeated true no edge; false exits with no onFalse log
+[PASS] device marked offline by graceful availability shutdown
+[PASS] offline rule evaluates, logs failure DEVICE_OFFLINE, no iot_command created
+[PASS] re-online + same active condition produces no edge and no retry command
+[PASS] below threshold deactivates offline-evaluated rule; active was retained despite action failure
+[PASS] DEVICE rule create bumps device automationVersion and returns it
+[PASS] MQTT automation snapshot v1 received with the enabled DEVICE rule
+[PASS] outbox row for snapshot is SENT, retain=true, automation topic, attempts=1
+[PASS] automation_applied correlationId=snapshot.messageId advances appliedVersion to v1
+[PASS] DEVICE rule patch yields new snapshot version and desired increments
+[PASS] no-op DEVICE PATCH returns same rule/automation version and creates no outbox row
+[PASS] disabling the only DEVICE rule produces a new empty automation snapshot
+[PASS] re-enabling creates another snapshot with the rule again
+[PASS] automation_executed device event creates DEVICE log (ruleName/version snapshot)
+[PASS] duplicate automation_executed messageId is deduplicated -> single log
+[PASS] DEVICE delete -> snapshot empty at automationVersion+1; deleted rule logs still queryable
+[PASS] appliedVersion catches up to final desired after delete
+[PASS] 17th enabled rule for same device+engine -> 409 RULE_LIMIT_EXCEEDED
+[PASS] enabling the 17th rule while 16 enabled -> 409 RULE_LIMIT_EXCEEDED
+[PASS] disabled rule does not consume quota: disabling one allows enabling the 17th
+[PASS] limit fixtures cleaned up via DELETE
+[PASS] test rules cleaned, no leftover run rules, no STOMP ERROR during checks
+
+59 checks passed. report: E:\Temp\phase4_automation_e2e_result.json

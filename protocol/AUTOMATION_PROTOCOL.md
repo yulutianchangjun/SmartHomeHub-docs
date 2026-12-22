@@ -21,7 +21,7 @@
 6. 单个设备、单个引擎最多 **16 条 enabled 规则**；`automationVersion` 快照最多含 16 条 `DEVICE` enabled 规则。后端校验失败返回 `RULE_LIMIT_EXCEEDED` (409) / `RULE_SCHEMA_INVALID` (422)。
 7. 动作白名单为 6 个（不得新增调速/模式/延时动作）：
    `fan.setPower`、`ambient_light.setPower`、`ambient_light.setBrightness`、`ambient_light.setColor`、`buzzer.setPower`、`display.setPower`。
-   动作 `params` 的取值/形状复用 [command.schema.json](schemas/command.schema.json) 的相同动作定义（亮度 1..100，RGB 各 0..255，开关为 bool）。
+   动作 `params` 的取值/形状复用 [command.schema.json](schemas/command.schema.json) 的相同动作定义（亮度 0..100，RGB 各 0..255，开关为 bool）。
 8. 时间：冷却只用经过毫秒，不依赖墙壁时钟。设备用上电后单调毫秒（不因 SNTP 校时跳变），后端用处理时刻（数据库 `now()`/应用时钟）。重启/规则重置后冷却计时清零。
 
 ## 2. 规则定义（与线上 schema 一一对应）
@@ -209,7 +209,7 @@ for each rule in candidates(metric):                  # priority ASC, ruleId ASC
 | --- | --- | --- | --- |
 | fan | setPower | boolean | 开/关风扇（硬件为无 PWM 的开关 MOSFET；不支持调速） |
 | ambient_light | setPower | boolean | RGB 灯总电源 |
-| ambient_light | setBrightness | integer 1..100 | 亮度百分比（100=最大） |
+| ambient_light | setBrightness | integer 0..100 | 亮度百分比（100=最大，0=实际输出全灭） |
 | ambient_light | setColor | `{r,g,b}` 每个 0..255 | RGB 颜色 |
 | buzzer | setPower | boolean | 有源蜂鸣器开关（仅开/关；无音调参数） |
 | display | setPower | boolean | OLED 电源/显示开关 |

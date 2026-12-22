@@ -1,0 +1,9 @@
+Backend test summary - Phase 4 (2026-12-22)
+Command: mvn -q test (exit 0)
+
+com.smartenvhub.automation.BackendAutomationEvaluatorTest: tests=6 failures=0 errors=0 skipped=0
+com.smartenvhub.automation.RuleValidatorTest: tests=5 failures=0 errors=0 skipped=0
+com.smartenvhub.mqtt.SchemaValidationServiceTest: tests=2 failures=0 errors=0 skipped=0
+com.smartenvhub.telemetry.MqttMessageRetentionJobTest: tests=6 failures=0 errors=0 skipped=0
+
+Total: 19 tests, 0 failures, 0 errors.

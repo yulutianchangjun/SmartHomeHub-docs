@@ -1,0 +1,437 @@
+{
+  "generatedAt": "2026-12-22T05:56:02.547Z",
+  "passed": 59,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "backend health UP",
+      "status": "PASS",
+      "detail": {
+        "status": "UP",
+        "components": {
+          "database": "UP",
+          "mqtt": "CONNECTED"
+        },
+        "outboxPending": 0,
+        "timestamp": "2026-12-22T05:55:40.791Z"
+      }
+    },
+    {
+      "name": "admin login",
+      "status": "PASS",
+      "detail": "admin"
+    },
+    {
+      "name": "baseline device automationVersion read",
+      "status": "PASS",
+      "detail": {
+        "automationVersion": 7
+      }
+    },
+    {
+      "name": "MQTT simulator connected and subscribed to command + automation",
+      "status": "PASS",
+      "detail": "device-esp32-main"
+    },
+    {
+      "name": "device online via availability boot",
+      "status": "PASS",
+      "detail": {
+        "online": true
+      }
+    },
+    {
+      "name": "create BACKEND rule 201/version1/null automationVersion/no desired bump",
+      "status": "PASS",
+      "detail": {
+        "ruleId": "b6d57017-2d71-4628-9a11-5bac2ec859b8",
+        "version": 1
+      }
+    },
+    {
+      "name": "rule detail + filtered list return the created rule",
+      "status": "PASS",
+      "detail": {
+        "total": 1
+      }
+    },
+    {
+      "name": "unknown top-level rule field rejected 400 VALIDATION_ERROR",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "unknown nested trigger field rejected 422 RULE_SCHEMA_INVALID",
+      "status": "PASS",
+      "detail": {
+        "status": 422,
+        "code": "RULE_SCHEMA_INVALID"
+      }
+    },
+    {
+      "name": "server-owned version in create body rejected 400 VALIDATION_ERROR",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "missing trigger rejected 422",
+      "status": "PASS",
+      "detail": {
+        "status": 422,
+        "code": "RULE_SCHEMA_INVALID"
+      }
+    },
+    {
+      "name": "presence hysteresis rejected 422",
+      "status": "PASS",
+      "detail": {
+        "status": 422,
+        "code": "RULE_SCHEMA_INVALID"
+      }
+    },
+    {
+      "name": "numeric eq nonzero hysteresis rejected 422",
+      "status": "PASS",
+      "detail": {
+        "status": 422,
+        "code": "RULE_SCHEMA_INVALID"
+      }
+    },
+    {
+      "name": "device.setMode automation action rejected 422",
+      "status": "PASS",
+      "detail": {
+        "status": 422,
+        "code": "RULE_SCHEMA_INVALID"
+      }
+    },
+    {
+      "name": "cooldownMs outside 0..3600000 rejected 422",
+      "status": "PASS",
+      "detail": {
+        "status": 422,
+        "code": "RULE_SCHEMA_INVALID"
+      }
+    },
+    {
+      "name": "blank name rejected 422",
+      "status": "PASS",
+      "detail": {
+        "status": 422,
+        "code": "RULE_SCHEMA_INVALID"
+      }
+    },
+    {
+      "name": "invalid create attempts did not persist rules or consume versions",
+      "status": "PASS",
+      "detail": {
+        "total": 1
+      }
+    },
+    {
+      "name": "no-op PATCH returns same version without new automationVersion",
+      "status": "PASS",
+      "detail": {
+        "version": 1
+      }
+    },
+    {
+      "name": "PATCH priority increments rule version to 2; BACKEND does not bump desired",
+      "status": "PASS",
+      "detail": {
+        "version": 2
+      }
+    },
+    {
+      "name": "stale PATCH version -> 409 RULE_VERSION_CONFLICT",
+      "status": "PASS",
+      "detail": {
+        "status": 409,
+        "code": "RULE_VERSION_CONFLICT"
+      }
+    },
+    {
+      "name": "changing engine rejected 422",
+      "status": "PASS",
+      "detail": {
+        "status": 422,
+        "code": "RULE_SCHEMA_INVALID"
+      }
+    },
+    {
+      "name": "boundary 30 does not enter gt 30 (h=2): no log / no command",
+      "status": "PASS",
+      "detail": {
+        "messageId": "1a7eab23-af13-493f-9c66-b4f67b2f22f8"
+      }
+    },
+    {
+      "name": "31 enters -> automation log activated + fan command SUCCEEDED via MQTT simulator",
+      "status": "PASS",
+      "detail": {
+        "logId": "36",
+        "commandId": "906ad4d2-c874-42e7-9fd3-5744b1c72e1a"
+      }
+    },
+    {
+      "name": "WS automation.log broadcast received for the new log",
+      "status": "PASS",
+      "detail": {
+        "sequence": 4
+      }
+    },
+    {
+      "name": "29 stays active inside hysteresis band (>28) with no new log",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "28 exits -> deactivated onFalse fan.setPower(false), command SUCCEEDED",
+      "status": "PASS",
+      "detail": {
+        "logId": "37"
+      }
+    },
+    {
+      "name": "inactive at 30, then 31 re-enters -> third activated log",
+      "status": "PASS",
+      "detail": {
+        "logId": "38"
+      }
+    },
+    {
+      "name": "duplicate telemetry messageId deduped (ledger=1) and did not re-evaluate",
+      "status": "PASS",
+      "detail": {
+        "messageId": "8078654d-3587-419a-aa88-89a56300b73b"
+      }
+    },
+    {
+      "name": "invalid temperature reading persists ledger only; no evaluation / no state change",
+      "status": "PASS",
+      "detail": {
+        "messageId": "fcaa5a4c-09cb-41ad-8ce5-d05f711eb63f"
+      }
+    },
+    {
+      "name": "rule update with cooldownMs resets runtime to inactive",
+      "status": "PASS",
+      "detail": {
+        "version": 3
+      }
+    },
+    {
+      "name": "cooldown suppresses onFalse and re-entry actions while active still toggles",
+      "status": "PASS",
+      "detail": {
+        "logs": 4
+      }
+    },
+    {
+      "name": "after cooldown expires, new deactivated edge logs/acts normally",
+      "status": "PASS",
+      "detail": {
+        "logId": "40"
+      }
+    },
+    {
+      "name": "log filters success=true total=5; invalid success filter -> 400",
+      "status": "PASS",
+      "detail": {
+        "total": 5
+      }
+    },
+    {
+      "name": "DELETE with stale version -> 409",
+      "status": "PASS",
+      "detail": {
+        "status": 409,
+        "code": "RULE_VERSION_CONFLICT"
+      }
+    },
+    {
+      "name": "DELETE correct version 200, GET -> 404, logs retained (5) after delete",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "same-sample priority ASC order: low-priority log inserted before high-priority log",
+      "status": "PASS",
+      "detail": {
+        "lowLogId": "41",
+        "highLogId": "42"
+      }
+    },
+    {
+      "name": "both conflicting-priority automation commands were delivered and succeeded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "presence eq true activates once; repeated true no edge; false exits with no onFalse log",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "device marked offline by graceful availability shutdown",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "offline rule evaluates, logs failure DEVICE_OFFLINE, no iot_command created",
+      "status": "PASS",
+      "detail": {
+        "metric": "humidity",
+        "actions": [
+          {
+            "error": {
+              "code": "DEVICE_OFFLINE",
+              "message": "设备不在线"
+            },
+            "action": "setPower",
+            "params": {
+              "value": true
+            },
+            "success": false,
+            "component": "fan"
+          },
+          {
+            "error": {
+              "code": "DEVICE_OFFLINE",
+              "message": "设备不在线"
+            },
+            "action": "setPower",
+            "params": {
+              "value": true
+            },
+            "success": false,
+            "component": "buzzer"
+          }
+        ],
+        "sampleValue": 70.0
+      }
+    },
+    {
+      "name": "re-online + same active condition produces no edge and no retry command",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "below threshold deactivates offline-evaluated rule; active was retained despite action failure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "DEVICE rule create bumps device automationVersion and returns it",
+      "status": "PASS",
+      "detail": {
+        "automationVersion": 8
+      }
+    },
+    {
+      "name": "MQTT automation snapshot v1 received with the enabled DEVICE rule",
+      "status": "PASS",
+      "detail": {
+        "messageId": "a5b43bc2-261d-4c14-a8aa-af314d06ea22"
+      }
+    },
+    {
+      "name": "outbox row for snapshot is SENT, retain=true, automation topic, attempts=1",
+      "status": "PASS",
+      "detail": {
+        "row": "SENT|true|smarthome/v1/devices/esp32-main/automation|1"
+      }
+    },
+    {
+      "name": "automation_applied correlationId=snapshot.messageId advances appliedVersion to v1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "DEVICE rule patch yields new snapshot version and desired increments",
+      "status": "PASS",
+      "detail": {
+        "version": 9
+      }
+    },
+    {
+      "name": "no-op DEVICE PATCH returns same rule/automation version and creates no outbox row",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "disabling the only DEVICE rule produces a new empty automation snapshot",
+      "status": "PASS",
+      "detail": {
+        "version": 10
+      }
+    },
+    {
+      "name": "re-enabling creates another snapshot with the rule again",
+      "status": "PASS",
+      "detail": {
+        "version": 11
+      }
+    },
+    {
+      "name": "automation_executed device event creates DEVICE log (ruleName/version snapshot)",
+      "status": "PASS",
+      "detail": {
+        "logId": "45"
+      }
+    },
+    {
+      "name": "duplicate automation_executed messageId is deduplicated -> single log",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "DEVICE delete -> snapshot empty at automationVersion+1; deleted rule logs still queryable",
+      "status": "PASS",
+      "detail": {
+        "automationVersion": 12
+      }
+    },
+    {
+      "name": "appliedVersion catches up to final desired after delete",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "17th enabled rule for same device+engine -> 409 RULE_LIMIT_EXCEEDED",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "enabling the 17th rule while 16 enabled -> 409 RULE_LIMIT_EXCEEDED",
+      "status": "PASS",
+      "detail": {
+        "status": 409,
+        "code": "RULE_LIMIT_EXCEEDED"
+      }
+    },
+    {
+      "name": "disabled rule does not consume quota: disabling one allows enabling the 17th",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "limit fixtures cleaned up via DELETE",
+      "status": "PASS",
+      "detail": {
+        "deletedRules": 17
+      }
+    },
+    {
+      "name": "test rules cleaned, no leftover run rules, no STOMP ERROR during checks",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

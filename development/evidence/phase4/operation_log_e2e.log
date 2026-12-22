@@ -1,0 +1,28 @@
+[PASS] successful login is audited as LOGIN_SUCCESS/SUCCESS
+[PASS] failed login is audited as LOGIN_FAILURE/FAILURE
+[PASS] GET /operation-logs returns PageResult<OperationLogDto> with documented fields
+[PASS] operation-log pagination is stable: createdAt DESC, id DESC across pages
+[PASS] operation-log filters userId/action/resourceType/result narrow the result set
+[PASS] operation-log invalid query -> 400 VALIDATION_ERROR: page=0
+[PASS] operation-log invalid query -> 400 VALIDATION_ERROR: size=101
+[PASS] operation-log invalid query -> 400 VALIDATION_ERROR: bad result
+[PASS] operation-log invalid query -> 400 VALIDATION_ERROR: non-numeric userId
+[PASS] operation-log invalid query -> 400 VALIDATION_ERROR: from after to
+[PASS] operation-log query without JWT -> 401
+[PASS] USER role can read rules but GET /operation-logs -> 403 ACCESS_DENIED
+[PASS] CREATE_RULE success is audited with requestId/resourceId/actor
+[PASS] UPDATE_RULE success is audited
+[PASS] enabled toggle success is audited as UPDATE_RULE
+[PASS] UPDATE_RULE failure is audited with errorCode RULE_VERSION_CONFLICT
+[PASS] DELETE_RULE success is audited
+[PASS] CREATE_RULE failure is audited with errorCode RULE_SCHEMA_INVALID
+[PASS] UPDATE_CONFIG success (no-op) is audited without bumping configVersion
+[PASS] UPDATE_CONFIG failure is audited with errorCode CONFIG_VERSION_CONFLICT
+[PASS] device simulator availability boot accepted (for command-create audit)
+[PASS] CREATE_COMMAND success is audited with commandId
+[PASS] CREATE_COMMAND failure is audited with errorCode COMMAND_PARAMS_INVALID
+[PASS] short-timeout command reached TIMEOUT and device returned offline
+[PASS] audit detail contains no credentials/token/Authorization/JWT/secret markers
+[PASS] operation-log read stays append-only and ADMIN-only; total increased during the run
+
+26 checks passed. report: E:\Temp\phase4_operation_log_e2e_result.json
