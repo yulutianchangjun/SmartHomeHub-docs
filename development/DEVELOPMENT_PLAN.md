@@ -7,6 +7,8 @@
 
 > **执行状态更新（2026-12-22 19:10）：Phase 5 Flutter 移动端软件范围已完成可做验证**：`mobile_code` 建立 Flutter Android 工程，登录/安全会话、设备总览、环境实时/历史、控制、自动化规则与日志、设置及 ADMIN 操作日志均已实现；`flutter analyze --no-pub` 无 issue，`flutter test --no-pub` **26/26** 通过，`flutter build apk --debug --no-pub` 成功产出 174,727,489 B 的 `app-debug.apk`。**没有 Android 真机/模拟器，也没有真实后端/Broker 的 UI 端到端**，真机、无障碍实屏与 TEST_PLAN T-WS-09…12 全量未当作已通过；实际证据、构建排障与未验边界见 [PHASE5_VERIFICATION.md](PHASE5_VERIFICATION.md)。下方 §7 保留为计划原文；`desktop_code` / Phase 6 仍未开始。
 
+> **执行状态更新（2026-12-22 20:25）：Phase 6 Tauri 桌面端软件范围已完成可做验证**：`desktop_code` 建立 Tauri 2 + Rust + Vue 3 + TypeScript + Pinia + Naive UI + ECharts 工程，登录/DPAPI 会话存储、运行总览、环境/历史、设备控制、自动化规则/编辑/日志、设置及 ADMIN 操作日志均已实现；`pnpm typecheck`、**50/50** Vitest、**2/2** Rust 单测、`pnpm build` 与 `pnpm exec tauri build --no-bundle` 通过，release `app.exe` 可启动窗口（仅烟测）。**没有启动真实后端/EMQX 做 UI 端到端，没有人工点击实屏验收；MSI/NSIS 安装包未产出（WiX 下载阻塞）**，不能把 TEST_PLAN 的 T-WS-09…12 或 T-UI/T-DESK 全量当作通过；证据、排障与未验边界见 [PHASE6_VERIFICATION.md](PHASE6_VERIFICATION.md)。下方 §8 保留为计划原文。
+
 ## 1. 推进原则（硬约束）
 
 - 严格按阶段增量开发，**不一次性生成整个项目/大量空壳模块**；每个阶段可独立构建、测试并修复，完成后输出变更清单、测试结果、遗留问题。

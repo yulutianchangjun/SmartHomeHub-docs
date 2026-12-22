@@ -1,0 +1,10 @@
+Phase 6 desktop executable smoke start
+time: 2026-12-22 20:22:20 +08:00
+command: Start-Process app.exe -PassThru; wait 8s; inspect process; Stop-Process
+hasExited: False
+pid: 33692
+mainWindowTitle: 栖境 · 智能环境中枢
+mainWindowHandle: 396112
+new msedgewebview2 processes at same start time: 6
+after stop: app process count = 0
+scope: only process/window startup; no UI interaction, no backend/WS connectivity and no real device evidence

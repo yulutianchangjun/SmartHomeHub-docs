@@ -1,0 +1,7 @@
+Phase 6 build artifact
+path: desktop_code/src-tauri/target/release/app.exe (ignored build output; not committed)
+size: 21866461 bytes
+built: 2026-12-22 20:07:52
+SHA-256: A3DADD97190867CF297DD2585C118446AD7EF5646F9FBA871644193EE12A7B1C
+note: Tauri release executable built with --no-bundle; installer bundle was not produced (WiX download blocked).
+frontend dist: 2850749 bytes, 36 files

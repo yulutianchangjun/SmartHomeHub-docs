@@ -6,6 +6,8 @@
 
 > **Phase 5 进展注记（2026-12-22）**：Flutter 移动端已实现于 `mobile_code/`，本轮实际通过 `dart format` 检查、`flutter analyze`（0 issue）、26/26 unit/widget 测试与 Android debug APK 构建。**没有 Android 真机/模拟器、真实后端/EMQX 的 UI 端到端、无障碍实屏或大历史性能测试**，因此不能把本轮结果写成 T-WS-09…12 或 T-REST-11/12 等用例全部通过；实际证据与未验边界见 [PHASE5_VERIFICATION.md](PHASE5_VERIFICATION.md)。另：第 55 行摘要引用的 `T-UI-01…12` 在正文没有逐条定义，属于待补的测试编号。
 
+> **Phase 6 进展注记（2026-12-22）**：Tauri 桌面端已实现于 `desktop_code/`，本轮实际通过 `pnpm typecheck`、50/50 Vitest、2/2 Rust 单测、`pnpm build`、`pnpm exec tauri build --no-bundle` 与进程/窗口级启动烟测。**没有真实后端/EMQX 的 UI 端到端、人工点击/无障碍实屏验收，也没有 MSI/NSIS 安装包（WiX 下载阻塞）**，因此不能把本轮结果写成 T-WS-09…12 等用例全部通过；实际证据与未验边界见 [PHASE6_VERIFICATION.md](PHASE6_VERIFICATION.md)。
+
 ## 1. 已完成的 Phase 1 静态检查（可复查）
 
 | 检查 | 方法 / 证据 | 结果 / 边界 |

@@ -1,0 +1,57 @@
+        Info Looking up installed tauri packages to check mismatched versions...
+     Running beforeBuildCommand `pnpm build`
+$ vue-tsc -b && vite build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 5543 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         0.55 kB │ gzip:   0.38 kB
+dist/assets/EnvironmentView-tEmOTX9D.css                3.70 kB │ gzip:   1.04 kB
+dist/assets/HistoryView-CDbnjJTU.css                    5.00 kB │ gzip:   1.32 kB
+dist/assets/ControlView-eGJh4Ie8.css                    6.68 kB │ gzip:   1.54 kB
+dist/assets/LoginView-CaDJQW_u.css                      7.09 kB │ gzip:   2.11 kB
+dist/assets/SettingsView-D0KswNjm.css                   7.29 kB │ gzip:   1.69 kB
+dist/assets/OperationLogsView-JZ8iJlbZ.css              8.52 kB │ gzip:   2.02 kB
+dist/assets/AutomationView-D1bgzV3V.css                 8.92 kB │ gzip:   2.10 kB
+dist/assets/AutomationEditorView-CwgcNY4p.css           9.26 kB │ gzip:   2.01 kB
+dist/assets/DashboardView-BfsKILpM.css                 10.37 kB │ gzip:   2.53 kB
+dist/assets/index-8egZo5Vn.css                         16.65 kB │ gzip:   4.56 kB
+dist/assets/check-BXiAnWZF.js                           0.13 kB │ gzip:   0.14 kB
+dist/assets/clock-3-CS-yVB5G.js                         0.17 kB │ gzip:   0.17 kB
+dist/assets/user-BwrxuYLD.js                            0.20 kB │ gzip:   0.18 kB
+dist/assets/info-Czh5Hc1y.js                            0.21 kB │ gzip:   0.18 kB
+dist/assets/activity-B18DVLO3.js                        0.24 kB │ gzip:   0.20 kB
+dist/assets/timer-D9iqeJi3.js                           0.24 kB │ gzip:   0.19 kB
+dist/assets/shield-check-Cgb1PXR6.js                    0.32 kB │ gzip:   0.25 kB
+dist/assets/triangle-exclamation-point-nRCIhlaL.js      0.33 kB │ gzip:   0.25 kB
+dist/assets/save-Va-wqUf7.js                            0.33 kB │ gzip:   0.23 kB
+dist/assets/circle-x-D_VGyoMw.js                        0.41 kB │ gzip:   0.24 kB
+dist/assets/trash-B46Y9t7c.js                           0.47 kB │ gzip:   0.27 kB
+dist/assets/server-IyNJq9-h.js                          0.47 kB │ gzip:   0.28 kB
+dist/assets/gauge-LCWlofE7.js                           0.51 kB │ gzip:   0.34 kB
+dist/assets/lightbulb-4C9Js7gC.js                       0.93 kB │ gzip:   0.47 kB
+dist/assets/automation-DRSuVquZ.js                      3.15 kB │ gzip:   1.30 kB
+dist/assets/EnvironmentView-DdeCwjCa.js                 6.12 kB │ gzip:   3.04 kB
+dist/assets/LoginView-O8XDJy4l.js                       6.29 kB │ gzip:   2.96 kB
+dist/assets/SettingsView-axcvmI_h.js                   11.91 kB │ gzip:   4.92 kB
+dist/assets/OperationLogsView-Dym-SdDr.js              12.21 kB │ gzip:   4.94 kB
+dist/assets/AutomationView-BbpKq_yk.js                 12.81 kB │ gzip:   4.79 kB
+dist/assets/DashboardView-DnOqb1bN.js                  14.08 kB │ gzip:   5.12 kB
+dist/assets/ControlView-C7ehd1zo.js                    14.43 kB │ gzip:   5.55 kB
+dist/assets/AutomationEditorView-E2qmr8Pu.js           19.60 kB │ gzip:   7.06 kB
+dist/assets/HistoryView-Cmd7YKzI.js                 1,124.91 kB │ gzip: 373.85 kB
+dist/assets/index-ViFTf6A2.js                       1,536.08 kB │ gzip: 426.48 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.29s
+   Compiling app v0.1.0 (E:\Demo\school_demo\graduation_thesis\desktop_code\src-tauri)
+    Finished `release` profile [optimized] target(s) in 26.34s
+       Built application at: E:\Demo\school_demo\graduation_thesis\desktop_code\src-tauri\target\release\app.exe
+        Info Patching E:\Demo\school_demo\graduation_thesis\desktop_code\src-tauri\target\release\app.exe with bundle type information: msi
+        Info Verifying wix package
+ Downloading https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip
