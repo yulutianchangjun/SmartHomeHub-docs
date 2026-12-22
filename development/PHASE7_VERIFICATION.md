@@ -20,7 +20,7 @@
 | 固件本地配网 + NVS 持久化 + 接口抽象 | ✅ 仅 host/编译 | SoftAP 门户 + 串口命令；`IClock`/`INvsStore`/`IWifiLink`/`IMqttTransport`/`IWifiProvisioning` 接口；host **66/66**、esp32dev SUCCESS、payload schema 校验通过 |
 | 前端适配 | ✅ 已完成 | 桌面/移动端新增 SN 绑定/解绑入口、设备列表显示 SN；品牌统一为 **SmartHomeHub**；`pnpm typecheck`、50 Vitest；`flutter analyze`、26 tests、debug APK 均通过 |
 | 回归 | ✅ 通过 | Phase4 自动化 59/59、操作日志 26/26、Phase3 遥测 30/30（模拟设备真实 DB/EMQX） |
-| 四个 GitHub 公开仓库 + v1.0.0 release | ✅ 见本轮交付说明 | `SmartHomeHub-backend`、`SmartHomeHub-desktop`、`SmartHomeHub-mobile`、`SmartHomeHub-hardware`；均为 public，均创建 v1.0.0 release/tag |
+| GitHub 公开仓库 + v1.0.0 release | ✅ 已发布 | `SmartHomeHub-backend`、`SmartHomeHub-desktop`、`SmartHomeHub-mobile`、`SmartHomeHub-hardware` 均为 public、带 v1.0.0 tag/release 和资产；另公开 `SmartHomeHub-docs` 独立文档仓（详见 §7） |
 | ESP32 烧录/串口/手机浏览器配网/真实 NVS 掉电 | ⛔ 未验证 | 硬件受元件条件限制；只做 host fake 与交叉编译，不把编译通过说成真机通过 |
 
 ## 2. 后端：MyBatis-Plus 与目录结构
@@ -115,7 +115,7 @@
     设置页展示设备 SN、支持二次确认解绑。
   - 品牌：`package.json`/Tauri `productName`/`identifier`（`com.smarthomehub.desktop`）、窗口标题、
     `index.html`、README、`session_vault` 的 DPAPI entropy、appearance/存储键、`VITE_SMARTHOMEHUB_SERVER_URL`
-    （旧 `VITE_SMARTHOMEHUB_SERVER_URL` 兼容）等统一。
+    （旧 `VITE_SMART_ENV_SERVER_URL` 兼容）等统一。
   - 验证（01:03–01:04 品牌收尾后重跑）：`pnpm typecheck` exit 0；`pnpm test` **50/50（7 files）**；
     `pnpm build` 成功；`pnpm exec tauri build --no-bundle` exit 0，`src-tauri/target/release/app.exe`
     **21,865,429 B**（2026-12-23 01:04:18），SHA256 `A6AE30D0D4D4F294C5C759453FB7042E649D69FF0E92D0727A1440F4BAE48E3D`。
@@ -167,3 +167,23 @@ API 返回 200 验证。本轮没有把服务状态写入仓库，也没有把�
 5. **数据迁移**：本地数据库已执行，未做生产备份/回滚演练；其它已有数据环境的迁移需要自行先备份。
 6. **品牌范围**：原始任务书、原始用户输入和与历史阶段有关的证据保留旧名/原引用；GitHub 仓库
    名按 SmartHomeHub-* 命名，不保证所有外部链接自动改写。
+
+## 7. GitHub 发布
+
+四个代码仓与独立文档仓均已发布为 public（`yulutianchangjun`），每个仓库在 `main` 的同一提交上
+带 annotated `v1.0.0` tag，并创建非 draft、非 prerelease 的 GitHub Release。资产附
+`SHA256SUMS.txt`（sha256 小写）。
+
+| 仓库 | 发布提交 | v1.0.0 Release 资产 |
+|---|---|---|
+| [SmartHomeHub-backend](https://github.com/yulutianchangjun/SmartHomeHub-backend) | `38a3876` | [Release](https://github.com/yulutianchangjun/SmartHomeHub-backend/releases/tag/v1.0.0)：`SmartHomeHub-backend-v1.0.0.jar` |
+| [SmartHomeHub-desktop](https://github.com/yulutianchangjun/SmartHomeHub-desktop) | `fbedbe7` | [Release](https://github.com/yulutianchangjun/SmartHomeHub-desktop/releases/tag/v1.0.0)：`SmartHomeHub-desktop-v1.0.0-windows-x64.exe` |
+| [SmartHomeHub-mobile](https://github.com/yulutianchangjun/SmartHomeHub-mobile) | `f245fcf` | [Release](https://github.com/yulutianchangjun/SmartHomeHub-mobile/releases/tag/v1.0.0)：`SmartHomeHub-mobile-v1.0.0-android-debug.apk` |
+| [SmartHomeHub-hardware](https://github.com/yulutianchangjun/SmartHomeHub-hardware) | `410463e` | [Release](https://github.com/yulutianchangjun/SmartHomeHub-hardware/releases/tag/v1.0.0)：`SmartHomeHub-hardware-v1.0.0-esp32dev-firmware.bin` |
+| [SmartHomeHub-docs](https://github.com/yulutianchangjun/SmartHomeHub-docs)（辅助文档仓） | `main`（含本记录） | [Release](https://github.com/yulutianchangjun/SmartHomeHub-docs/releases/tag/v1.0.0)（说明与证据索引；本地账号文件不入库） |
+
+- 资产 SHA256 与 §4 的本地构建产物一致：backend `E0D0B136…E1817`；desktop `A6AE30D0…48E3D`；
+  mobile `C9A0257A…3C0D5`；hardware `412E2EEA…4110`（完整值见 `SHA256SUMS.txt`）。
+- 桌面资产为 `tauri build --no-bundle` 的可执行文件，不是 MSI/NSIS 安装包；移动端是 debug APK；
+  固件是 `esp32dev` 应用镜像（不含 bootloader/分区表，建议用仓库的 `pio run -e esp32dev -t upload`）；
+  后端 jar 需要外部 PostgreSQL/TimescaleDB 与 EMQX。未验范围仍以 §6 为准。
