@@ -1,0 +1,23 @@
+Phase 3 supplementary read-only REST probe — empty history window
+Captured: 2026-12-22 (Asia/Shanghai), after the final 30/30 E2E rerun
+
+Request
+  GET /api/v1/devices/esp32-main/telemetry/history
+      ?metric=temperature
+      &from=2026-12-20T00:00:00Z
+      &to=2026-12-21T00:00:00Z
+      &interval=1h
+  Authorization: Bearer <ADMIN access token; not recorded>
+
+Response
+  HTTP 200
+  success=true, code=SUCCESS
+  data.metric=temperature
+  data.unit=celsius
+  data.interval=1h
+  data.from=2026-12-20T00:00:00.000Z
+  data.to=2026-12-21T00:00:00.000Z
+  data.points=[]
+
+Interpretation: an in-range, within-the-30-day window with no matching
+readings returns 200 with an empty points array (not an error or invented point).

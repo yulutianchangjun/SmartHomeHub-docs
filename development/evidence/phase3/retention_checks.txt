@@ -1,0 +1,46 @@
+Phase 3 retention checks (read-only snapshot after backend returned to default settings)
+Captured: 2026-12-22 (Asia/Shanghai)
+
+[timescaledb_information.jobs]
+SELECT job_id, proc_name, scheduled, next_start, schedule_interval, config FROM timescaledb_information.jobs WHERE job_id=1000;
+ job_id |    proc_name     | scheduled |          next_start           | schedule_interval |                    config                     
+--------+------------------+-----------+-------------------------------+-------------------+-----------------------------------------------
+   1000 | policy_retention | t         | 2026-12-23 12:55:43.943626+08 | 1 day             | {"drop_after": "30 days", "hypertable_id": 1}
+(1 row)
+
+
+[timescaledb_information.job_stats]
+SELECT job_id, last_run_started_at, last_successful_finish, total_runs, total_failures, last_run_status FROM timescaledb_information.job_stats WHERE job_id=1000;
+ job_id |      last_run_started_at      |    last_successful_finish     | total_runs | total_failures | last_run_status 
+--------+-------------------------------+-------------------------------+------------+----------------+-----------------
+   1000 | 2026-12-22 12:55:43.869954+08 | 2026-12-22 12:55:43.943626+08 |          1 |              0 | Success
+(1 row)
+
+
+[post-run counts]
+SELECT count(*) AS telemetry_rows, count(*) FILTER (WHERE recorded_at < now() - interval '30 days') AS older_than_30d FROM iot_telemetry;
+SELECT count(*) AS mqtt_rows, count(*) FILTER (WHERE message_id LIKE 'ret-phase3-%') AS synthetic_remaining FROM iot_mqtt_message;
+SELECT count(*) AS chunks FROM timescaledb_information.chunks WHERE hypertable_name='iot_telemetry';
+ telemetry_rows | older_than_30d 
+----------------+----------------
+             67 |              0
+(1 row)
+
+ mqtt_rows | synthetic_remaining 
+-----------+---------------------
+        78 |                   2
+(1 row)
+
+ chunks 
+--------
+      1
+(1 row)
+
+
+[observed during destructive-adjacent checks earlier in this session — not rerun]
+Before timescaledb_pre_restore/post_restore: job 1000 next_start NULL; job 1 total_failures=1, job error "job crash detected, see server logs".
+After SELECT timescaledb_pre_restore(); SELECT timescaledb_post_restore(): job 1000 next_start not null; first successful run 2026-12-22 12:55:43.943626+08, total_runs=1,total_failures=0.
+Inserted old synthetic valid row ret-phase3-ts-old (recorded_at now()-45d) and kept its chunk existed only in _hyper_1_2_chunk. CALL run_job(1000) removed that row and chunk; only _hyper_1_1_chunk remained.
+Inserted synthetic iot_mqtt_message rows ret-phase3-expired-a (-31d), -expired-b (-40d), ret-phase3-keep-a (-29d23h), -keep-b (-29d). Backend run once with cleanup test overrides logged:
+  12:56:22.990 iot_mqtt_message retention cleanup deleted 2 rows with received_at < 2026-11-22T04:56:22.969032300Z
+Afterward only keep-a and keep-b remained. Backend was then restarted with normal defaults (PID 53236); source and config have no test overrides.

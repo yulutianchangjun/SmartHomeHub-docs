@@ -1,0 +1,51 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 2 tests
+
+Processing test_phase3 in host environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_phase3\test_main.cpp:582: test_metric_ranges_and_invalid_readings	[PASSED]
+test\test_phase3\test_main.cpp:583: test_telemetry_payload_shape_and_units	[PASSED]
+test\test_phase3\test_main.cpp:584: test_sensor_fault_event_and_diagnostic_sanitizing	[PASSED]
+test\test_phase3\test_main.cpp:585: test_config_applied_payload_shapes_success_and_failure	[PASSED]
+test\test_phase3\test_main.cpp:586: test_telemetry_topic_and_retention	[PASSED]
+test\test_phase3\test_main.cpp:587: test_aht20_crc_status_and_conversion	[PASSED]
+test\test_phase3\test_main.cpp:588: test_bmp280_calibration_and_pressure_compensation	[PASSED]
+test\test_phase3\test_main.cpp:589: test_bh1750_conversion	[PASSED]
+test\test_phase3\test_main.cpp:590: test_telemetry_scheduler_is_wrap_safe_and_has_no_catch_up	[PASSED]
+test\test_phase3\test_main.cpp:591: test_sensor_fault_limiter_is_per_metric_and_rate_limited	[PASSED]
+test\test_phase3\test_main.cpp:592: test_config_controller_applies_newer_version_and_persists	[PASSED]
+test\test_phase3\test_main.cpp:593: test_config_controller_duplicate_and_lower_versions_are_noops	[PASSED]
+test\test_phase3\test_main.cpp:594: test_config_controller_rejects_invalid_newer_configs	[PASSED]
+test\test_phase3\test_main.cpp:595: test_config_controller_persist_failure_keeps_old_state	[PASSED]
+test\test_phase3\test_main.cpp:596: test_config_controller_ignores_uncorrelatable_messages	[PASSED]
+----------------- host:test_phase3 [PASSED] Took 2.85 seconds -----------------
+
+Processing test_protocol in host environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_protocol\test_main.cpp:676: test_topics_and_uuid_helpers	[PASSED]
+test\test_protocol\test_main.cpp:677: test_full_default_state_snapshot	[PASSED]
+test\test_protocol\test_main.cpp:678: test_availability_lwt_and_online_snapshots	[PASSED]
+test\test_protocol\test_main.cpp:679: test_ack_accepted_and_rejected_shapes	[PASSED]
+test\test_protocol\test_main.cpp:680: test_result_success_failure_and_event_shapes	[PASSED]
+test\test_protocol\test_main.cpp:681: test_valid_fan_commands_and_expiry_boundary	[PASSED]
+test\test_protocol\test_main.cpp:682: test_other_or_malformed_commands	[PASSED]
+test\test_protocol\test_main.cpp:683: test_handler_ack_then_result_then_full_state	[PASSED]
+test\test_protocol\test_main.cpp:684: test_success_with_unchanged_power_still_sends_state	[PASSED]
+test\test_protocol\test_main.cpp:685: test_duplicate_message_id_replays_cached_replies_without_execution	[PASSED]
+test\test_protocol\test_main.cpp:686: test_same_command_id_new_message_id_after_success_replays	[PASSED]
+test\test_protocol\test_main.cpp:687: test_rejections_change_nothing_and_use_expected_codes	[PASSED]
+test\test_protocol\test_main.cpp:688: test_gpio_failure_keeps_state_and_reports_failure	[PASSED]
+test\test_protocol\test_main.cpp:689: test_abort_pending_prevents_execution_and_allows_fresh_retry	[PASSED]
+test\test_protocol\test_main.cpp:690: test_recent_cache_is_bounded_to_32	[PASSED]
+---------------- host:test_protocol [PASSED] Took 2.70 seconds ----------------
+
+=================================== SUMMARY ===================================
+Environment    Test           Status    Duration
+-------------  -------------  --------  ------------
+host           test_phase3    PASSED    00:00:02.850
+host           test_protocol  PASSED    00:00:02.696
+================= 30 test cases: 30 succeeded in 00:00:05.546 =================

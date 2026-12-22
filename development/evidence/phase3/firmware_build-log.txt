@@ -1,0 +1,38 @@
+Processing esp32dev (platform: https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (55.3.313) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.13 
+ - framework-arduinoespressif32-libs @ 5.5.0+sha.a45de8ccca1 
+ - tool-esptoolpy @ 5.6.0 
+ - tool-xtensa-esp-elf-gdb @ 17.1.0+20260402 
+ - toolchain-xtensa-esp-elf @ 14.4.0+20261030
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain+, Compatibility ~ soft
+Found 47 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ArduinoJson @ 7.4.3
+|-- app_core
+|-- Networking @ 3.3.13
+|-- WiFi @ 3.3.13
+|-- wolfMQTT @ 2.2.0
+|-- Preferences @ 3.3.13
+|-- Wire @ 3.3.13
+Building in release mode
+Retrieving maximum program size .pio\build\esp32dev\firmware.elf
+Checking size .pio\build\esp32dev\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  20.9% (used 68428 bytes from 327680 bytes)
+Flash: [========  ]  81.7% (used 1070222 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 14.22 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+esp32dev       SUCCESS   00:00:14.222
+========================= 1 succeeded in 00:00:14.222 =========================

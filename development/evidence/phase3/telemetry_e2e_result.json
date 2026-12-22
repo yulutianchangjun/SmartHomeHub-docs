@@ -1,0 +1,280 @@
+{
+  "generatedAt": "2026-12-22T05:03:36.062Z",
+  "passed": 30,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "backend health UP",
+      "status": "PASS",
+      "detail": {
+        "database": "UP",
+        "mqtt": "CONNECTED"
+      }
+    },
+    {
+      "name": "admin login",
+      "status": "PASS",
+      "detail": "admin"
+    },
+    {
+      "name": "valid availability ONLINE updates lastSeenAt and is broadcast",
+      "status": "PASS",
+      "detail": {
+        "before": "2026-12-22T04:58:29.795Z",
+        "after": "2026-12-22T05:03:27.149Z"
+      }
+    },
+    {
+      "name": "latest returns five metrics ordered by metric",
+      "status": "PASS",
+      "detail": [
+        "humidity",
+        "illuminance",
+        "presence",
+        "pressure",
+        "temperature"
+      ]
+    },
+    {
+      "name": "one telemetry message persists five valid points, emits one ordered WS event",
+      "status": "PASS",
+      "detail": {
+        "messageId": "7fa88a8f-5495-4352-9437-0f4fbd5d399a",
+        "points": [
+          "humidity",
+          "illuminance",
+          "presence",
+          "pressure",
+          "temperature"
+        ]
+      }
+    },
+    {
+      "name": "partial invalid telemetry keeps valid humidity only; invalid does not overwrite latest",
+      "status": "PASS",
+      "detail": {
+        "messageId": "d3d18d8e-5cee-4aee-8601-7be3de0ec7fa",
+        "storedRows": 1,
+        "rawFlag": "false"
+      }
+    },
+    {
+      "name": "all-invalid telemetry is retained only in raw ledger, no latest change, no WS",
+      "status": "PASS",
+      "detail": {
+        "messageId": "bf866158-defc-44f9-a635-dc836c705700"
+      }
+    },
+    {
+      "name": "duplicate telemetry envelope is idempotent (ledger, telemetry, WS)",
+      "status": "PASS",
+      "detail": {
+        "messageId": "5ad75a03-0499-4ec7-bc4e-f69f9e31395f"
+      }
+    },
+    {
+      "name": "invalid telemetry (range, missing/extra fields, unit, metric, timestamp) is rejected before ledger",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          "out_of_range",
+          "missing_valid",
+          "unknown_metric",
+          "extra_property",
+          "wrong_unit",
+          "future_timestamp",
+          "pre_2000_timestamp"
+        ]
+      }
+    },
+    {
+      "name": "older valid reading is stored and broadcast but does not replace latest",
+      "status": "PASS",
+      "detail": {
+        "messageId": "f12189a2-6fe5-42be-bc32-5a2cf78eb739"
+      }
+    },
+    {
+      "name": "same-timestamp later reading replaces latest (>= rule)",
+      "status": "PASS",
+      "detail": {
+        "messageId": "73b0874f-2ff2-4685-96c9-5a3c3f8fc9bf"
+      }
+    },
+    {
+      "name": "reading older than current latest by 1 ms does not replace it",
+      "status": "PASS",
+      "detail": {
+        "messageId": "f0358c49-57fe-45a1-b4bc-b6d1782beabd"
+      }
+    },
+    {
+      "name": "raw history returns the three inserted points in recordedAt order",
+      "status": "PASS",
+      "detail": [
+        20.0,
+        30.0,
+        40.0
+      ]
+    },
+    {
+      "name": "raw history from/to is inclusive at both boundaries",
+      "status": "PASS",
+      "detail": {
+        "from": "2026-12-22T05:00:10.000Z",
+        "to": "2026-12-22T05:01:10.000Z"
+      }
+    },
+    {
+      "name": "1m numeric buckets: avg/min/max/count and UTC bucketStart",
+      "status": "PASS",
+      "detail": [
+        {
+          "bucketStart": "2026-12-22T05:00:00.000Z",
+          "avg": 25.0,
+          "min": 20.0,
+          "max": 30.0,
+          "count": 2
+        },
+        {
+          "bucketStart": "2026-12-22T05:01:00.000Z",
+          "avg": 40.0,
+          "min": 40.0,
+          "max": 40.0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "1m presence buckets: trueCount/totalCount/trueRatio",
+      "status": "PASS",
+      "detail": [
+        {
+          "bucketStart": "2026-12-22T05:00:00.000Z",
+          "trueCount": 2,
+          "totalCount": 2,
+          "trueRatio": 1.0
+        },
+        {
+          "bucketStart": "2026-12-22T05:01:00.000Z",
+          "trueCount": 0,
+          "totalCount": 1,
+          "trueRatio": 0.0
+        }
+      ]
+    },
+    {
+      "name": "1h buckets aggregate the same three numeric readings",
+      "status": "PASS",
+      "detail": [
+        {
+          "bucketStart": "2026-12-22T05:00:00.000Z",
+          "avg": 30.0,
+          "min": 20.0,
+          "max": 40.0,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "history defaults: 1m interval; raw 1h, 1m 24h, 1h 30d window",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "invalid interval -> 400 VALIDATION_ERROR",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "invalid metric -> 400 VALIDATION_ERROR",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "raw window >2h -> 400 (not truncated)",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "1m window >24h -> 400",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "1h window >30d -> 400",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "from == to -> 400",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "from > to -> 400",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "malformed from -> 400",
+      "status": "PASS",
+      "detail": {
+        "status": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "raw window exactly 2h accepted",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "unknown device history -> 404",
+      "status": "PASS",
+      "detail": {
+        "status": 404,
+        "code": "DEVICE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "history without JWT -> 401",
+      "status": "PASS",
+      "detail": {
+        "status": 401,
+        "code": "AUTH_TOKEN_MISSING"
+      }
+    },
+    {
+      "name": "no STOMP ERROR frame during telemetry checks",
+      "status": "PASS",
+      "detail": {
+        "eventCount": 10
+      }
+    }
+  ]
+}

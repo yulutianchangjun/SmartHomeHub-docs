@@ -1,7 +1,7 @@
 # 分阶段开发计划与质量门禁（V1.0）
 
 > 依据：[init_project_doc.md](../init_project_doc.md) §16–§18、[SYSTEM_ARCHITECTURE.md](../architecture/SYSTEM_ARCHITECTURE.md)、[OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)。
-> **执行状态更新（2026-12-22 01:32）：Phase 0、Phase 1 已交付；用户已确认「开始 Phase 2」。Phase 2 第一垂直切片 `fan.setPower` 的后端软件验证与模拟设备闭环通过，ESP32 固件通过 PlatformIO 交叉编译、15/15 主机测试和载荷 schema 校验；仍无真机烧录/串口/实板动作证据，Phase 2 真机验收未完成。实际实现、验证证据与未验边界见 [PHASE2_VERIFICATION.md](PHASE2_VERIFICATION.md)。** 下方 §2 的“未开始”、§4 的“下一阶段，未开始”及“等待确认”等句子保留为 Phase 1 计划时点的快照，不表示当前状态；本计划的阶段门禁原文仍然适用。
+> **执行状态更新（2026-12-22 13:05）：Phase 0、Phase 1 已交付；用户已确认并推进了 Phase 2 第一垂直切片与 Phase 3 环境遥测的软件部分。Phase 2 的 `fan.setPower` 后端软件验证与模拟设备闭环通过，ESP32 固件通过 PlatformIO 交叉编译、15/15 主机测试和载荷 schema 校验；Phase 3 的环境遥测、历史聚合与 30 天保留通过真实数据库+MQTT 模拟设备 30/30 检查，固件通过 `esp32dev` 编译、30/30 host 测试与 21 条载荷 schema 校验。** 两个阶段仍无真机烧录/串口/实板动作或传感器读数证据，真机验收项未完成。实际实现、验证证据与未验边界见 [PHASE2_VERIFICATION.md](PHASE2_VERIFICATION.md) 与 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md)。下方 §2 的“未开始”、§4 的“下一阶段，未开始”及“等待确认”等句子保留为 Phase 1 计划时点的快照，不表示当前状态；本计划的阶段门禁原文仍然适用。
 
 ## 1. 推进原则（硬约束）
 

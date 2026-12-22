@@ -147,7 +147,7 @@
 | T-TEL-02 | 一个 reading valid=false（无 value）；其余 valid=true | valid=false 不写有效遥测（仅原始入站记录）；后端不会把它当 0 值；仍按消息整体处理其余合法 reading；正确告警/字段 |
 | T-TEL-03 | 重复 telemetry messageId | 仅一次持久化/WS/自动化触发；唯一约束生效；重启后仍去重 |
 | T-TEL-04 | 缺 metric、缺 data、value 超范围/类型错、unit 不符 | schema 拒绝/隔离；不能补 0 或猜值；不产生聚合/规则触发 |
-| T-TEL-05 | 超时时间窗 `from/to`、`interval=1m/1h`、空区间 | `time_bucket` 结果 avg/min/max/count 正确，含/不含边界符合闭区间约定；空返回空数组；非法 interval 422 |
+| T-TEL-05 | 超时时间窗 `from/to`、`interval=1m/1h`、空区间 | `time_bucket` 结果 avg/min/max/count 正确，含/不含边界符合闭区间约定；空返回空数组；非法 interval → `400 VALIDATION_ERROR` |
 | T-TEL-06 | 保留政策：时间推进 31 天后有效遥测被删、无效原始保留按文档 | 实际 TimescaleDB policy 验证或 Phase 4 记录为未验；不得用 SQLite/PGlite 代替证据 |
 | T-TEL-07 | 注入无效 JSON/超长 payload/高频突发 | 长度上限 256KiB 等限制有效；系统限流/记录，不 OOM；不会持久化巨量垃圾 |
 | T-TEL-08 | 后端重启/设备断线期间遥测 | 重连后 QoS1 无重复/无明显永久丢；旧遥测不覆盖更新的 latest（按时间语义） |

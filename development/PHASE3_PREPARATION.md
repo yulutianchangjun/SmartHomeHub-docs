@@ -2,6 +2,7 @@
 
 > 用户输入：`C:\Users\23678\Desktop\Phase 3启动前准备工作.md`。本页记录“Phase 3 启动前”的代码管理、环境迁移、后端配置与硬件结构重构；它**不是** [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) 中 Phase 3 环境监测业务的完成记录。
 > 边界：按用户要求“暂不进行真机测试，默认能用”，本轮硬件只做结构重构和既有主机侧编译/测试，没有烧录、串口或真板验收。
+> **时点说明（2026-12-22 午后）**：用户随后确认开始 Phase 3；环境监测的实现、验证与未验边界见 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md)。另有一条实测运维教训：用逻辑 dump `pg_restore` 恢复 TimescaleDB 后，须执行 `SELECT timescaledb_pre_restore(); SELECT timescaledb_post_restore();`，否则 retention job 1000 的 `next_start` 为 NULL、另一个 job 会记 “job crash detected”。本轮已执行并确认恢复调度。
 
 ## 1. 结果摘要
 
@@ -102,4 +103,4 @@
 - 旧 named volumes（`smart-env-hub-dev_postgres_data`、`smart-env-hub-dev_emqx_data`、`smart-env-hub-dev_emqx_log`）保留为迁移回滚备份，尚未删除；确认无需回滚并获用户同意后才可清理。
 - 本地 profile 凭据仅保存在未跟踪的 `application-local.yml`，文档/示例绝不含真实值。部署前必须改为环境变量注入并轮换任何曾用于演示的本地密钥。
 - `E:\DevTools\Docker` 下的两个共享编排不在任何 Git 仓库中，故只能留在本机；Runbook 见本页 §3 与后端 README。仓库根部署 Compose 仍是旧部署资产，不能当作本地共享编排使用。
-- 本页是 Phase 3 启动前的准备记录；Phase 3 环境监测功能（传感器驱动、真实遥测、UI）尚未开始。
+- 本页是 Phase 3 启动前的准备记录；其后的 Phase 3 环境监测实现与未验边界以 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) 为准（这里“尚未开始”的表述仅适用于启动前时点）。
