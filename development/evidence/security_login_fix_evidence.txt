@@ -1,0 +1,34 @@
+Security login fix evidence — 2026-12-22 (Asia/Shanghai), local backend
+=====================================================================
+Command: mvn -q test (cwd backend_code)
+Result: exit 0; surefire XML: suites=5 tests=22 failures=0 errors=0 skipped=0
+New test class: com.smartenvhub.framework.security.DatabaseUserDetailsServiceTest (3 tests)
+
+Command: mvn -q -DskipTests package (cwd backend_code)
+Result: exit 0
+Jar: iot-app-boot/target/iot-app-boot-0.1.0-SNAPSHOT.jar
+Size: 39,401,381 bytes; LastWriteTime: 2026-12-22 21:25:26 local
+Startup: URL http://127.0.0.1:8080, profile local
+Startup log: "Started SmartEnvHubApplication in 13.062 seconds"
+Startup security evidence:
+  Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+  count("Using generated security password") = 0
+  count("inMemoryUserDetailsManager") = 0
+  ERROR lines in startup log = 0; stderr size = 0
+Health: GET /api/v1/health -> 200, data.status=UP, database=UP, mqtt=CONNECTED, outboxPending=0
+
+Auth probes:
+  POST /api/v1/auth/login (admin + local admin password) -> 200, success=true, user.role=ADMIN, tokenLen=171
+  GET /api/v1/auth/me (Bearer) -> 200
+  GET /api/v1/devices (Bearer) -> 200, success=true, count=1
+  GET /api/v1/automation/rules (Bearer) -> 200, success=true
+  GET /api/v1/operation-logs?page=1&size=2 (Bearer) -> 200, success=true
+  POST /api/v1/auth/login (admin + deliberately wrong password) -> 401, AUTH_INVALID_CREDENTIALS
+  GET /api/v1/devices (no token) -> 401
+  GET /api/v1/devices (HTTP Basic admin) -> 401
+  POST /api/v1/auth/login (old generated user + old generated password) -> 401, AUTH_INVALID_CREDENTIALS
+
+Maven test note: the logged IllegalStateException "database temporarily unavailable" is expected from
+MqttMessageRetentionJobTest.scheduledRunSwallowsFailureSoAFutureRunCanRetry (tests that failures are swallowed).
+
+Credentials are intentionally NOT in this tracked file. See local docs/LOCAL_ACCOUNTS.md (gitignored).
