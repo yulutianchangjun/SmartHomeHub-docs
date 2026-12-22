@@ -45,6 +45,7 @@ CREATE INDEX idx_sys_user_role_enabled ON sys_user (role, enabled);
 
 CREATE TABLE iot_device (
     device_id                   VARCHAR(32) PRIMARY KEY,
+    sn                          VARCHAR(32)  NOT NULL DEFAULT ('SHH-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 12))),
     name                        VARCHAR(100) NOT NULL,
     model                       VARCHAR(100) NOT NULL,
     firmware_version            VARCHAR(32),
@@ -56,6 +57,8 @@ CREATE TABLE iot_device (
     created_at                  TIMESTAMPTZ  NOT NULL DEFAULT now(),
     updated_at                  TIMESTAMPTZ  NOT NULL DEFAULT now(),
     CONSTRAINT ck_iot_device_id_pattern CHECK (device_id ~ '^[a-z0-9][a-z0-9-]{2,31}$'),
+    CONSTRAINT uq_iot_device_sn UNIQUE (sn),
+    CONSTRAINT ck_iot_device_sn_format CHECK (sn ~ '^[A-Z0-9][A-Z0-9-]{5,31}$'),
     CONSTRAINT ck_iot_device_availability CHECK (availability IN ('UNKNOWN', 'ONLINE', 'OFFLINE')),
     CONSTRAINT ck_iot_device_automation_versions CHECK (
         automation_version >= 0
@@ -67,6 +70,20 @@ COMMENT ON TABLE  iot_device IS '设备主数据；配置版本存于 iot_device
 COMMENT ON COLUMN iot_device.availability IS '持久化的可用性状态机结果；REST online 是响应时实时判断';
 COMMENT ON COLUMN iot_device.automation_version IS 'DEVICE 规则集 desired 版本，只增；BACKEND 规则写入不影响';
 COMMENT ON COLUMN iot_device.automation_applied_version IS '设备确认已应用的版本；从未确认 NULL（读作 0），不得大于 desired';
+COMMENT ON COLUMN iot_device.sn IS '设备唯一序列号，INSERT 时由数据库默认表达式随机生成，用户凭 SN 绑定；不随 MQTT 报文变化';
+
+-- Phase7：用户与设备绑定关系。绑定只是归属/可见性关系，不引入设备级权限位；
+-- 一个用户可以绑定多台设备，一台设备也可以被多个用户绑定。
+CREATE TABLE iot_user_device (
+    id          BIGINT GENERATED ALWAYS AS IDENTITY,
+    user_id     BIGINT       NOT NULL REFERENCES sys_user (id) ON DELETE CASCADE,
+    device_id   VARCHAR(32)  NOT NULL REFERENCES iot_device (device_id) ON DELETE CASCADE,
+    bound_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    CONSTRAINT pk_iot_user_device PRIMARY KEY (id),
+    CONSTRAINT uq_iot_user_device_user_device UNIQUE (user_id, device_id)
+);
+CREATE INDEX idx_iot_user_device_device ON iot_user_device (device_id);
+COMMENT ON TABLE iot_user_device IS '用户-设备绑定关系；POST /devices/bind 按 SN 建联，DELETE /devices/{id}/binding 解除';
 
 CREATE TABLE iot_device_capability (
     device_id      VARCHAR(32)  NOT NULL REFERENCES iot_device (device_id) ON DELETE CASCADE,

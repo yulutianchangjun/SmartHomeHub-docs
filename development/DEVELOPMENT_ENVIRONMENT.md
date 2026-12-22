@@ -149,3 +149,12 @@ TZ=Asia/Shanghai
 - [ ] Docker daemon 可用（或用户给出可复用环境）；`.env` 本地安全配置；无端口冲突。
 - [ ] 真实 PostgreSQL+TimescaleDB 可执行 `schema.sql`、`seed.sql`，记录已验证结论代替“待验证”。
 - [ ] 其余工具链版本/锁文件与硬件实测按阶段完成；不满足时列出阻塞，不虚构结果。
+
+## 10. Phase 7 启动前工作实际环境记录（2026-12-23）
+
+- **后端**：JDK 17 + Maven 3.9.16；持久层改 MyBatis-Plus **3.5.15** Spring Boot 3 starter，Mapper XML 在 `iot-app-*/src/main/resources/mapper/`，JSqlparser 与 Spring Boot 依赖由根 `pom.xml` 管理；`com.smartenvhub` 坐标/Boot 3.x 不变。新增本地迁移 [migrations/phase7_device_binding.sql](../database/migrations/phase7_device_binding.sql) 已应用于本地 `graduation_thesis`。后端测试 `mvn -q test` 26/26。
+- **桌面**：Tauri 2 + Rust 1.99.1 GNU 工具链（`src-tauri/Cargo.lock` 存在）、Vue 3 + TypeScript；Node v25.7.0/pnpm 11.10.0 已用于 Phase 6/Tauri 构建，本轮沿用。桌面 `pnpm typecheck` 0、Vitest 50/50、Vite build、`pnpm exec tauri build --no-bundle` 成功（`app.exe` 21,865,429 B）；无需安装新工具链。标识符 `com.smarthomehub.desktop`，环境变量示例 `VITE_SMARTHOMEHUB_SERVER_URL`。
+- **移动**：Flutter 3.47.6 / Dart 3.13.5（`E:\DevTools\Dart_JDK\flutter`）、Android SDK 36、JDK17；构建时设 `ANDROID_USER_HOME=mobile_code/.android-user-home`（该目录本地存在且不入库），`flutter analyze --no-pub` 0 issue、`flutter test --no-pub` 26/26、`flutter build apk --debug` 成功（APK 209,876,304 B）。Flutter 工程名/Android applicationId/namespace 改为 `com.smarthomehub.smart_home_hub_mobile`。
+- **固件**：PlatformIO Core 6.2.0（`E:\DevTools\platformIO\Home\penv\Scripts\pio.exe`），host 66/66、esp32dev SUCCESS（RAM 15.9%、Flash 88.6%）、schema 26 payload 校验通过；新接口头文件与 ESP32 适配已加入，但**未烧录真机**。
+- **GitHub**：`gh` 已登录账号 `yulutianchangjun`（scopes 含 `repo`）；四个公开仓库及 v1.0.0 release 的 URL 记录在 [PHASE7_VERIFICATION.md](PHASE7_VERIFICATION.md)。
+- 真实凭据只保存在本地 `docs/LOCAL_ACCOUNTS.md`（gitignored），本文与仓库均不写入密码/Token/密钥。

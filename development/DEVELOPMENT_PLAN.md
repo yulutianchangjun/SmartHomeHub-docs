@@ -155,3 +155,5 @@ Phase 3 完成后，UI 只通过 REST/WS 消费环境数据；后端新增测量
 - [ ] 输出：变更文件清单、测试结果、遗留问题/下一阶段前置条件。
 
 **下一次进入开发的起点**：用户确认 → 确认 Q-07/Docker 可用 → 执行 P2-01；在写任何 Phase 2 业务代码前再次汇报该阶段计划内的 scope/验收基线。
+
+> **2026-12-23 执行注记（与 §9 完整系统验收区分）**：用户另以《Phase 7启动前工作》追加了一轮前置改造并已实现：MyBatis-Plus 持久层与 yudao 风格目录、设备 SN 与 `iot_user_device` 绑定/访问隔离、固件 SoftAP+串口配网/NVS/接口声明、桌面与移动端 SN 绑定入口、统一 SmartHomeHub 品牌、四个 public 仓库及 v1.0.0 release。该轮成果见 [PHASE7_VERIFICATION.md](PHASE7_VERIFICATION.md) 与 [TEST_PLAN.md](TEST_PLAN.md) §8.2（T-P7-01…06）；**它不代表 §9 的 SYS-01…12 全部系统级验收（尤其真机烧录/断电/故障注入）已经通过**，原 §9 仍保留待后续完整联调执行。

@@ -1,0 +1,48 @@
+$ vue-tsc -b && vite build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 5546 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         0.55 kB │ gzip:   0.36 kB
+dist/assets/EnvironmentView-tEmOTX9D.css                3.70 kB │ gzip:   1.04 kB
+dist/assets/HistoryView-CDbnjJTU.css                    5.00 kB │ gzip:   1.32 kB
+dist/assets/ControlView-eGJh4Ie8.css                    6.68 kB │ gzip:   1.54 kB
+dist/assets/LoginView-DQPJKcDh.css                      7.09 kB │ gzip:   2.11 kB
+dist/assets/SettingsView-D6PFv8VK.css                   8.14 kB │ gzip:   1.79 kB
+dist/assets/OperationLogsView-JZ8iJlbZ.css              8.52 kB │ gzip:   2.02 kB
+dist/assets/AutomationView-D1bgzV3V.css                 8.92 kB │ gzip:   2.10 kB
+dist/assets/AutomationEditorView-CwgcNY4p.css           9.26 kB │ gzip:   2.01 kB
+dist/assets/DashboardView-DcJlAdj5.css                 10.46 kB │ gzip:   2.54 kB
+dist/assets/index-CUuUiN7f.css                         18.10 kB │ gzip:   4.85 kB
+dist/assets/check-7X82lsfi.js                           0.13 kB │ gzip:   0.14 kB
+dist/assets/clock-3-Du61bpgS.js                         0.17 kB │ gzip:   0.17 kB
+dist/assets/user-Bbonzs-n.js                            0.20 kB │ gzip:   0.18 kB
+dist/assets/info-CaOGT7FC.js                            0.21 kB │ gzip:   0.18 kB
+dist/assets/activity-XZTY3hUG.js                        0.24 kB │ gzip:   0.20 kB
+dist/assets/triangle-exclamation-point-zNJwAZdA.js      0.33 kB │ gzip:   0.24 kB
+dist/assets/save-DA4LI_XZ.js                            0.33 kB │ gzip:   0.23 kB
+dist/assets/trash-DNDZarPW.js                           0.35 kB │ gzip:   0.23 kB
+dist/assets/timer-CqHUHi8i.js                           0.36 kB │ gzip:   0.24 kB
+dist/assets/circle-x-BRNq64jj.js                        0.41 kB │ gzip:   0.24 kB
+dist/assets/server-DZ6aQwOC.js                          0.47 kB │ gzip:   0.28 kB
+dist/assets/gauge-CvgPS1O0.js                           0.51 kB │ gzip:   0.34 kB
+dist/assets/lightbulb-KEd2f1lA.js                       0.93 kB │ gzip:   0.47 kB
+dist/assets/automation-kVoa2RvY.js                      3.15 kB │ gzip:   1.30 kB
+dist/assets/EnvironmentView-DhBFAB53.js                 6.12 kB │ gzip:   3.04 kB
+dist/assets/LoginView-Ct0r3EdG.js                       6.24 kB │ gzip:   2.92 kB
+dist/assets/OperationLogsView-DRYpTVNo.js              12.17 kB │ gzip:   4.92 kB
+dist/assets/AutomationView-CFE5H1US.js                 12.82 kB │ gzip:   4.79 kB
+dist/assets/SettingsView-BGHYmobV.js                   13.80 kB │ gzip:   5.57 kB
+dist/assets/DashboardView-BIr8R5vi.js                  14.29 kB │ gzip:   5.17 kB
+dist/assets/ControlView-J0z4k93t.js                    14.44 kB │ gzip:   5.55 kB
+dist/assets/AutomationEditorView-9pIT5pBg.js           19.60 kB │ gzip:   7.06 kB
+dist/assets/HistoryView-CkzPqgQf.js                 1,124.91 kB │ gzip: 373.84 kB
+dist/assets/index-Da2xH26u.js                       1,540.84 kB │ gzip: 428.36 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.31s

@@ -1,0 +1,286 @@
+{
+  "phase": "Phase7",
+  "startedAt": "2026-12-22T16:56:37.651513+00:00",
+  "finishedAt": "2026-12-22T16:56:39.500144+00:00",
+  "base": "http://127.0.0.1:8080/api/v1",
+  "temporaryUsers": [
+    "phase7_e2e_a",
+    "phase7_e2e_b"
+  ],
+  "outcome": "passed",
+  "total": 35,
+  "passed": 35,
+  "checks": [
+    {
+      "name": "admin login",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "admin device list contains device with generated SN",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "count": 1
+      }
+    },
+    {
+      "name": "SN matches expected migration format",
+      "passed": true,
+      "detail": {
+        "sn": "SHH-D543B5E57DA6"
+      }
+    },
+    {
+      "name": "temporary USER account A login",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "unbound USER A sees zero devices",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "unbound USER A denied device detail",
+      "passed": true,
+      "detail": {
+        "httpStatus": 403,
+        "code": "ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "unbound USER A denied device state",
+      "passed": true,
+      "detail": {
+        "httpStatus": 403,
+        "code": "ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "unknown SN rejected without binding",
+      "passed": true,
+      "detail": {
+        "httpStatus": 404,
+        "code": "DEVICE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "missing SN rejected by validation",
+      "passed": true,
+      "detail": {
+        "httpStatus": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "non-string SN rejected by validation",
+      "passed": true,
+      "detail": {
+        "httpStatus": 400,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "name": "USER A binds by lowercase SN (normalized)",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "deviceId": "esp32-main"
+      }
+    },
+    {
+      "name": "repeated binding is idempotent",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "bindingRows": 1
+      }
+    },
+    {
+      "name": "USER A now sees exactly the bound device with SN",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "count": 1
+      }
+    },
+    {
+      "name": "bound USER A reads device detail",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "bound USER A can GET /devices/esp32-main/state",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET /devices/esp32-main/availability",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET /devices/esp32-main/capabilities",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET /devices/esp32-main/config",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET /devices/esp32-main/events?page=1&size=5",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET /commands?deviceId=esp32-main&page=1&size=5",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET /automation/rules?deviceId=esp32-main&page=1&size=5",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET /automation/logs?deviceId=esp32-main&page=1&size=5",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET /devices/esp32-main/telemetry/latest",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A can GET telemetry history (1h/24h)",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "code": "SUCCESS"
+      }
+    },
+    {
+      "name": "bound USER A reaches command validation (offline device -> DEVICE_OFFLINE, not ACCESS_DENIED)",
+      "passed": true,
+      "detail": {
+        "httpStatus": 409,
+        "code": "DEVICE_OFFLINE"
+      }
+    },
+    {
+      "name": "unbound USER B sees zero devices",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "unbound USER B denied device detail while A is bound",
+      "passed": true,
+      "detail": {
+        "httpStatus": 403,
+        "code": "ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "unbound USER B denied command list for device",
+      "passed": true,
+      "detail": {
+        "httpStatus": 403,
+        "code": "ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "unbound USER B denied automation rules for device",
+      "passed": true,
+      "detail": {
+        "httpStatus": 403,
+        "code": "ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "USER A unbinds own device",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "after unbind USER A list is empty again",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "after unbind USER A denied device detail",
+      "passed": true,
+      "detail": {
+        "httpStatus": 403,
+        "code": "ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "unbind when not bound is reported removed=false",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "ADMIN still sees the device after test users unbind",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "binding actions were written to admin operation log",
+      "passed": true,
+      "detail": {
+        "httpStatus": 200,
+        "sampleCount": 5
+      }
+    }
+  ]
+}

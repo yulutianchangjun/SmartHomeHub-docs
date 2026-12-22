@@ -1,7 +1,7 @@
-# Smart Environment Hub · 智能环境感知与设备联动控制系统 · 文档索引
+# SmartHomeHub · 智能家居控制系统 · 文档索引
 
-> 版本：v1.9（Phase 0–6 的软件范围已交付；另有 2026-12-22 Spring Security 登录认证修复与连接故障修复）
-> 硬件对象：一块基于 ESP32-WROOM-32 的智能环境监测与控制开发板（`esp32-main`）
+> 版本：v2.0（Phase 0–6 的软件范围已交付；另有 2026-12-22 Spring Security 登录认证修复与连接故障修复；2026-12-23 完成「Phase 7 启动前工作」）
+> 硬件对象：一块基于 ESP32-WROOM-32 的智能家居开发板（`esp32-main`）
 > 业务范围：环境监测、远程控制、设备状态、自动化规则（设备本地 / 后端）、告警记录
 
 ## 1. 当前阶段
@@ -17,6 +17,7 @@
 - **Phase 6（Tauri 桌面端，2026-12-22 获用户确认开始）软件范围已实现**：`desktop_code` 已有 Tauri 2 + Rust + Vue 3 + TypeScript + Pinia + Naive UI + ECharts 工程，含 DPAPI 会话存储、登录/路由守卫、运行总览、环境/历史、设备控制、自动化规则/编辑/日志、设置及 ADMIN 操作日志；通过 `pnpm typecheck`（exit 0）、**50/50** Vitest、2/2 Rust 单测、Vite 生产构建与 Tauri release `--no-bundle` 构建（`app.exe` 21,866,461 B），并完成进程/窗口级启动烟测。**没有真实后端/EMQX 的 UI 端到端、人工点击实屏验收，也没有 MSI/NSIS 安装包（WiX 下载阻塞）**；未验边界、证据和复现命令见 [PHASE6_VERIFICATION.md](development/PHASE6_VERIFICATION.md)。
 - **登录认证修复（2026-12-22）**：新增 `DatabaseUserDetailsService` 将 Spring Security `UserDetailsService` 映射到 `public.sys_user`，Spring Boot 不再生成默认 `user` 内存用户及启动临时密码；后端 22/22 单测、重新打包与真实启动/REST 登录验证通过。修复记录见 [SECURITY_LOGIN_FIX.md](development/SECURITY_LOGIN_FIX.md)；**本机登录账号、EMQX Dashboard 与 MQTT 账号密码只写在不入库的本机 `docs/LOCAL_ACCOUNTS.md`**（已忽略）。
 - **连接故障修复（2026-12-22）**：用户反馈桌面端、移动端都连不上后端。根因之一是 `SecurityConfig` 禁用了 CORS，桌面端 Tauri WebView 的预检因无 Token 被 401 拦下；已启用 `/api/**` 的 CORS（允许 Tauri/Vite 来源，大小写敏感的生产来源显式配置），新增 4 个 CORS 单测，`mvn -q test` **26/26** 通过，重打包并重启 8080 后实测带 Origin 的预检与实际登录/设备请求均成功。**移动端不是 CORS**：地址必须带 `:8080`，模拟器用 `http://10.0.2.2:8080`，同 Wi‑Fi 真机用 `ipconfig` 的 WLAN 2 地址（不是 WSL 的 `172.31.240.1`）。无手机实机验证；记录与证据见 [CONNECTIVITY_FIX.md](development/CONNECTIVITY_FIX.md) 及 [evidence/connectivity_fix](development/evidence/connectivity_fix/)。
+- **Phase 7 启动前工作（2026-12-22 用户追加，2026-12-23 完成软件范围）**：后端 MyBatis-Plus 持久化 + yudao 风格模块目录；`iot_device.sn` 与 `iot_user_device` 绑定、`/devices/bind` 等接口及设备访问隔离；固件本地 SoftAP/串口配网、NVS 持久化与 `IClock`/`INvsStore`/`IWifiLink`/`IMqttTransport`/`IWifiProvisioning` 接口；桌面/移动端 SN 绑定与统一 **SmartHomeHub** 品牌；四个 GitHub 公开仓库 `SmartHomeHub-*` 及 v1.0.0 release。本轮只做 host/编译与模拟设备 E2E（绑定 35/35，回归 59/59、26/26、30/30）和客户端构建，**无真机烧录/手机实测配网、无本轮 UI 真机点击**。范围、证据与边界见 [PHASE7_VERIFICATION.md](development/PHASE7_VERIFICATION.md)；这不是 DEVELOPMENT_PLAN §9 的完整系统验收。
 
 ## 2. 文档权威性与冲突处理
 
@@ -62,6 +63,7 @@
 | [database/DATABASE_DESIGN.md](database/DATABASE_DESIGN.md) | PostgreSQL + TimescaleDB 表设计、约束、索引、保留策略、投影逻辑 |
 | [database/ER_DIAGRAM.md](database/ER_DIAGRAM.md) | Mermaid ER 图与关系说明 |
 | [database/schema.sql](database/schema.sql) | 可执行 DDL（v1.0） |
+| [database/migrations/phase7_device_binding.sql](database/migrations/phase7_device_binding.sql) | Phase 7 增量迁移：设备 SN 与用户-设备绑定（可重复执行） |
 | [database/seed.sql](database/seed.sql) | 默认设备、配置版本 1、能力目录种子（幂等） |
 
 ### 3.4 硬件
@@ -87,6 +89,7 @@
 | [development/PHASE6_VERIFICATION.md](development/PHASE6_VERIFICATION.md) | Phase 6 Tauri 桌面端实现清单、50 个 Vitest + 2 个 Rust 单测、release exe 证据、打包阻塞与未验边界 |
 | [development/SECURITY_LOGIN_FIX.md](development/SECURITY_LOGIN_FIX.md) | Spring Security UserDetailsService 映射 sys_user、去除默认内存用户、22/22 后端单测与登录验证；本机明文账号说明不入库 |
 | [development/CONNECTIVITY_FIX.md](development/CONNECTIVITY_FIX.md) | 桌面端 CORS 预检修复、26/26 后端单测与真实 CORS 验证；移动端地址说明与边界 |
+| [development/PHASE7_VERIFICATION.md](development/PHASE7_VERIFICATION.md) | Phase 7 启动前工作：MyBatis-Plus/目录重整、SN 绑定与访问隔离、配网/NVS 接口、前端适配与品牌、最终验证和未验边界 |
 
 ## 4. 快速约定（所有文档共同遵守）
 

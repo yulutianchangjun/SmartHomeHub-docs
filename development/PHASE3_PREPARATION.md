@@ -27,14 +27,14 @@
 ### 3.1 PostgreSQL → 共享 PostgreSQL + TimescaleDB
 
 - 共享编排：`E:\DevTools\Docker\postgresql\docker-compose.yml`（项目外，不在 Git），服务/容器名 `postgresql`，镜像由 `postgres:16` 改为 `timescale/timescaledb:2.17.2-pg16`，仍只映射 `127.0.0.1:5432`，保留原数据目录 `./voloumn` 和原有 `POSTGRES_USER/DB`。修改前备份在临时目录。
-- 已停止/移除 Phase 2 的 `smart-env-hub-dev-postgres-1`，后续本地只连共享 `postgresql`。旧 named volume `smart-env-hub-dev_postgres_data` 保留作取证备份，**未删除**。
+- 已停止/移除 Phase 2 的 `smart-home-hub-dev-postgres-1`，后续本地只连共享 `postgresql`。旧 named volume `smart-home-hub-dev_postgres_data` 保留作取证备份，**未删除**。
 - 在共享实例新建 `thesis_app` 角色与 `graduation_thesis` 数据库（`template0` + `C` collation，避开旧 `template1` collation 版本告警）；设置 `shared_preload_libraries='timescaledb'` 并重启容器，用 Phase 2 dump `pg_restore --exit-on-error` 恢复。
 - 恢复验证：`timescaledb 2.17.2`；`public` 17 张表；`iot_telemetry` hypertable 1 个、retention job 1 个；`iot_command=10`、`iot_command_result=8`、`iot_mqtt_message=43`、`iot_telemetry=16`、`iot_device_event=2`、`sys_user=1`，表及序列属主为 `thesis_app`。共享实例中原有的其它数据库未改动。
 
 ### 3.2 EMQX → 共享 EMQX
 
 - 新建 `E:\DevTools\Docker\emqx\docker-compose.yml`：镜像 `emqx/emqx:5.8.6`，容器 `emqx`，只映射 `127.0.0.1:1883` 与 `127.0.0.1:18083`，数据目录 `./voloumn:/opt/emqx/data`，Dashboard 默认密码通过本机 compose 环境变量设置（值不入库/文档），带 `emqx ctl status` healthcheck。
-- 用临时容器把旧 `smart-env-hub-dev_emqx_data` 整卷 `cp -a` 到 `E:\DevTools\Docker\emqx\voloumn`；未删除旧 named volume `smart-env-hub-dev_emqx_data`（回滚备份）。已移除旧 `smart-env-hub-dev-emqx-1`。
+- 用临时容器把旧 `smart-home-hub-dev_emqx_data` 整卷 `cp -a` 到 `E:\DevTools\Docker\emqx\voloumn`；未删除旧 named volume `smart-home-hub-dev_emqx_data`（回滚备份）。已移除旧 `smart-home-hub-dev-emqx-1`。
 - 迁移验证：Dashboard 用原管理员账号登录 200；认证仍为内置 `password_based:built_in_database`（sha256 加盐）两用户；授权仍为内置数据库、`no_match=deny` 的 9 条/用户 ACL；Paho MQTT 5 使用 backend/device 两套账号连接成功，正确主题（含 `smarthome/v1/devices/esp32-main/...` 前缀）QoS1 发布/订阅收到。**重启 emqx 后**健康转 healthy，Dashboard 登录 200 且认证用户/ACL 仍可查，后端健康恢复 `mqtt=CONNECTED`。
 - 仓库根的 `docker-compose.yml`、`.env.example`、`.gitignore` 是部署资产，**不是本轮本地开发入口**；本地开发使用 `E:\DevTools\Docker\postgresql` 与 `...\emqx` 两个共享编排（可分别起停）。根部署 Compose 未被用于本轮本地启动。
 
@@ -46,14 +46,14 @@
 - `application-local.yml`（本机文件，Git 忽略）：Druid 数据源（`DruidDataSource`）、Druid Stat/SLF4J 过滤器（`slow-sql-millis=500`）、`stat-view-servlet`（仅 127.0.0.1、登录保护、reset 关闭）与 `web-stat-filter`、`app.tooling.enabled=true`、Springdoc 开启；写入本机数据库/JWT/MQTT/ADMIN/Druid 凭据。模板 `application-local.example.yml` 同步结构、所有秘密为 `CHANGE_ME_*` 占位符。
 - `application-prod.yml`：显式部署 profile——数据源 `HikariDataSource`（无任何本地缺失回退凭据）、`spring.autoconfigure.exclude` 排除 Druid 自动配置、`app.tooling.enabled=false`、Springdoc API docs/UI 关闭、凭据全部 `${DB_URL}`/`${DB_PASSWORD}`/`${JWT_SECRET}`/`${MQTT_*}`/`${ADMIN_*}` 环境变量、graceful shutdown。
 - `SecurityConfig`：仅当 `app.tooling.enabled=true` 时放行 `/swagger-ui.html`、`/swagger-ui/**`、`/v3/api-docs/**`、`/druid/**`；其余 API 认证与 ADMIN 权限不变。
-- `iot-app-boot/pom.xml` 增：`springdoc-openapi-starter-webmvc-ui 2.8.17`、`druid-spring-boot-3-starter 1.2.28`。`OpenApiConfig`（`@ConditionalOnProperty(app.tooling.enabled=true)`）为本地文档提供 `Smart Env Hub API` 元数据与 `bearerAuth`（HTTP Bearer JWT）Authorize scheme；`/api-docs` 15 条路径。
+- `iot-app-boot/pom.xml` 增：`springdoc-openapi-starter-webmvc-ui 2.8.17`、`druid-spring-boot-3-starter 1.2.28`。`OpenApiConfig`（`@ConditionalOnProperty(app.tooling.enabled=true)`）为本地文档提供 `SmartHomeHub API` 元数据与 `bearerAuth`（HTTP Bearer JWT）Authorize scheme；`/api-docs` 15 条路径。
 - 本轮新增 `backend_code/README.md` 描述 profile、本地启动与 prod 环境变量；`mvn -q test` 2 个既有 Schema 单测通过，`mvn -q -DskipTests package` 成功。
 
 ### 4.2 本地验证（当前保持运行）
 
 - 启动方式：从 `backend_code` 工作目录，默认 profile 为 `local`，`java -Dfile.encoding=UTF-8 -Dlogging.file.name=<临时日志> -jar iot-app-boot/target/iot-app-boot-0.1.0-SNAPSHOT.jar`；当前本地进程监听 **http://127.0.0.1:8080** 并保持运行。
 - `GET /api/v1/health` → `success=true, status=UP, database=UP, mqtt=CONNECTED, outboxPending=0`。
-- **Swagger UI**：`http://127.0.0.1:8080/swagger-ui.html`（302 → `/swagger-ui/index.html` 200 HTML）；`GET /v3/api-docs` 200，OpenAPI 3.1.0，title `Smart Env Hub API`，15 paths，`components.securitySchemes.bearerAuth` = HTTP bearer JWT，global security 要求 `bearerAuth`。从 `/api/v1/auth/login` 取 `accessToken` 后在 Authorize 填入即可（页面允许匿名打开，仅因本地 tooling 开关；业务 API 仍需认证）。
+- **Swagger UI**：`http://127.0.0.1:8080/swagger-ui.html`（302 → `/swagger-ui/index.html` 200 HTML）；`GET /v3/api-docs` 200，OpenAPI 3.1.0，title `SmartHomeHub API`，15 paths，`components.securitySchemes.bearerAuth` = HTTP bearer JWT，global security 要求 `bearerAuth`。从 `/api/v1/auth/login` 取 `accessToken` 后在 Authorize 填入即可（页面允许匿名打开，仅因本地 tooling 开关；业务 API 仍需认证）。
 - **Druid**：`http://127.0.0.1:8080/druid/index.html`（302 → `/druid/login.html`）；用本地 profile 的 `DRUID_USERNAME`/`DRUID_PASSWORD` POST `/druid/submitLogin` 返回 `success`；`/druid/basic.json` `ResultCode=1, Version=1.2.28`，`/druid/sql.json` 返回已记录的 SQL 统计（含 Druid StatFilter 的合并/慢 SQL 阈值配置）。`reset-enable=false`。
 - 登录与受保护 API：ADMIN 凭据来自本地 profile，`POST /api/v1/auth/login` 200 且 `accessToken` 可用；`GET /api/v1/devices` 200。
 
@@ -100,7 +100,7 @@
 ## 6. 未验边界与遗留
 
 - 按用户明确要求本轮不做真机测试；“默认能用”不等同于真板已验证。Q-01（B3 GPIO12 未确认）保持不启用。
-- 旧 named volumes（`smart-env-hub-dev_postgres_data`、`smart-env-hub-dev_emqx_data`、`smart-env-hub-dev_emqx_log`）保留为迁移回滚备份，尚未删除；确认无需回滚并获用户同意后才可清理。
+- 旧 named volumes（`smart-home-hub-dev_postgres_data`、`smart-home-hub-dev_emqx_data`、`smart-home-hub-dev_emqx_log`）保留为迁移回滚备份，尚未删除；确认无需回滚并获用户同意后才可清理。
 - 本地 profile 凭据仅保存在未跟踪的 `application-local.yml`，文档/示例绝不含真实值。部署前必须改为环境变量注入并轮换任何曾用于演示的本地密钥。
 - `E:\DevTools\Docker` 下的两个共享编排不在任何 Git 仓库中，故只能留在本机；Runbook 见本页 §3 与后端 README。仓库根部署 Compose 仍是旧部署资产，不能当作本地共享编排使用。
 - 本页是 Phase 3 启动前的准备记录；其后的 Phase 3 环境监测实现与未验边界以 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) 为准（这里“尚未开始”的表述仅适用于启动前时点）。

@@ -1,8 +1,8 @@
 # REST API 设计（V1.0）
 
-> 状态：设计冻结（Phase 1）｜Base URL：`/api/v1`｜相关：[ERROR_CODES.md](../protocol/ERROR_CODES.md) · [COMMAND_SPECIFICATION.md](../protocol/COMMAND_SPECIFICATION.md) · [DEVICE_STATE.md](../protocol/DEVICE_STATE.md) · [AUTOMATION_PROTOCOL.md](../protocol/AUTOMATION_PROTOCOL.md) · [WEBSOCKET_PROTOCOL.md](WEBSOCKET_PROTOCOL.md) · [DATABASE_DESIGN.md](../database/DATABASE_DESIGN.md)
+> 状态：设计冻结（Phase 1）＋ **2026-12-23 Phase 7 增量（设备 SN 绑定/访问范围，已实现）**｜Base URL：`/api/v1`｜相关：[ERROR_CODES.md](../protocol/ERROR_CODES.md) · [COMMAND_SPECIFICATION.md](../protocol/COMMAND_SPECIFICATION.md) · [DEVICE_STATE.md](../protocol/DEVICE_STATE.md) · [AUTOMATION_PROTOCOL.md](../protocol/AUTOMATION_PROTOCOL.md) · [WEBSOCKET_PROTOCOL.md](WEBSOCKET_PROTOCOL.md) · [DATABASE_DESIGN.md](../database/DATABASE_DESIGN.md) · [PHASE7_VERIFICATION.md](../development/PHASE7_VERIFICATION.md)
 
-本文是手机端与桌面端共用的 HTTP 契约。所有业务能力都从本文件、协议文档与数据库设计中的既有字段推导而来；v1.0 **不提供**用户注册、刷新令牌、设备注册/删除、OTA、PWM 调速、蜂鸣器音调、显示文本、定时任务等接口。
+本文是手机端与桌面端共用的 HTTP 契约。所有业务能力都从本文件、协议文档与数据库设计中的既有字段推导而来；v1.0 **不提供**用户注册、刷新令牌、设备注册/删除、OTA、PWM 调速、蜂鸣器音调、显示文本、定时任务等接口。**2026-12-23 的 Phase 7 追加**提供 `POST /devices/bind` 与 `DELETE /devices/{deviceId}/binding`，并在 `DeviceSummary` 增加 `sn`；带 `{deviceId}` 的资源对普通 USER 只开放其已绑定设备（ADMIN 兼容全量），详见 §3.2、§4.4.1。其它 v1.0 端点语义不变。
 
 ## 1. 通用约定
 
@@ -37,14 +37,15 @@
 ### 1.2 认证与角色
 
 - 除 `POST /auth/login` 与 `GET /health` 外，所有接口需 `Authorization: Bearer <token>`。JWT 的 `sub` 为 `userId`；后端每次请求重新从数据库读取用户 `role` 与 `enabled`，不信任客户端声明的角色。
-- `role` 仅 `ADMIN`、`USER`。**USER** 可读设备/配置/遥测/事件/自动化规则与日志，并可创建命令；**ADMIN** 拥有全部权限，另外独占用户管理、配置 PUT、自动化写接口和操作日志查询。未登录（缺失/无效/过期 token）为 401；已认证但角色不足或账号被停用为 403。
+- `role` 仅 `ADMIN`、`USER`。**USER** 可读**已绑定设备**的状态/配置/遥测/事件/自动化规则与日志，并可对该设备创建命令（Phase 7；未绑定为 403 `ACCESS_DENIED`）；**ADMIN** 拥有全部权限并保持全量设备可见，另外独占用户管理、配置 PUT、自动化写接口和操作日志查询。未登录（缺失/无效/过期 token）为 401；已认证但角色不足或账号被停用为 403。
 - token 默认有效期 8 小时（`JWT_TTL` 可配置）；`GET /auth/me` 可读取当前身份。v1.0 无 refresh token、无服务端 logout 状态：客户端清除本地 token 即可。
 
 ### 1.3 资源存在性与权限顺序
 
 1. 先做认证（401）与角色检查（403）。
-2. 对带 `{deviceId}` 的设备子资源检查设备存在（404 `DEVICE_NOT_FOUND`）；对 `/commands/{commandId}` 不存在返回 404 `COMMAND_NOT_FOUND`；对规则不存在返回 404 `RULE_NOT_FOUND`。
-3. 字符串 ID 找不到时直接返回对应 404；`userId` 非十进制/负数按 400 `VALIDATION_ERROR` 处理。
+2. **Phase 7 数据范围**：带 `{deviceId}` 的设备资源先经 `DeviceAccessService.requireAccess` —— `ADMIN` 全部可用，普通 `USER` 必须已在 `iot_user_device` 绑定该设备，否则 403 `ACCESS_DENIED`（未绑定检查先于原 v1.0 的设备存在性判定）。`GET /devices` 只列当前用户可见设备（ADMIN 全部）；设备命令列表/详情、自动化规则读写删与日志也按同一设备可见范围约束。
+3. 对带 `{deviceId}` 的设备子资源检查设备存在（404 `DEVICE_NOT_FOUND`）；对 `/commands/{commandId}` 不存在返回 404 `COMMAND_NOT_FOUND`；对规则不存在返回 404 `RULE_NOT_FOUND`。
+4. 字符串 ID 找不到时直接返回对应 404；`userId` 非十进制/负数按 400 `VALIDATION_ERROR` 处理。
 
 ## 2. 角色权限矩阵
 
@@ -52,8 +53,9 @@
 | --- | :---: | :---: | :---: |
 | `GET /health`、`POST /auth/login` | ✅ | ✅ | ✅ |
 | `GET /auth/me` | — | ✅ | ✅ |
-| 设备、状态、能力、配置读取、遥测、事件 | — | ✅ | ✅ |
-| `POST /devices/{deviceId}/commands`、`GET /commands*` | — | ✅ | ✅ |
+| 设备列表/状态、能力、配置读取、遥测、事件 | — | ✅（仅已绑定；ADMIN 全量） | ✅ |
+| `POST /devices/bind`、`DELETE /devices/{deviceId}/binding` | — | ✅ | ✅ |
+| `POST /devices/{deviceId}/commands`、`GET /commands*` | — | ✅（仅已绑定设备） | ✅ |
 | `PUT /devices/{deviceId}/config` | — | — | ✅ |
 | 自动化规则读取、自动化日志读取 | — | ✅ | ✅ |
 | 自动化规则创建/修改/启停/删除 | — | — | ✅ |
@@ -85,6 +87,7 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `deviceId` | string | `esp32-main`，符合 `^[a-z0-9][a-z0-9-]{2,31}$` |
+| `sn` | string | 设备序列号；由后端插入设备时生成/由硬件标定数据给出，唯一定位；`^[A-Z0-9][A-Z0-9-]{5,31}$`（Phase 7 增量） |
 | `name`、`model` | string | 展示名与硬件型号 |
 | `firmwareVersion` | string \| null | 设备最近上报的固件版本 |
 | `availability` | string | `UNKNOWN` / `ONLINE` / `OFFLINE`，由可用性状态机写入 |
@@ -111,6 +114,12 @@
 | `capabilities` | CapabilityDto[] | 设备能力目录，按 `component,action` 升序 |
 
 `GET /devices/{deviceId}/state` 返回 `{"deviceId","state","stateReportedAt","stateReceivedAt","stateLastMessageId"}`；`GET …/availability` 返回 `{"deviceId","availability","online","lastSeenAt","availabilityChangedAt","offlineThresholdMs"}`。
+
+**Phase 7 绑定 DTO**（`/devices/bind` 与 `/devices/{deviceId}/binding` 的 `data`）：
+
+- `DeviceBindingDto`：`{"deviceId":"esp32-main","sn":"SHH-D543B5E57DA6","boundAt":"2026-12-23T00:10:00.000Z"}`。
+- `UnbindResult`：`{"deviceId":"esp32-main","unbound":true,"removed":true}`；重复解绑为 `removed=false`，不区分“不存在”与“别人绑定”，均不泄漏他人绑定关系。
+- 绑定的用户身份由 JWT 推导，请求体/路径不接受 `userId`；同一个用户重复绑定同一 SN 幂等（返回原 `boundAt`）。
 
 ### 3.3 CapabilityDto 与 ConfigDto
 
@@ -184,6 +193,8 @@
 | `GET /users`、`POST /users` | ADMIN | 200 / 201 | 用户分页/创建 |
 | `GET /users/{id}`、`PATCH /users/{id}` | ADMIN | 200 | 用户详情/局部修改 |
 | `GET /devices` | 登录 | 200 | DeviceSummary 数组 |
+| `POST /devices/bind` | 登录 | 200 | `{ "sn": "..." }` → DeviceBindingDto（绑定到当前用户） |
+| `DELETE /devices/{deviceId}/binding` | 登录 | 200 | 解除当前用户自己的绑定 → UnbindResult |
 | `GET /devices/{deviceId}` | 登录 | 200 | DeviceView |
 | `GET /devices/{deviceId}/state` | 登录 | 200 | 当前状态快照 |
 | `GET /devices/{deviceId}/availability` | 登录 | 200 | 在线可用性 |
@@ -267,11 +278,27 @@
 
 ### 4.4 设备、状态与能力
 
-- `GET /devices` → `DeviceSummary[]`，按 `deviceId ASC`。v1.0 只有 seed 的 `esp32-main`，但客户端不得写死单个条目。
+- `GET /devices` → `DeviceSummary[]`，按 `deviceId ASC`。v1.0 只有 seed 的 `esp32-main`，但客户端不得写死单个条目。**Phase 7**：`ADMIN` 返回全部；普通 `USER` 只返回自己的已绑定设备（新用户默认返回 `[]`，需先 `POST /devices/bind`）。每条都带 `sn`。
 - `GET /devices/{deviceId}` → `DeviceView`（字段见 §3.2）。`state` 仅来自状态投影，绝不由命令结果拼装；`online=false` 时仍返回最近快照及 `stateReportedAt`，UI 必须显示离线。
 - `GET /devices/{deviceId}/state` → 状态快照对象；首次无上报时 `state` 及时间字段为 null，而不是 200 错或 404。
 - `GET /devices/{deviceId}/availability` → 可用性对象（§3.2）。
 - `GET /devices/{deviceId}/capabilities` → `CapabilityDto[]`，按 `component,action ASC`；可用 `enabled=false` 的条目作为禁用能力展示，但创建命令时返回 `CAPABILITY_DISABLED`。
+
+### 4.4.1 设备绑定（Phase 7 增量）
+
+**`POST /devices/bind`**（USER 或 ADMIN）：
+
+```json
+{"sn":"SHH-D543B5E57DA6"}
+```
+
+- body 仅允许 `sn`（未知字段 400 `VALIDATION_ERROR`）；必须是字符串，trim 后转大写，长度 6–32 且匹配 `^[A-Z0-9][A-Z0-9-]{5,31}$`，否则 400。**未知 SN → 404 `DEVICE_NOT_FOUND`**（不是创建设备）。重复绑定同一设备幂等，成功返回 `DeviceBindingDto`。
+- 绑定仅建立 `iot_user_device(user_id,device_id)` 关系与 `bound_at`，不授予 ADMIN 级操作；绑定后该 USER 可使用此设备全部既有业务能力（不再按 device 内能力/操作细分角色）。写操作日志 `BIND_DEVICE`，`resourceType=DEVICE_BINDING`。
+
+**`DELETE /devices/{deviceId}/binding`**（登录）：
+
+- 只删当前登录用户自己的绑定（`user_id` 从 token 推导）；成功返回 `UnbindResult`。`removed=false` 表示本来未绑定，不做原因枚举，避免泄漏他人关系。写 `UNBIND_DEVICE` 操作日志。删除绑定不会删设备或历史数据；`ADMIN` 也可解绑自己的绑定（ADMIN 的全量可见性不因解绑丢失）。
+- 绑定/解绑前端入口：桌面端 `DeviceBindingModal.vue` 与设置页、Flutter `device_binding_dialog.dart` 与设置页；共享的 `DeviceSummary`（桌面/移动）均显示 `sn`。
 
 ### 4.5 配置读取与更新
 
@@ -405,3 +432,4 @@
 | 日期 | 版本 | 变更 |
 | --- | --- | --- |
 | 2026-12-21 | 1.0-draft | 初版：与 ERROR_CODES、COMMAND_SPECIFICATION、AUTOMATION_PROTOCOL、DOMAIN_MODEL 对齐 |
+| 2026-12-23 | 1.1-phase7 | Phase 7：DeviceSummary 增 sn；新增 `/devices/bind`、`DELETE /devices/{deviceId}/binding`；设备资源对 USER 按绑定隔离（ADMIN 全量）；含绑定 DTO 与错误边界 |

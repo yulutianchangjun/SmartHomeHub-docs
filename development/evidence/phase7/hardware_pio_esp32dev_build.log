@@ -1,0 +1,68 @@
+Processing esp32dev (platform: https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (55.3.313) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.13 
+ - framework-arduinoespressif32-libs @ 5.5.0+sha.a45de8ccca1 
+ - tool-esptoolpy @ 5.6.0 
+ - tool-xtensa-esp-elf-gdb @ 17.1.0+20260402 
+ - toolchain-xtensa-esp-elf @ 14.4.0+20261030
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain+, Compatibility ~ soft
+Found 47 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ArduinoJson @ 7.4.3
+|-- WiFi @ 3.3.13
+|-- app_core
+|-- DNSServer @ 3.3.13
+|-- ESP32 Async UDP @ 3.3.13
+|-- WebServer @ 3.3.13
+|-- FS @ 3.3.13
+|-- Networking @ 3.3.13
+|-- wolfMQTT @ 2.2.0
+|-- Preferences @ 3.3.13
+|-- Wire @ 3.3.13
+Building in release mode
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ProvisioningSession.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ProvisioningStore.cpp.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_client.c.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_packet.c.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_socket.c.o
+Compiling .pio\build\esp32dev\src\app\App.cpp.o
+Compiling .pio\build\esp32dev\src\app\AppConfig.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32WifiProvisioning.cpp.o
+Compiling .pio\build\esp32dev\src\app\MqttTransport.cpp.o
+Compiling .pio\build\esp32dev\src\app\SensorHub.cpp.o
+Compiling .pio\build\esp32dev\src\app\WifiTime.cpp.o
+Compiling .pio\build\esp32dev\src\main.cpp.o
+Linking .pio\build\esp32dev\firmware.elf
+Firmware metrics can not be shown. Set the terminal codepage to "utf-8" or "cp65001" on Windows.
+Retrieving maximum program size .pio\build\esp32dev\firmware.elf
+Checking size .pio\build\esp32dev\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  15.9% (used 52196 bytes from 327680 bytes)
+Flash: [========= ]  88.6% (used 1161154 bytes from 1310720 bytes)
+Building .pio\build\esp32dev\firmware.bin
+esptool v5.6.0
+Creating ESP32 image...
+Merged 3 ELF sections.
+Successfully created ESP32 image.
+Creating binary "firmware.factory.bin" with:
+    Offset   | File
+ -  0x1000   | bootloader.bin
+ -  0x8000   | partitions.bin
+ -  0xe000   | boot_app0.bin
+ -  0x10000  | firmware.bin
+Successfully created combined binary image.
+========================= [SUCCESS] Took 37.70 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+esp32dev       SUCCESS   00:00:37.703
+========================= 1 succeeded in 00:00:37.703 =========================

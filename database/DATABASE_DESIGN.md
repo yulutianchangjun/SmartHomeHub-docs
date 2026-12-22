@@ -19,6 +19,7 @@
 | --- | --- | --- | --- |
 | 身份 | `sys_user` | `id`；`username` UNIQUE | 登录账号、角色、启用状态 |
 | 设备 | `iot_device` | `device_id` PK | 设备元数据、可用性、自动化 desired/applied 版本 |
+| 设备 | `iot_user_device` | `(user_id,device_id)` UNIQUE；`id` PK | Phase 7：用户-设备绑定（访问隔离） |
 | 设备 | `iot_device_capability` | `(device_id,component,action)` PK | 7 条命令能力白名单与 paramsSchema |
 | 设备 | `iot_device_config` | `device_id` PK | 期望配置、configVersion/appliedVersion |
 | 状态 | `iot_device_state` | `device_id` PK | 当前完整状态投影（仅 `state` 消息可写） |
@@ -60,6 +61,7 @@
 | 列 | 口径 |
 | --- | --- |
 | `device_id` | `esp32-main` 等；PK |
+| `sn` | Phase 7：`VARCHAR(32) NOT NULL DEFAULT` 后端生成的 `SHH-`+12 位大写十六进制；UNIQUE `uq_iot_device_sn`，CHECK `sn ~ '^[A-Z0-9][A-Z0-9-]{5,31}$'`；`DeviceSummary/DeviceView.sn` 返回 |
 | `name`、`model` | 种子为「实验室环境感知与控制终端」/ `ESP32-WROOM-32` |
 | `firmware_version` | 首次为 NULL；`device_boot` 事件或等价的已校验固件版本字段更新 |
 | `availability` | 持久状态机结果：`UNKNOWN`（初始）/`ONLINE`/`OFFLINE` |
@@ -366,3 +368,30 @@
 - [ ] `latest_telemetry` 旧 recordedAt 不覆盖新值；从未收到/只有 invalid 的 metric 不在 REST latest 列表；30 天 raw 清理后 latest 仍保留。
 
 **本轮验证边界（诚实披露）**：已用 sqlglot PostgreSQL 方言解析通过（无语法错误），并用临时安装的 PGlite（嵌入式 PostgreSQL/WASM，只用于校验，不进入项目依赖）实际执行了 **删去 `CREATE EXTENSION timescaledb`、`create_hypertable(...)`、`add_retention_policy(...)` 三处 TimescaleDB 专用语句后**的标准 DDL 与 `seed.sql`：成功创建 17 张表，seed 连续执行两次后仍为 1 台设备、1 条 config（config_version=1）、7 条 capability，未写入管理员。**这没有验证 TimescaleDB 扩展本身、超表转换、retention job 或真实 PostgreSQL 16 的环境行为**——当前机器没有可用 PostgreSQL 实例（`psql` 未安装且 Docker daemon 未运行）。Phase 2 首日必须在带 TimescaleDB 2.x 的 PostgreSQL 16 镜像中执行原始 `schema.sql` + `seed.sql`，通过上列验收并记录实际版本/输出；若用其他版本需先确认 `create_hypertable` / `add_retention_policy` 的签名与权限。
+
+## 9. Phase 7 增量：设备 SN 与用户-设备绑定（2026-12-23）
+
+本节是实际实现后对 v1.0 表结构的增量；`schema.sql` 已同步，线上/旧库用
+[migrations/phase7_device_binding.sql](migrations/phase7_device_binding.sql) 应用。原有 17 张表 + 新 `iot_user_device` 共 18 张任务表。
+
+### 9.1 `iot_device.sn`
+
+- `VARCHAR(32) NOT NULL`，`DEFAULT 'SHH-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,12))`（新增时自动生成 16 位 SN）。
+- `UNIQUE (sn)` 约束名 `uq_iot_device_sn`；`CHECK (sn ~ '^[A-Z0-9][A-Z0-9-]{5,31}$')` 约束名 `ck_iot_device_sn_format`。
+- 现有种子设备 `esp32-main` 在迁移中回填，值 `SHH-D543B5E57DA6`；新 INSERT 未指定 SN 时用默认值。SN 是用户绑定/展示所用的业务标识，`device_id` 仍是协议主键。
+- 迁移使用 `ADD COLUMN IF NOT EXISTS` + 回填 + SET DEFAULT/NOT NULL + 以 `pg_constraint` 存在性检查后补唯一/CHECK 约束，并包在事务里可重复执行。
+
+### 9.2 `iot_user_device`
+
+| 列 | 口径 |
+| --- | --- |
+| `id` | `BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
+| `user_id` | `BIGINT NOT NULL REFERENCES sys_user(id) ON DELETE CASCADE` |
+| `device_id` | `VARCHAR(32) NOT NULL REFERENCES iot_device(device_id) ON DELETE CASCADE`；索引 `idx_iot_user_device_device` |
+| `bound_at` | `TIMESTAMPTZ NOT NULL DEFAULT now()`；响应 `boundAt` |
+
+- `UNIQUE (user_id, device_id)`（`uq_iot_user_device_user_device`）；主键约束 `pk_iot_user_device`；绑定用 `INSERT ... ON CONFLICT (user_id, device_id) DO NOTHING` 幂等（重复绑定返回原 boundAt），解绑 `DELETE ... WHERE user_id=? AND device_id=?` 返回“是否删除”；不删设备/历史。
+- `DeviceAccessService`：`ADMIN` 绕过绑定表可访问全部设备；普通 `USER` 的 `GET /devices` 按 `selectByUserId` 过滤，带 `{deviceId}` 的读/写/命令/自动化接口统一 `requireAccess`（未绑定 403 `ACCESS_DENIED`）。绑定后无 device 内细粒度权限。
+- 迁移末尾的种子体验绑定：仅当存在 `admin` 用户和 `esp32-main` 设备时 `INSERT ... ON CONFLICT DO NOTHING` 绑一条；新用户/新设备不自动绑定。本地已执行，`iot_user_device` 仅 1 行（user_id=1 → esp32-main）。
+- 审计动作码 `BIND_DEVICE` / `UNBIND_DEVICE`，资源 `DEVICE_BINDING`；`iot_operation_log` 表结构不变。
+- 未做自动备份/回滚演练；生产 apply 前需备份。本文档不声称生产库已迁移（仅本地开发库已迁移并实测）。

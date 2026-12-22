@@ -24,7 +24,7 @@
 | Q-09 | 只做 OUT→GPIO27 boolean presence | 不启用 UART2，不解析 LD2410 距离 |
 | Q-10 | 接受建议 | `iot_telemetry` 按 7 天 chunk、有效遥测 30 天；聚合即时 `time_bucket`；真实 retention 作业属于 Phase 3 |
 | Q-11 | 单台 `esp32-main`，表/API 按多设备建模 | 不做配网/批量注册 |
-| Q-12 | Maven 父工程名 `smart-env-hub-backend`，groupId `com.smartenvhub` | 只落地 Phase 2 实际需要的模块，不铺空模块 |
+| Q-12 | Maven 父工程名 `smart-home-hub-backend`，groupId `com.smartenvhub` | 只落地 Phase 2 实际需要的模块，不铺空模块 |
 | Q-13 | 不引入独立告警引擎/外部推送 | Phase 2 只使用已有设备事件、自动化日志边界与 WS |
 | Q-14 | 不持久化输出状态与 mode | 启动安全默认：fan/buzzer/light 关、display 逻辑开、brightness=100/白色、mode=automatic |
 

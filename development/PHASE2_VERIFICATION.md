@@ -2,7 +2,7 @@
 
 > 记录：2026-12-22 01:32（Asia/Shanghai）。对应 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) 的 Phase 2 与 [PHASE2_KICKOFF.md](PHASE2_KICKOFF.md) 的范围。
 > **边界**：本页记录实际执行过的检查。无真板连接时，固件/硬件相关项只能记为“未验/阻塞”，编译成功或主机单测不等于真板通过。
-> **时点说明（Phase 3 启动前准备，2026-12-22 12:28 起）**：§2 中的 `smart-env-hub-dev-*` 容器和 18080 端口是本页当时的运行态；现在已经迁移到 `E:\DevTools\Docker` 的共享 `postgresql`/`emqx` 与默认 8080，`local`/`prod` profile 亦已加入。最新状态见 [PHASE3_PREPARATION.md](PHASE3_PREPARATION.md)，本页保留为 Phase 2 实测历史。
+> **时点说明（Phase 3 启动前准备，2026-12-22 12:28 起）**：§2 中的 `smart-home-hub-dev-*` 容器和 18080 端口是本页当时的运行态；现在已经迁移到 `E:\DevTools\Docker` 的共享 `postgresql`/`emqx` 与默认 8080，`local`/`prod` profile 亦已加入。最新状态见 [PHASE3_PREPARATION.md](PHASE3_PREPARATION.md)，本页保留为 Phase 2 实测历史。
 
 ## 1. 结论摘要
 
@@ -28,9 +28,9 @@
 ## 2. 环境与运行方式
 
 - OS：Windows；Docker Desktop Linux 引擎；Java 17.0.12；Maven 3.9.16。
-- `docker compose`（项目根，Compose project `smart-env-hub-dev`）：
-  - `smart-env-hub-dev-postgres-1` — `timescale/timescaledb:2.17.2-pg16`，healthy，仅本地 5432。
-  - `smart-env-hub-dev-emqx-1` — `emqx/emqx:5.8.6`，healthy，仅本地 1883 与 Dashboard 18083。
+- `docker compose`（项目根，Compose project `smart-home-hub-dev`）：
+  - `smart-home-hub-dev-postgres-1` — `timescale/timescaledb:2.17.2-pg16`，healthy，仅本地 5432。
+  - `smart-home-hub-dev-emqx-1` — `emqx/emqx:5.8.6`，healthy，仅本地 1883 与 Dashboard 18083。
   - 初次导入真实 `docs/database/schema.sql` 与 `seed.sql`（不是 PGlite 替代）；`iot_telemetry` 为 hypertable，7 天 retention job 已配置。`seed` 1 device / 7 capabilities。
   - **没有删除任何卷（未执行 `docker compose down -v`）**；测试数据留在开发库：验收结束时约 1 用户、1 设备、7 能力、10 命令、8 结果、43 条 MQTT 入站记录、2 设备事件、16 遥测、5 latest、5 状态历史、1 outbox（计数随实际检验略变，供现场对照）。
 - 本地凭据只在本轮 PowerShell 进程环境变量里注入；仓库根只有占位 `.env.example`、`docker-compose.yml`、`.gitignore`，没有 `.env` 或真实密钥。后端需要的环境变量名：`DB_URL`、`DB_USERNAME`、`DB_PASSWORD`、`JWT_SECRET`、`JWT_ACCESS_TTL_MINUTES`、`ADMIN_USERNAME`、`ADMIN_PASSWORD`、`ADMIN_DISPLAY_NAME`、`MQTT_BROKER_URL`、`MQTT_CLIENT_ID`、`MQTT_USERNAME`、`MQTT_PASSWORD`。**不要把任何实际值写入文档或提交。**
@@ -39,7 +39,7 @@
 
 ## 3. 实现清单（后端）
 
-`backend_code` Maven 多模块（Spring Boot 3.5.13，Java 17，group `com.smartenvhub`，父工程 `smart-env-hub-backend`）：
+`backend_code` Maven 多模块（Spring Boot 3.5.13，Java 17，group `com.smartenvhub`，父工程 `smart-home-hub-backend`）：
 
 - `iot-app-common`：统一 `ApiResponse` / `ErrorCode` / `BusinessException`、分页信封、协议主题解析 `TopicCatalog`、入站/状态/离线/WS 事件和端口接口。
 - `iot-app-framework`：JWT 签发/校验（`JwtService`，含 `expiresAt`）、Bearer Filter、`SecurityConfig`、统一异常处理与请求 ID、响应写出、payload 上限、`JacksonConfig`（ISO-8601 毫秒时间）。

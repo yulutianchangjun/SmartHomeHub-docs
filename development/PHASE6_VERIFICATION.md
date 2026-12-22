@@ -1,4 +1,4 @@
-# Phase 6 验证记录 — Tauri 桌面端（栖境 · Smart Env Hub）
+# Phase 6 验证记录 — Tauri 桌面端（SmartHomeHub）
 
 > 记录：2026-12-22（Asia/Shanghai），用户确认「进行 Phase 6」后推进桌面端。
 > 依据 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) §8、[MODULE_DESIGN.md](../architecture/MODULE_DESIGN.md) §5、
@@ -35,7 +35,7 @@ Rust 单测和 Tauri release 可执行文件构建通过，`.exe` 能启动窗�
 
 ### 2.1 工程与分层
 
-- `src-tauri/`：Tauri 2 壳（`productName=栖境`，identifier `com.smartenvhub.desktop`），
+- `src-tauri/`：Tauri 2 壳（`productName=SmartHomeHub`，identifier `com.smartenvhub.desktop`），
   仅暴露 `save_session` / `load_session` / `clear_session` 三个命令；`session_vault.rs`
   使用当前 Windows 用户的 DPAPI 加密 token 存储，前端不在 WebView localStorage
   持久化 access token。CARGO 依赖见 `Cargo.lock` 与 `Cargo.toml`。
@@ -123,7 +123,7 @@ pnpm exec tauri build --no-bundle
 | release 可执行文件 | `desktop_code/src-tauri/target/release/app.exe`（忽略构建目录，未入库） |
 | 大小 / 构建时间 | 21,866,461 bytes / 2026-12-22 20:07:52 |
 | SHA-256 | `A3DADD97190867CF297DD2585C118446AD7EF5646F9FBA871644193EE12A7B1C` |
-| 启动烟测 | `Start-Process app.exe` 后 8 秒进程存活，主窗口标题 `栖境 · 智能环境中枢`，其同期启动 6 个 WebView2 子进程；结束后 app 进程计数 0 |
+| 启动烟测 | `Start-Process app.exe` 后 8 秒进程存活，主窗口标题 `SmartHomeHub · 智能环境中枢`，其同期启动 6 个 WebView2 子进程；结束后 app 进程计数 0 |
 
 证据：[cargo_test.log](evidence/phase6/cargo_test.log)、
 [tauri_build_no_bundle.log](evidence/phase6/tauri_build_no_bundle.log)、

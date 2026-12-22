@@ -1,4 +1,4 @@
-# Phase 5 验证记录 — Flutter 移动端（栖境 · Smart Env Hub）
+# Phase 5 验证记录 — Flutter 移动端（SmartHomeHub）
 
 > 记录：2026-12-22（Asia/Shanghai），用户确认「进行 Phase 5」后完成软件范围。
 > 对应 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) §7、[REST_API.md](../api/REST_API.md)、
@@ -127,7 +127,7 @@ E:\DevTools\Dart_JDK\flutter\bin\flutter.bat build apk --debug --no-pub
 | applicationId | `com.smartenvhub.smart_env_hub_mobile` |
 | versionName / versionCode | `1.0.0` / `1` |
 | compileSdk / targetSdk / minSdk | 36 / 36 / 24 |
-| label | 栖境 |
+| label | SmartHomeHub |
 | 权限 / ABI | INTERNET；arm64-v8a、armeabi-v7a、x86_64（debug 通用 APK） |
 | 签名 | debug keystore（仅调试，不是发布签名） |
 

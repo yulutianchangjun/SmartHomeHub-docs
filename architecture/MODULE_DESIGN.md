@@ -4,7 +4,7 @@
 
 ## 1. 后端模块总览
 
-父工程（建议）：`smart-env-hub-backend`，groupId `com.smartenvhub`，Java 17，Spring Boot 3.x（具体小版本在 Phase 2 通过 start.spring.io/官方 BOM 锁定并记录）。**不创建空壳模块**：按 Phase 2+ 的实现优先级逐步加入，但依赖方向自第一天起遵守下表。
+父工程（建议）：`smart-home-hub-backend`，groupId `com.smartenvhub`，Java 17，Spring Boot 3.x（具体小版本在 Phase 2 通过 start.spring.io/官方 BOM 锁定并记录）。**不创建空壳模块**：按 Phase 2+ 的实现优先级逐步加入，但依赖方向自第一天起遵守下表。
 
 | 模块 | 核心职责 | 允许依赖（编译期） | 明确禁止 |
 |---|---|---|---|

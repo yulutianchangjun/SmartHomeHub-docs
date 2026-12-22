@@ -1,4 +1,4 @@
-# Smart Environment Hub 系统架构
+# SmartHomeHub 系统架构
 
 > 版本：v1.0（Phase 1）｜ 状态：待确认 ｜ 规范依据：`docs/init_project_doc.md`、`docs/PROJECT_AUDIT.md`
 

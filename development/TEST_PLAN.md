@@ -275,8 +275,20 @@
 - **Phase 5/6**：T-WS-09…12、T-REST-11/12、T-TEL-05（UI 历史）、完整 Phase 7 回归。
 - **Phase 7**：SYS-01…12 全部有结果；P0/P1 清零或用户接受偏差；文档/代码一致。
 
+### 8.2 Phase 7 启动前工作（2026-12-23 追加）实测覆盖
+
+以下是用户追加的“Phase 7 启动前工作”增量测试，**不等同于上方 SYS-01…12 完整系统验收**：
+
+- **T-P7-01 设备 SN 与迁移**：`schema.sql` / `migrations/phase7_device_binding.sql` 的 SN 列默认值、唯一/格式约束与 `iot_user_device` 唯一对、FK 级联；本地库已迁移并核对 1 台设备 SN=`SHH-D543B5E57DA6`、admin 有 1 条绑定。
+- **T-P7-02 绑定 REST/权限**：`phase7_binding_e2e.py` **35/35**：未绑定 USER `GET /devices → []`、访问未绑定设备 403 `ACCESS_DENIED`、非法/未知 SN 400/404、大小写/trim、重复绑定幂等、USER 绑定后可读/可下发命令、解绑后失效、ADMIN 全量、`BIND_DEVICE`/`UNBIND_DEVICE` 审计（详见 [evidence/phase7/binding_e2e_result.json](evidence/phase7/binding_e2e_result.json)）。
+- **T-P7-03 ORM 回归**：`mvn -q test` **26/26**；真实本地 TimescaleDB + EMQX 的 Phase4 自动化 59/59、操作日志 26/26、Phase3 遥测 30/30。曾因 OffsetDateTime/Instant 混用报 `DateTimeException`，已修复并重验（见 [PHASE7_VERIFICATION.md](PHASE7_VERIFICATION.md) §2.2）。
+- **T-P7-04 固件配网/NVS 接口**：host **66/66**（新增 T-P7 21 项：SoftAP 首次启动判定、网页/串口 save/clear、NVS CRC/回滚、接口 fake、不改 Phase3/4 NVS 键）、`esp32dev` 编译 SUCCESS、schema 校验 OK；**未烧录/未实测真实 Wi-Fi/NVS 掉电**。
+- **T-P7-05 前端绑定**：桌面 `pnpm typecheck`/`pnpm test`（50/50）/`pnpm build`/`tauri build --no-bundle` 通过；Flutter `flutter analyze`（0 issue）/`flutter test`（26/26）/`flutter build apk --debug` 通过；SN 显示/绑定/解绑在两端 UI 中均有入口。无 Android/桌面 UI 实机端到端。
+- **T-P7-06 品牌/打包**：末轮 `desktop` exe 21,865,429 B，`mobile` debug APK 209,876,304 B，均记录 SHA256；四个 public 仓库与 v1.0.0 release 以最终交付说明及仓库 tag 为准。
+
 ## 9. 修订记录
 
 | 日期 | 版本 | 说明 |
 | --- | --- | --- |
 | 2026-12-21 | 1.0 | Phase 1 测试计划初版：静态检查、台架/协议/命令/遥测/自动化/DB/REST/WS/系统故障验收与 Gate |
+| 2026-12-23 | 1.1-phase7 | 追加用户“Phase 7 启动前工作增量”的 T-P7-01…06 实测覆盖；与 SYS-01…12 完整验收区分 |

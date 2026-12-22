@@ -15,9 +15,11 @@
 | Q-09 | LD2410C UART 详细数据 | 原理图 TX2→LD2410C TXD、RX2→RXD 与常规 UART 交叉接法/清单说明相反（C-02）；任务只要求“人体存在状态”，OUT 脚已可得到 binary presence | **建议 v1.0**：只使用 `OUT→GPIO27` 读取 presence 布尔，UART2 不启用、不解析距离/动静目标；这样不受 C-02 影响。若后期需要 UART 详细数据，先用示波器/模块手册实测确认接线与协议，再新增 telemetry 字段。请确认 |
 | Q-10 | 数据保留与聚合 | 任务书只说“保留策略合理”，没有时长/聚合档 | **建议 v1.0**：`iot_telemetry` TimescaleDB hypertable，按 7 天 chunk，`recorded_at` 分区，**有效读数**保留 30 天（retention policy）；无效读数不写遥测表，原始信封只在 `iot_mqtt_message.raw_payload` 保留 30 天（见 DATABASE_DESIGN）；聚合查询用 `time_bucket` 即时计算 1m/1h 平均/最小/最大/样本数（不预建 continuous aggregate，后续有需要再加）；压缩策略在 Phase 4 实测后再开。请确认 30 天是否合适 |
 | Q-11 | 多设备范围 | 任务书只给一个设备 `esp32-main`，但数据表有 `device_id` 外键 | **建议**：v1.0 只接入 `esp32-main` 一台，但全部表/协议/接口按多设备设计（deviceId 参数化、能力表按设备）。不做设备配网/批量注册 UI。如需多设备或用户数据隔离（每人只看自己的设备），请说明 |
-| Q-12 | 后端从零搭建的包名/工程名 | 没有既有后端代码；任务书模块命名已给定 | **建议**：Maven 父工程 `smart-env-hub-backend`，groupId `com.smartenvhub`，按任务书 10 个 `iot-app-*` 模块创建；不创建“为了占位”的空模块，随 Phase 2 需要逐个落地（先 common/framework/boot）。若无异议即按此执行 |
+| Q-12 | 后端从零搭建的包名/工程名 | 没有既有后端代码；任务书模块命名已给定 | **建议**：Maven 父工程 `smart-home-hub-backend`，groupId `com.smartenvhub`，按任务书 10 个 `iot-app-*` 模块创建；不创建“为了占位”的空模块，随 Phase 2 需要逐个落地（先 common/framework/boot）。若无异议即按此执行 |
 | Q-13 | 告警/通知是否需要独立功能 | 原任务书没有独立“告警中心/推送渠道”章节，但有“蜂鸣器声音提示、报警、操作反馈”和自动化执行记录。当前设计只做：设备事件 + 自动化日志 + UI 实时推送；不虚构短信/邮件/APP 推送 | **建议**：v1.0 不引入独立告警引擎/外推；如需要阈值告警，可作为 BACKEND 自动化规则 + WS 实时事件 + 日志表现。请确认是否接受 |
 | Q-14 | 重启后输出与 mode 是否保持 | 任务书未定义输出状态的掉电记忆；早期模块设计提过“WS2812B 载入 NVS 状态”，但命令队列/去重环明确不持久化。若持久化风扇/灯/蜂鸣器，重启会绕过安全默认且需额外定义恢复时机 | **建议**：不持久化任何输出状态和 mode，不写 NVS 输出快照；每次启动按 [DEVICE_STATE.md](../protocol/DEVICE_STATE.md) §3 安全默认（fan/buzzer/氛围灯灭、display 逻辑开、brightness=100/白色、mode=automatic），NVS 只存 config/规则/必要元数据；重启后自动规则可按新测量正常触发。若需要断电记忆，请说明哪些组件及 manual 是否保留 |
+
+> **2026-12-23 Phase 7 更新**：用户在《Phase 7启动前工作》中确认了设备 SN 与用户-设备绑定的方向并已实现（`iot_device.sn`、`iot_user_device`、`/devices/bind`）。因此 Q-11 原“只做单设备 / 不做每用户数据隔离”的建议已被覆盖：本轮起普通 USER 只能访问自己已绑定的设备（ADMIN 保持全量可见），新用户默认没有设备；实现见 [REST_API.md](../api/REST_API.md) §4.4.1、[PHASE7_VERIFICATION.md](PHASE7_VERIFICATION.md)。Q-01…Q-10/Q-12…Q-14 仍沿用原记录，不因 Phase 7 自动关闭。
 
 ## 确认方式（Phase 2 开始前）
 
