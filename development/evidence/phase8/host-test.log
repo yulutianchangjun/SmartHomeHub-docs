@@ -1,0 +1,135 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 5 tests
+
+Processing test_phase3 in host environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_phase3\test_main.cpp:582: test_metric_ranges_and_invalid_readings	[PASSED]
+test\test_phase3\test_main.cpp:583: test_telemetry_payload_shape_and_units	[PASSED]
+test\test_phase3\test_main.cpp:584: test_sensor_fault_event_and_diagnostic_sanitizing	[PASSED]
+test\test_phase3\test_main.cpp:585: test_config_applied_payload_shapes_success_and_failure	[PASSED]
+test\test_phase3\test_main.cpp:586: test_telemetry_topic_and_retention	[PASSED]
+test\test_phase3\test_main.cpp:587: test_aht20_crc_status_and_conversion	[PASSED]
+test\test_phase3\test_main.cpp:588: test_bmp280_calibration_and_pressure_compensation	[PASSED]
+test\test_phase3\test_main.cpp:589: test_bh1750_conversion	[PASSED]
+test\test_phase3\test_main.cpp:590: test_telemetry_scheduler_is_wrap_safe_and_has_no_catch_up	[PASSED]
+test\test_phase3\test_main.cpp:591: test_sensor_fault_limiter_is_per_metric_and_rate_limited	[PASSED]
+test\test_phase3\test_main.cpp:592: test_config_controller_applies_newer_version_and_persists	[PASSED]
+test\test_phase3\test_main.cpp:593: test_config_controller_duplicate_and_lower_versions_are_noops	[PASSED]
+test\test_phase3\test_main.cpp:594: test_config_controller_rejects_invalid_newer_configs	[PASSED]
+test\test_phase3\test_main.cpp:595: test_config_controller_persist_failure_keeps_old_state	[PASSED]
+test\test_phase3\test_main.cpp:596: test_config_controller_ignores_uncorrelatable_messages	[PASSED]
+----------------- host:test_phase3 [PASSED] Took 5.71 seconds -----------------
+
+Processing test_phase4 in host environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_phase4\test_main.cpp:1115: test_snapshot_parses_all_actions_and_sorts_rules	[PASSED]
+test\test_phase4\test_main.cpp:1116: test_snapshot_rejects_invalid_fields_actions_and_limits	[PASSED]
+test\test_phase4\test_main.cpp:1117: test_higher_snapshot_persists_resets_and_immediately_evaluates	[PASSED]
+test\test_phase4\test_main.cpp:1118: test_higher_snapshot_failure_keeps_old_snapshot_and_runtime	[PASSED]
+test\test_phase4\test_main.cpp:1119: test_unparseable_envelope_is_ignored_and_candidate_is_reliable	[PASSED]
+test\test_phase4\test_main.cpp:1120: test_numeric_operators_and_hysteresis_boundaries	[PASSED]
+test\test_phase4\test_main.cpp:1121: test_presence_and_equality_edges	[PASSED]
+test\test_phase4\test_main.cpp:1122: test_invalid_and_missing_metric_does_not_change_runtime	[PASSED]
+test\test_phase4\test_main.cpp:1123: test_cooldown_suppresses_edges_without_catch_up	[PASSED]
+test\test_phase4\test_main.cpp:1124: test_missing_on_false_does_not_consume_cooldown	[PASSED]
+test\test_phase4\test_main.cpp:1125: test_failed_actions_still_consume_cooldown	[PASSED]
+test\test_phase4\test_main.cpp:1126: test_priority_then_rule_id_order_and_partial_action_failure	[PASSED]
+test\test_phase4\test_main.cpp:1127: test_mode_transitions_rebuild_runtime_and_immediately_evaluate	[PASSED]
+test\test_phase4\test_main.cpp:1128: test_device_action_executor_reuses_fan_actuator_and_fails_honestly	[PASSED]
+test\test_phase4\test_main.cpp:1129: test_automation_event_builders_have_required_correlation_and_error	[PASSED]
+----------------- host:test_phase4 [PASSED] Took 5.91 seconds -----------------
+
+Processing test_phase7 in host environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_phase7\test_main.cpp:1167: test_form_parses_required_optional_fields_and_decodes_values	[PASSED]
+test\test_phase7\test_main.cpp:1168: test_form_defaults_and_optional_empty_values	[PASSED]
+test\test_phase7\test_main.cpp:1169: test_form_decodes_plus_as_space_and_percent_escapes	[PASSED]
+test\test_phase7\test_main.cpp:1170: test_form_rejects_malformed_fields_and_duplicates	[PASSED]
+test\test_phase7\test_main.cpp:1171: test_validation_rejects_bad_hosts_ids_passwords_and_boundaries	[PASSED]
+test\test_phase7\test_main.cpp:1172: test_record_roundtrip_at_maximum_lengths_and_integrity_checks	[PASSED]
+test\test_phase7\test_main.cpp:1173: test_store_save_load_clear_roundtrip_and_key_isolation	[PASSED]
+test\test_phase7\test_main.cpp:1174: test_store_load_handles_missing_corrupt_and_io_error_records	[PASSED]
+test\test_phase7\test_main.cpp:1175: test_store_staging_write_or_verify_failure_preserves_old_record	[PASSED]
+test\test_phase7\test_main.cpp:1176: test_store_live_erase_or_erase_verification_failure_preserves_old_record	[PASSED]
+test\test_phase7\test_main.cpp:1177: test_store_live_write_or_readback_failure_rolls_back_old_record	[PASSED]
+test\test_phase7\test_main.cpp:1178: test_store_first_save_failure_leaves_no_live_or_staging_record	[PASSED]
+test\test_phase7\test_main.cpp:1179: test_store_clear_detects_failed_removal_and_cleans_staging	[PASSED]
+test\test_phase7\test_main.cpp:1180: test_startup_selection_prefers_valid_nvs_then_compiled_defaults	[PASSED]
+test\test_phase7\test_main.cpp:1181: test_session_poll_is_nonblocking_and_restart_is_delayed_until_due	[PASSED]
+test\test_phase7\test_main.cpp:1182: test_session_begin_failure_does_not_block_or_schedule_restart	[PASSED]
+test\test_phase7\test_main.cpp:1183: test_session_rejects_invalid_or_unpersistable_save_without_restart	[PASSED]
+test\test_phase7\test_main.cpp:1184: test_session_clear_succeeds_or_reports_store_failure_without_restart	[PASSED]
+test\test_phase7\test_main.cpp:1185: test_reconnect_scheduler_backoff_jitter_and_cap	[PASSED]
+test\test_phase7\test_main.cpp:1186: test_reconnect_scheduler_link_events_reset_and_wrap_safely	[PASSED]
+test\test_phase7\test_main.cpp:1187: test_ports_are_abstract_and_host_fakes_implement_them	[PASSED]
+----------------- host:test_phase7 [PASSED] Took 5.65 seconds -----------------
+
+Processing test_phase8 in host environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_phase8\test_main.cpp:410: test_debouncer_accepts_only_a_stable_released_to_pressed_edge	[PASSED]
+test\test_phase8\test_main.cpp:411: test_debouncer_treats_a_pressed_power_on_state_as_already_held	[PASSED]
+test\test_phase8\test_main.cpp:412: test_debouncer_bounce_restarts_the_candidate_window	[PASSED]
+test\test_phase8\test_main.cpp:413: test_dashboard_ignores_b1_and_b2	[PASSED]
+test\test_phase8\test_main.cpp:414: test_b3_cycles_through_all_local_pages_and_back	[PASSED]
+test\test_phase8\test_main.cpp:415: test_reset_confirm_b1_requests_clearing_without_changing_light_state	[PASSED]
+test\test_phase8\test_main.cpp:416: test_reset_confirm_b2_cancels_back_to_dashboard	[PASSED]
+test\test_phase8\test_main.cpp:417: test_reset_confirm_b3_moves_to_power_menu	[PASSED]
+test\test_phase8\test_main.cpp:418: test_power_menu_b2_turns_ambient_light_on	[PASSED]
+test\test_phase8\test_main.cpp:419: test_power_menu_b1_turns_ambient_light_off	[PASSED]
+test\test_phase8\test_main.cpp:420: test_power_menu_confirming_current_value_reports_no_state_change	[PASSED]
+test\test_phase8\test_main.cpp:421: test_color_menu_b2_previews_and_b1_confirms_a_preset	[PASSED]
+test\test_phase8\test_main.cpp:422: test_color_menu_reopens_at_the_closest_preset	[PASSED]
+test\test_phase8\test_main.cpp:423: test_color_menu_b3_opens_brightness_without_changing_the_color	[PASSED]
+test\test_phase8\test_main.cpp:424: test_brightness_menu_b2_previews_and_b1_confirms_a_level	[PASSED]
+test\test_phase8\test_main.cpp:425: test_brightness_menu_b3_returns_to_dashboard_without_applying	[PASSED]
+test\test_phase8\test_main.cpp:426: test_brightness_menu_snaps_to_the_nearest_offered_level	[PASSED]
+test\test_phase8\test_main.cpp:427: test_timeout_returns_an_open_menu_to_dashboard_at_15_seconds	[PASSED]
+test\test_phase8\test_main.cpp:428: test_button_interaction_restarts_the_timeout_window	[PASSED]
+test\test_phase8\test_main.cpp:429: test_reset_restores_default_page_and_indices	[PASSED]
+test\test_phase8\test_main.cpp:430: test_dashboard_lines_show_the_sensor_readings_and_light_state	[PASSED]
+test\test_phase8\test_main.cpp:431: test_dashboard_lines_show_placeholders_for_invalid_readings	[PASSED]
+test\test_phase8\test_main.cpp:432: test_dashboard_lines_show_a_valid_absence_of_presence	[PASSED]
+test\test_phase8\test_main.cpp:433: test_reset_confirmation_explains_that_it_clears_network_config	[PASSED]
+test\test_phase8\test_main.cpp:434: test_menus_render_the_preview_values_and_button_legends	[PASSED]
+test\test_phase8\test_main.cpp:435: test_every_menu_page_fits_the_21_column_display_width	[PASSED]
+test\test_phase8\test_main.cpp:436: test_local_color_and_brightness_option_tables_are_well_formed	[PASSED]
+----------------- host:test_phase8 [PASSED] Took 5.41 seconds -----------------
+
+Processing test_protocol in host environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_protocol\test_main.cpp:676: test_topics_and_uuid_helpers	[PASSED]
+test\test_protocol\test_main.cpp:677: test_full_default_state_snapshot	[PASSED]
+test\test_protocol\test_main.cpp:678: test_availability_lwt_and_online_snapshots	[PASSED]
+test\test_protocol\test_main.cpp:679: test_ack_accepted_and_rejected_shapes	[PASSED]
+test\test_protocol\test_main.cpp:680: test_result_success_failure_and_event_shapes	[PASSED]
+test\test_protocol\test_main.cpp:681: test_valid_fan_commands_and_expiry_boundary	[PASSED]
+test\test_protocol\test_main.cpp:682: test_other_or_malformed_commands	[PASSED]
+test\test_protocol\test_main.cpp:683: test_handler_ack_then_result_then_full_state	[PASSED]
+test\test_protocol\test_main.cpp:684: test_success_with_unchanged_power_still_sends_state	[PASSED]
+test\test_protocol\test_main.cpp:685: test_duplicate_message_id_replays_cached_replies_without_execution	[PASSED]
+test\test_protocol\test_main.cpp:686: test_same_command_id_new_message_id_after_success_replays	[PASSED]
+test\test_protocol\test_main.cpp:687: test_rejections_change_nothing_and_use_expected_codes	[PASSED]
+test\test_protocol\test_main.cpp:688: test_gpio_failure_keeps_state_and_reports_failure	[PASSED]
+test\test_protocol\test_main.cpp:689: test_abort_pending_prevents_execution_and_allows_fresh_retry	[PASSED]
+test\test_protocol\test_main.cpp:690: test_recent_cache_is_bounded_to_32	[PASSED]
+---------------- host:test_protocol [PASSED] Took 5.57 seconds ----------------
+
+=================================== SUMMARY ===================================
+Environment    Test           Status    Duration
+-------------  -------------  --------  ------------
+host           test_phase3    PASSED    00:00:05.710
+host           test_phase4    PASSED    00:00:05.911
+host           test_phase7    PASSED    00:00:05.651
+host           test_phase8    PASSED    00:00:05.408
+host           test_protocol  PASSED    00:00:05.568
+================= 93 test cases: 93 succeeded in 00:00:28.247 =================

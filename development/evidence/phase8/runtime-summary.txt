@@ -1,0 +1,35 @@
+Phase 8 verification summary — 2026-12-26 (Windows host, no hardware)
+====================================================================
+pio test -e host
+  93 test cases: 93 succeeded in 00:00:28.247
+  test_phase3  PASSED 00:00:05.710
+  test_phase4  PASSED 00:00:05.911
+  test_phase7  PASSED 00:00:05.651
+  test_phase8  PASSED 00:00:05.408  (27 cases)
+  test_protocol PASSED 00:00:05.568
+  (initial run had 2 test-expectation failures in phase8; fixed in test only, see esp32 dir logs)
+
+pio test -e host -f test_phase8
+  27 test cases: 27 succeeded in 00:00:05.815
+
+pio run -e esp32dev
+  SUCCESS, 319.40 seconds (final build; after adding Adafruit SSD1306 + Adafruit NeoPixel lib deps)
+  RAM:   16.5% (used 53964 bytes from 327680 bytes)
+  Flash: 91.9% (used 1204441 bytes from 1310720 bytes)
+  firmware.bin: 1227632 bytes
+  sha256: 836ECB3E02341F829DE26376126B3B84D38D6A2CB3519CD1531F36DD00F8592B
+  first attempt failed: Adafruit_SSD1306.h not found (dependency not declared), see esp32-build-first-attempt.log
+
+python scripts/validate_outputs.py
+  OK: 26 generated payload(s) validate against 7 protocol schema(s)
+  automation=1, availability=2, command_ack=6, command_result=4, event=9, state=2, telemetry=2
+
+git diff --check
+  exit 0 (only LF/CRLF warnings)
+
+NOT VERIFIED: no ESP32 flashing, serial, physical buttons/LEDs/OLED, sensor readings,
+Wi-Fi/EMQX provision page on phone, or NVS power-loss tests.
+EMQX fix note: host must publish 1883:1883 (not 127.0.0.1:1883:1883). Device ID is
+esp32-main; firmware adds the single device- prefix to clientId. Using
+device-esp32-main in provisioning produces clientId device-device-esp32-main and
+SUBACK 135 for its topics (reproduced with Paho MQTT5).

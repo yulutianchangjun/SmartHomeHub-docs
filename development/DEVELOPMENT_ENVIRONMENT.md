@@ -158,3 +158,9 @@ TZ=Asia/Shanghai
 - **固件**：PlatformIO Core 6.2.0（`E:\DevTools\platformIO\Home\penv\Scripts\pio.exe`），host 66/66、esp32dev SUCCESS（RAM 15.9%、Flash 88.6%）、schema 26 payload 校验通过；新接口头文件与 ESP32 适配已加入，但**未烧录真机**。
 - **GitHub**：`gh` 已登录账号 `yulutianchangjun`（scopes 含 `repo`）；四个公开仓库及 v1.0.0 release 的 URL 记录在 [PHASE7_VERIFICATION.md](PHASE7_VERIFICATION.md)。
 - 真实凭据只保存在本地 `docs/LOCAL_ACCOUNTS.md`（gitignored），本文与仓库均不写入密码/Token/密钥。
+
+## 11. Phase 8：EMQX 局域网端口与 deviceId（2026-12-26 追加）
+
+- **Docker 端口映射**：ESP32 等局域网设备要连本机 EMQX 时，容器 1883 必须发布到宿主机所有接口：`-p 1883:1883`（compose：`ports: ["1883:1883"]`）。**不要**用 `127.0.0.1:1883:1883`，那只会监听宿主机回环，局域网设备无法连接；Windows 防火墙另需放行 TCP 1883 入站。用户本轮已自行把 Docker 改为 `1883:1883`。设备连 EMQX，不连 Spring Boot HTTP 8080。
+- **deviceId 写法**：配网页 Device ID 必须是 `esp32-main`；固件会在 MQTT clientId 前统一加 `device-`，得到的才是 `device-esp32-main`。若把 Device ID 填成 `device-esp32-main`，clientId 会变成双前缀 `device-device-esp32-main`，并按它构造 `smarthome/v1/devices/device-esp32-main/...` 主题，EMQX 按 `esp32-main` 的 ACL 判定即 **SUBACK 135 无权限**（用户日志中 SUBSCRIBE rc=-19）。2026-12-26 用 Paho 复现：该 clientId 订阅规范主题 `smarthome/v1/devices/esp32-main/command` 得 SUBACK 1（QoS1 成功），订阅 device- 双前缀主题得 SUBACK 135。需修改配网 Device ID 或同步调整 EMQX 账号 ACL。
+- **本地账号**：此机 EMQX/MQTT、Dashboard 与登录系统用的明文凭据仍只放 `docs/LOCAL_ACCOUNTS.md`（gitignored），不写入本文件或 Git。

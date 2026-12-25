@@ -1,0 +1,41 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 5 tests
+
+Processing test_phase8 in host environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_phase8\test_main.cpp:410: test_debouncer_accepts_only_a_stable_released_to_pressed_edge	[PASSED]
+test\test_phase8\test_main.cpp:411: test_debouncer_treats_a_pressed_power_on_state_as_already_held	[PASSED]
+test\test_phase8\test_main.cpp:412: test_debouncer_bounce_restarts_the_candidate_window	[PASSED]
+test\test_phase8\test_main.cpp:413: test_dashboard_ignores_b1_and_b2	[PASSED]
+test\test_phase8\test_main.cpp:414: test_b3_cycles_through_all_local_pages_and_back	[PASSED]
+test\test_phase8\test_main.cpp:415: test_reset_confirm_b1_requests_clearing_without_changing_light_state	[PASSED]
+test\test_phase8\test_main.cpp:416: test_reset_confirm_b2_cancels_back_to_dashboard	[PASSED]
+test\test_phase8\test_main.cpp:417: test_reset_confirm_b3_moves_to_power_menu	[PASSED]
+test\test_phase8\test_main.cpp:418: test_power_menu_b2_turns_ambient_light_on	[PASSED]
+test\test_phase8\test_main.cpp:419: test_power_menu_b1_turns_ambient_light_off	[PASSED]
+test\test_phase8\test_main.cpp:420: test_power_menu_confirming_current_value_reports_no_state_change	[PASSED]
+test\test_phase8\test_main.cpp:421: test_color_menu_b2_previews_and_b1_confirms_a_preset	[PASSED]
+test\test_phase8\test_main.cpp:422: test_color_menu_reopens_at_the_closest_preset	[PASSED]
+test\test_phase8\test_main.cpp:423: test_color_menu_b3_opens_brightness_without_changing_the_color	[PASSED]
+test\test_phase8\test_main.cpp:424: test_brightness_menu_b2_previews_and_b1_confirms_a_level	[PASSED]
+test\test_phase8\test_main.cpp:425: test_brightness_menu_b3_returns_to_dashboard_without_applying	[PASSED]
+test\test_phase8\test_main.cpp:426: test_brightness_menu_snaps_to_the_nearest_offered_level	[PASSED]
+test\test_phase8\test_main.cpp:427: test_timeout_returns_an_open_menu_to_dashboard_at_15_seconds	[PASSED]
+test\test_phase8\test_main.cpp:428: test_button_interaction_restarts_the_timeout_window	[PASSED]
+test\test_phase8\test_main.cpp:429: test_reset_restores_default_page_and_indices	[PASSED]
+test\test_phase8\test_main.cpp:430: test_dashboard_lines_show_the_sensor_readings_and_light_state	[PASSED]
+test\test_phase8\test_main.cpp:431: test_dashboard_lines_show_placeholders_for_invalid_readings	[PASSED]
+test\test_phase8\test_main.cpp:432: test_dashboard_lines_show_a_valid_absence_of_presence	[PASSED]
+test\test_phase8\test_main.cpp:433: test_reset_confirmation_explains_that_it_clears_network_config	[PASSED]
+test\test_phase8\test_main.cpp:434: test_menus_render_the_preview_values_and_button_legends	[PASSED]
+test\test_phase8\test_main.cpp:435: test_every_menu_page_fits_the_21_column_display_width	[PASSED]
+test\test_phase8\test_main.cpp:436: test_local_color_and_brightness_option_tables_are_well_formed	[PASSED]
+----------------- host:test_phase8 [PASSED] Took 5.81 seconds -----------------
+
+=================================== SUMMARY ===================================
+Environment    Test         Status    Duration
+-------------  -----------  --------  ------------
+host           test_phase8  PASSED    00:00:05.815
+================= 27 test cases: 27 succeeded in 00:00:05.815 =================

@@ -1,6 +1,6 @@
 # SmartHomeHub · 智能家居控制系统 · 文档索引
 
-> 版本：v2.0（Phase 0–6 的软件范围已交付；另有 2026-12-22 Spring Security 登录认证修复与连接故障修复；2026-12-23 完成「Phase 7 启动前工作」）
+> 版本：v2.1（Phase 0–6 的软件范围已交付；另有 2026-12-22 Spring Security 登录认证修复与连接故障修复；2026-12-23 完成「Phase 7 启动前工作」；2026-12-26 完成 Phase 8 本地面板与 EMQX 局域网排障记录）
 > 硬件对象：一块基于 ESP32-WROOM-32 的智能家居开发板（`esp32-main`）
 > 业务范围：环境监测、远程控制、设备状态、自动化规则（设备本地 / 后端）、告警记录
 
@@ -18,6 +18,7 @@
 - **登录认证修复（2026-12-22）**：新增 `DatabaseUserDetailsService` 将 Spring Security `UserDetailsService` 映射到 `public.sys_user`，Spring Boot 不再生成默认 `user` 内存用户及启动临时密码；后端 22/22 单测、重新打包与真实启动/REST 登录验证通过。修复记录见 [SECURITY_LOGIN_FIX.md](development/SECURITY_LOGIN_FIX.md)；**本机登录账号、EMQX Dashboard 与 MQTT 账号密码只写在不入库的本机 `docs/LOCAL_ACCOUNTS.md`**（已忽略）。
 - **连接故障修复（2026-12-22）**：用户反馈桌面端、移动端都连不上后端。根因之一是 `SecurityConfig` 禁用了 CORS，桌面端 Tauri WebView 的预检因无 Token 被 401 拦下；已启用 `/api/**` 的 CORS（允许 Tauri/Vite 来源，大小写敏感的生产来源显式配置），新增 4 个 CORS 单测，`mvn -q test` **26/26** 通过，重打包并重启 8080 后实测带 Origin 的预检与实际登录/设备请求均成功。**移动端不是 CORS**：地址必须带 `:8080`，模拟器用 `http://10.0.2.2:8080`，同 Wi‑Fi 真机用 `ipconfig` 的 WLAN 2 地址（不是 WSL 的 `172.31.240.1`）。无手机实机验证；记录与证据见 [CONNECTIVITY_FIX.md](development/CONNECTIVITY_FIX.md) 及 [evidence/connectivity_fix](development/evidence/connectivity_fix/)。
 - **Phase 7 启动前工作（2026-12-22 用户追加，2026-12-23 完成软件范围）**：后端 MyBatis-Plus 持久化 + yudao 风格模块目录；`iot_device.sn` 与 `iot_user_device` 绑定、`/devices/bind` 等接口及设备访问隔离；固件本地 SoftAP/串口配网、NVS 持久化与 `IClock`/`INvsStore`/`IWifiLink`/`IMqttTransport`/`IWifiProvisioning` 接口；桌面/移动端 SN 绑定与统一 **SmartHomeHub** 品牌；已发布四个 GitHub 公开仓库与辅助文档仓，均为 `v1.0.0` release：[backend](https://github.com/yulutianchangjun/SmartHomeHub-backend)、[desktop](https://github.com/yulutianchangjun/SmartHomeHub-desktop)、[mobile](https://github.com/yulutianchangjun/SmartHomeHub-mobile)、[hardware](https://github.com/yulutianchangjun/SmartHomeHub-hardware)、[docs](https://github.com/yulutianchangjun/SmartHomeHub-docs)。本轮只做 host/编译与模拟设备 E2E（绑定 35/35，回归 59/59、26/26、30/30）和客户端构建，**无真机烧录/手机实测配网、无本轮 UI 真机点击**。范围、证据与边界见 [PHASE7_VERIFICATION.md](development/PHASE7_VERIFICATION.md)；这不是 DEVELOPMENT_PLAN §9 的完整系统验收。
+- **Phase 8（2026-12-26，用户《当前问题.md》追加）软件范围**：固件新增 B1/B2/B3（GPIO32/33/12）本地面板状态机、SSD1306 128×64 在线离线状态显示、WS2812B（GPIO23）离线氛围灯，以及配网门户预填；host **93/93**、`esp32dev` 构建成功、协议样例校验通过。文档同时明确 EMQX 需 **`1883:1883`**（不能只映射 `127.0.0.1:1883`）及 `deviceId` 配 `esp32-main`（避免 `device-device-esp32-main` 被 ACL 拒绝，SUBACK 135）。**没有真机烧录/串口/实体按键/传感器读数/门户手机实测**。详见 [PHASE8_VERIFICATION.md](development/PHASE8_VERIFICATION.md)。
 
 ## 2. 文档权威性与冲突处理
 
@@ -78,7 +79,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [development/DEVELOPMENT_ENVIRONMENT.md](development/DEVELOPMENT_ENVIRONMENT.md) | 工具链实测、目录约定、依赖版本兼容性、Docker Compose/凭据规范 |
-| [development/DEVELOPMENT_PLAN.md](development/DEVELOPMENT_PLAN.md) | 从 Phase 0 到 Phase 7 的分阶段计划、交付物、退出条件与模块依赖 |
+| [development/DEVELOPMENT_PLAN.md](development/DEVELOPMENT_PLAN.md) | 从 Phase 0 到 Phase 7 的分阶段计划、交付物、退出条件与模块依赖；附 Phase 8 增量注记 |
 | [development/TEST_PLAN.md](development/TEST_PLAN.md) | 测试分层、关键用例、联调矩阵、验收标准 |
 | [development/PHASE2_KICKOFF.md](development/PHASE2_KICKOFF.md) | Phase 2 开工范围、实际采用的默认决定、证据落点 |
 | [development/PHASE2_VERIFICATION.md](development/PHASE2_VERIFICATION.md) | Phase 2 实际验证结果、失败修复、证据 JSON 与未验边界 |
@@ -90,6 +91,7 @@
 | [development/SECURITY_LOGIN_FIX.md](development/SECURITY_LOGIN_FIX.md) | Spring Security UserDetailsService 映射 sys_user、去除默认内存用户、22/22 后端单测与登录验证；本机明文账号说明不入库 |
 | [development/CONNECTIVITY_FIX.md](development/CONNECTIVITY_FIX.md) | 桌面端 CORS 预检修复、26/26 后端单测与真实 CORS 验证；移动端地址说明与边界 |
 | [development/PHASE7_VERIFICATION.md](development/PHASE7_VERIFICATION.md) | Phase 7 启动前工作：MyBatis-Plus/目录重整、SN 绑定与访问隔离、配网/NVS 接口、前端适配与品牌、最终验证和未验边界 |
+| [development/PHASE8_VERIFICATION.md](development/PHASE8_VERIFICATION.md) | Phase 8：B1/B2/B3 本地面板、离线 OLED/WS2812B、配网页预填、EMQX 局域网端口与 deviceId/ACL 排障、host/编译证据与未验边界 |
 
 ## 4. 快速约定（所有文档共同遵守）
 

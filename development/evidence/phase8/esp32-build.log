@@ -1,0 +1,226 @@
+Processing esp32dev (platform: https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Removing unused dependencies...
+Library Manager: Installing adafruit/Adafruit SSD1306 @ ^2.5.16
+Downloading 0% 10% 20% 30%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Adafruit SSD1306@2.5.18 has been installed!
+Library Manager: Resolving dependencies...
+Library Manager: Installing Adafruit GFX Library
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Adafruit GFX Library@2.0.1 has been installed!
+Library Manager: Resolving dependencies...
+Library Manager: Installing Adafruit BusIO
+Downloading 0% 10% 20% 30%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Adafruit BusIO@1.17.4 has been installed!
+Library Manager: Installing adafruit/Adafruit NeoPixel @ ^1.15.2
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Adafruit NeoPixel@1.16.0 has been installed!
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (55.3.313) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.13 
+ - framework-arduinoespressif32-libs @ 5.5.0+sha.a45de8ccca1 
+ - tool-esptoolpy @ 5.6.0 
+ - tool-xtensa-esp-elf-gdb @ 17.1.0+20260402 
+ - toolchain-xtensa-esp-elf @ 14.4.0+20261030
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain+, Compatibility ~ soft
+Found 51 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ArduinoJson @ 7.4.3
+|-- Adafruit SSD1306 @ 2.5.18
+|-- Adafruit NeoPixel @ 1.16.0
+|-- WiFi @ 3.3.13
+|-- app_core
+|-- Adafruit GFX Library @ 2.0.1
+|-- Adafruit BusIO @ 1.17.4
+|-- Wire @ 3.3.13
+|-- SPI @ 3.3.13
+|-- DNSServer @ 3.3.13
+|-- ESP32 Async UDP @ 3.3.13
+|-- WebServer @ 3.3.13
+|-- FS @ 3.3.13
+|-- Networking @ 3.3.13
+|-- wolfMQTT @ 2.2.0
+|-- Preferences @ 3.3.13
+Building in release mode
+Compiling .pio\build\esp32dev\libfe9\Wire\Wire.cpp.o
+Compiling .pio\build\esp32dev\liba79\SPI\SPI.cpp.o
+Compiling .pio\build\esp32dev\lib084\Adafruit BusIO\Adafruit_BusIO_Register.cpp.o
+Compiling .pio\build\esp32dev\lib084\Adafruit BusIO\Adafruit_GenericDevice.cpp.o
+Compiling .pio\build\esp32dev\lib084\Adafruit BusIO\Adafruit_I2CDevice.cpp.o
+Compiling .pio\build\esp32dev\lib084\Adafruit BusIO\Adafruit_SPIDevice.cpp.o
+Compiling .pio\build\esp32dev\lib93f\Adafruit GFX Library\Adafruit_GFX.cpp.o
+Compiling .pio\build\esp32dev\lib93f\Adafruit GFX Library\Adafruit_GrayOLED.cpp.o
+Compiling .pio\build\esp32dev\lib93f\Adafruit GFX Library\Adafruit_SPITFT.cpp.o
+Compiling .pio\build\esp32dev\lib93f\Adafruit GFX Library\glcdfont.c.o
+Compiling .pio\build\esp32dev\libd97\Adafruit SSD1306\Adafruit_SSD1306.cpp.o
+Compiling .pio\build\esp32dev\lib45b\Adafruit NeoPixel\Adafruit_NeoPixel.cpp.o
+Compiling .pio\build\esp32dev\lib45b\Adafruit NeoPixel\Adafruit_Neopixel_RP2.cpp.o
+Compiling .pio\build\esp32dev\lib45b\Adafruit NeoPixel\esp.c.o
+Compiling .pio\build\esp32dev\lib45b\Adafruit NeoPixel\esp8266.c.o
+Compiling .pio\build\esp32dev\lib45b\Adafruit NeoPixel\kendyte_k210.c.o
+Compiling .pio\build\esp32dev\lib45b\Adafruit NeoPixel\psoc6.c.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\AP.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\STA.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFi.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiAP.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiGeneric.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiMulti.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiSTA.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiScan.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\Automation.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\CommandHandler.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ConfigController.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\LocalControl.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\Protocol.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ProvisioningConfig.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ProvisioningSession.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ProvisioningStore.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ReconnectScheduler.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\SensorMath.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\Telemetry.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\TelemetryRuntime.cpp.o
+Compiling .pio\build\esp32dev\libaec\AsyncUDP\AsyncUDP.cpp.o
+Compiling .pio\build\esp32dev\libcfe\DNSServer\DNSServer.cpp.o
+Compiling .pio\build\esp32dev\libb7a\FS\FS.cpp.o
+Compiling .pio\build\esp32dev\libb7a\FS\vfs_api.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkClient.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkEvents.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkInterface.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkManager.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkServer.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkUdp.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\HMACBuilder.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\PBKDF2_HMACBuilder.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\SHA1Builder.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\SHA2Builder.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\SHA3Builder.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\Parsing.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\WebServer.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\detail\mimetable.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\middleware\AuthenticationMiddleware.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\middleware\CorsMiddleware.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\middleware\LoggingMiddleware.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\middleware\MiddlewareChain.cpp.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_client.c.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_packet.c.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_socket.c.o
+Compiling .pio\build\esp32dev\libdc0\Preferences\Preferences.cpp.o
+Compiling .pio\build\esp32dev\src\app\App.cpp.o
+Compiling .pio\build\esp32dev\src\app\AppConfig.cpp.o
+Compiling .pio\build\esp32dev\src\app\AutomationStore.cpp.o
+Compiling .pio\build\esp32dev\src\app\ConfigStore.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32Buttons.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32Clock.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32NvsStore.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32OledDisplay.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32WifiProvisioning.cpp.o
+Compiling .pio\build\esp32dev\src\app\FanControl.cpp.o
+Compiling .pio\build\esp32dev\src\app\MqttTransport.cpp.o
+Compiling .pio\build\esp32dev\src\app\SensorHub.cpp.o
+Compiling .pio\build\esp32dev\src\app\WifiTime.cpp.o
+Compiling .pio\build\esp32dev\src\app\Ws2812AmbientLight.cpp.o
+Compiling .pio\build\esp32dev\src\main.cpp.o
+Building .pio\build\esp32dev\bootloader.bin
+esptool v5.6.0
+Creating ESP32 image...
+Merged 2 ELF sections.
+Successfully created ESP32 image.
+Generating partitions .pio\build\esp32dev\partitions.bin
+Compiling .pio\build\esp32dev\FrameworkArduino\ColorFormat.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\Esp.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\FirmwareMSC.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\FunctionalInterrupt.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\HEXBuilder.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\HWCDC.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\HardwareSerial.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\HashBuilder.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\IPAddress.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\MD5Builder.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\MacAddress.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\Print.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\Stream.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\StreamString.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\StringUtils.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\Tone.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\USB.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\USBCDC.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\USBHost.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\USBMSC.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\WMath.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\WString.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\base64.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\cbuf.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\chip-debug-report.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-adc.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-bt.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-cpu.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-dac.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-gpio.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-hosted.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-i2c-ng.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-i2c-slave.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-i2c.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-ldo.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-ledc.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-log-wrapper.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-matrix.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-misc.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-periman.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-psram.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-rgb-led.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-rmt.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-sigmadelta.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-spi.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-time.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-timer.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-tinyusb.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-touch-ng.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-touch.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\esp32-hal-uart.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\firmware_msc_fat.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\freertos_stats.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\idf_openthread_mpool_wrapper.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\libb64\cdecode.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\libb64\cencode.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\main.cpp.o
+Compiling .pio\build\esp32dev\FrameworkArduino\stdlib_noniso.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\wiring_pulse.c.o
+Compiling .pio\build\esp32dev\FrameworkArduino\wiring_shift.c.o
+Archiving .pio\build\esp32dev\libFrameworkArduino.a
+Indexing .pio\build\esp32dev\libFrameworkArduino.a
+Linking .pio\build\esp32dev\firmware.elf
+Firmware metrics can not be shown. Set the terminal codepage to "utf-8" or "cp65001" on Windows.
+Retrieving maximum program size .pio\build\esp32dev\firmware.elf
+Checking size .pio\build\esp32dev\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  16.5% (used 53964 bytes from 327680 bytes)
+Flash: [========= ]  91.9% (used 1204441 bytes from 1310720 bytes)
+Building .pio\build\esp32dev\firmware.bin
+esptool v5.6.0
+Creating ESP32 image...
+Merged 3 ELF sections.
+Successfully created ESP32 image.
+Creating binary "firmware.factory.bin" with:
+    Offset   | File
+ -  0x1000   | bootloader.bin
+ -  0x8000   | partitions.bin
+ -  0xe000   | boot_app0.bin
+ -  0x10000  | firmware.bin
+Successfully created combined binary image.
+======================== [SUCCESS] Took 319.40 seconds ========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+esp32dev       SUCCESS   00:05:19.403
+========================= 1 succeeded in 00:05:19.403 =========================

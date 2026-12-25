@@ -157,3 +157,5 @@ Phase 3 完成后，UI 只通过 REST/WS 消费环境数据；后端新增测量
 **下一次进入开发的起点**：用户确认 → 确认 Q-07/Docker 可用 → 执行 P2-01；在写任何 Phase 2 业务代码前再次汇报该阶段计划内的 scope/验收基线。
 
 > **2026-12-23 执行注记（与 §9 完整系统验收区分）**：用户另以《Phase 7启动前工作》追加了一轮前置改造并已实现：MyBatis-Plus 持久层与 yudao 风格目录、设备 SN 与 `iot_user_device` 绑定/访问隔离、固件 SoftAP+串口配网/NVS/接口声明、桌面与移动端 SN 绑定入口、统一 SmartHomeHub 品牌、四个 public 仓库及 v1.0.0 release。该轮成果见 [PHASE7_VERIFICATION.md](PHASE7_VERIFICATION.md) 与 [TEST_PLAN.md](TEST_PLAN.md) §8.2（T-P7-01…06）；**它不代表 §9 的 SYS-01…12 全部系统级验收（尤其真机烧录/断电/故障注入）已经通过**，原 §9 仍保留待后续完整联调执行。
+
+> **2026-12-26 Phase 8 增量注记（不代替 §9）**：用户以《当前问题.md》追加本地面板与离线显示需求并已实现固件部分：B3(GPIO12) 循环进入重置 Wi‑Fi 确认 → 氛围灯亮灭 → 颜色 → 亮度，B1 确认/B2 取消或切换，15 s 超时回主界面；SSD1306 离线显示传感器状态，WS2812B 离线可用；配网门户预填当前配置（密码不回显）；并记录 EMQX 必须映射 `1883:1883` 以及 deviceId 用 `esp32-main` 避免双前缀 ACL 拒绝。验证为 host 93/93、ESP32 编译通过与 schema 校验，**没有真机验收**。详见 [PHASE8_VERIFICATION.md](PHASE8_VERIFICATION.md) 与 [TEST_PLAN.md](TEST_PLAN.md) §8.3（T-P8-01…04）。

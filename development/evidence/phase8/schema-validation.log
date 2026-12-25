@@ -1,0 +1,4 @@
+OK: 26 generated payload(s) validate against 7 protocol schema(s) (E:\Demo\school_demo\graduation_thesis\docs\protocol\schemas): automation=1, availability=2, command_ack=6, command_result=4, event=9, state=2, telemetry=2
+Sample files: E:\Demo\school_demo\graduation_thesis\hardware_code\.pio\schema-validation\messages.jsonl, E:\Demo\school_demo\graduation_thesis\hardware_code\.pio\schema-validation\phase3.jsonl, E:\Demo\school_demo\graduation_thesis\hardware_code\.pio\schema-validation\phase4.jsonl
+Covered message types: automation, availability, command_ack, command_result, event, state, telemetry
+

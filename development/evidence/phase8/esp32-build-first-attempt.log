@@ -1,0 +1,136 @@
+Processing esp32dev (platform: https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (55.3.313) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.13 
+ - framework-arduinoespressif32-libs @ 5.5.0+sha.a45de8ccca1 
+ - tool-esptoolpy @ 5.6.0 
+ - tool-xtensa-esp-elf-gdb @ 17.1.0+20260402 
+ - toolchain-xtensa-esp-elf @ 14.4.0+20261030
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain+, Compatibility ~ soft
+Found 47 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ArduinoJson @ 7.4.3
+|-- WiFi @ 3.3.13
+|-- app_core
+|-- Wire @ 3.3.13
+|-- DNSServer @ 3.3.13
+|-- ESP32 Async UDP @ 3.3.13
+|-- WebServer @ 3.3.13
+|-- FS @ 3.3.13
+|-- Networking @ 3.3.13
+|-- wolfMQTT @ 2.2.0
+|-- Preferences @ 3.3.13
+Building in release mode
+Compiling .pio\build\esp32dev\lib7d0\WiFi\AP.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\STA.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFi.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiAP.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiGeneric.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiMulti.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiSTA.cpp.o
+Compiling .pio\build\esp32dev\lib7d0\WiFi\WiFiScan.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\Automation.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\CommandHandler.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ConfigController.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\LocalControl.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\Protocol.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ProvisioningConfig.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ProvisioningSession.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ProvisioningStore.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\ReconnectScheduler.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\SensorMath.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\Telemetry.cpp.o
+Compiling .pio\build\esp32dev\lib54a\app_core\app\TelemetryRuntime.cpp.o
+Compiling .pio\build\esp32dev\libfe9\Wire\Wire.cpp.o
+Compiling .pio\build\esp32dev\libaec\AsyncUDP\AsyncUDP.cpp.o
+Compiling .pio\build\esp32dev\libcfe\DNSServer\DNSServer.cpp.o
+Compiling .pio\build\esp32dev\libb7a\FS\FS.cpp.o
+Compiling .pio\build\esp32dev\libb7a\FS\vfs_api.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkClient.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkEvents.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkInterface.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkManager.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkServer.cpp.o
+Compiling .pio\build\esp32dev\libd91\Network\NetworkUdp.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\HMACBuilder.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\PBKDF2_HMACBuilder.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\SHA1Builder.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\SHA2Builder.cpp.o
+Compiling .pio\build\esp32dev\lib768\Hash\SHA3Builder.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\Parsing.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\WebServer.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\detail\mimetable.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\middleware\AuthenticationMiddleware.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\middleware\CorsMiddleware.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\middleware\LoggingMiddleware.cpp.o
+Compiling .pio\build\esp32dev\libc6d\WebServer\middleware\MiddlewareChain.cpp.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_client.c.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_packet.c.o
+Compiling .pio\build\esp32dev\libf0f\wolfMQTT\mqtt_socket.c.o
+Compiling .pio\build\esp32dev\libdc0\Preferences\Preferences.cpp.o
+Compiling .pio\build\esp32dev\src\app\App.cpp.o
+Compiling .pio\build\esp32dev\src\app\AppConfig.cpp.o
+Compiling .pio\build\esp32dev\src\app\AutomationStore.cpp.o
+Compiling .pio\build\esp32dev\src\app\ConfigStore.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32Buttons.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32Clock.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32NvsStore.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32OledDisplay.cpp.o
+Compiling .pio\build\esp32dev\src\app\Esp32WifiProvisioning.cpp.o
+Compiling .pio\build\esp32dev\src\app\FanControl.cpp.o
+In file included from src/app/Esp32OledDisplay.cpp:1:
+include/app/Esp32OledDisplay.h:3:10: fatal error: Adafruit_SSD1306.h: No such file or directory
+
+**************************************************************************
+* Looking for Adafruit_SSD1306.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:Adafruit_SSD1306.h"
+* Web  > https://registry.platformio.org/search?q=header:Adafruit_SSD1306.h
+*
+**************************************************************************
+
+    3 | #include <Adafruit_SSD1306.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+*** [.pio\build\esp32dev\src\app\Esp32OledDisplay.cpp.o] Error 1
+In file included from src/app/Esp32Buttons.cpp:1:
+include/app/Esp32Buttons.h:23:46: warning: converting to 'app::ButtonDebouncer' from initializer list would use explicit constructor 'app::ButtonDebouncer::ButtonDebouncer(uint32_t)'
+   23 |   std::array<ButtonDebouncer, 3> debouncers_{};
+      |                                              ^
+In file included from include/app/Esp32Buttons.h:7:
+lib/app_core/src/app/LocalControl.hpp:55:12: note: 'app::ButtonDebouncer::ButtonDebouncer(uint32_t)' declared here
+   55 |   explicit ButtonDebouncer(std::uint32_t debounceMs = kLocalButtonDebounceMs);
+      |            ^~~~~~~~~~~~~~~
+include/app/Esp32Buttons.h:23:46: note: in C++11 and above a default constructor can be explicit
+   23 |   std::array<ButtonDebouncer, 3> debouncers_{};
+      |                                              ^
+In file included from include/app/App.h:15,
+                 from src/app/App.cpp:5:
+include/app/Esp32OledDisplay.h:3:10: fatal error: Adafruit_SSD1306.h: No such file or directory
+
+**************************************************************************
+* Looking for Adafruit_SSD1306.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:Adafruit_SSD1306.h"
+* Web  > https://registry.platformio.org/search?q=header:Adafruit_SSD1306.h
+*
+**************************************************************************
+
+    3 | #include <Adafruit_SSD1306.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+*** [.pio\build\esp32dev\src\app\App.cpp.o] Error 1
+========================= [FAILED] Took 172.78 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+esp32dev       FAILED    00:02:52.776
+==================== 1 failed, 0 succeeded in 00:02:52.776 ====================

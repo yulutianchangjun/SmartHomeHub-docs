@@ -286,9 +286,20 @@
 - **T-P7-05 前端绑定**：桌面 `pnpm typecheck`/`pnpm test`（50/50）/`pnpm build`/`tauri build --no-bundle` 通过；Flutter `flutter analyze`（0 issue）/`flutter test`（26/26）/`flutter build apk --debug` 通过；SN 显示/绑定/解绑在两端 UI 中均有入口。无 Android/桌面 UI 实机端到端。
 - **T-P7-06 品牌/打包**：末轮 `desktop` exe 21,865,429 B，`mobile` debug APK 209,876,304 B，均记录 SHA256；四个 public 仓库与 v1.0.0 release 以最终交付说明及仓库 tag 为准。
 
+### 8.3 Phase 8 增量（2026-12-26，用户《当前问题.md》）实测覆盖
+
+以下仅为本轮固件增量与文档排障记录的实测，**不等同于 SYS 真机验收**；未新增线上协议用例：
+
+- **T-P8-01 按键与菜单**（host）：`test_phase8` 覆盖 40 ms 去抖、释放→按下沿、Dashboard → ResetConfirm → PowerMenu → ColorMenu → BrightnessMenu 的 B1/B2/B3 路径、B1 清配网标志、B2 取消、15 s 超时回 Dashboard、亮度/颜色预览与确认、确认后的 state 修改。
+- **T-P8-02 离线显示/氛围灯**（host + 交叉编译）：Dashboard 有/无有效率、presence YES/NO、三页菜单文案（最多 21 列）；`App::serviceLocalPanel` 在主循环联网分支前执行；WS2812B 亮度缩放与去重由适配层编译通过验证。**无实体屏/灯/传感器/真机验证**。
+- **T-P8-03 配网页预填**：`IWifiProvisioning::setFormPrefill` 默认接口与 ESP32 门户模板替换/空密码保留逻辑；配网门户真实浏览器与局域网访问未实测。
+- **T-P8-04 回归/校验**：`pio test -e host` **93/93**（protocol 15 + phase3 15 + phase4 15 + phase7 21 + phase8 27）、`pio run -e esp32dev` SUCCESS（RAM 53,964 B 16.5%、Flash 1,204,441 B 91.9%）、`validate_outputs.py` 26 payload/7 schema OK；证据见 [evidence/phase8](evidence/phase8/host-test.log)。
+- **T-P8-05 排障结论**：EMQX Docker 端口应为 `1883:1883`（不是 `127.0.0.1:1883:1883`）；配网页 Device ID 填 `esp32-main`，避免 `device-device-esp32-main` 的 ACL SUBACK 135（Paho 复现记录见 [PHASE8_VERIFICATION.md](PHASE8_VERIFICATION.md) §1）。用户已确认其本机 Docker 已改为 `1883:1883`；未做真机验证。
+
 ## 9. 修订记录
 
 | 日期 | 版本 | 说明 |
 | --- | --- | --- |
 | 2026-12-21 | 1.0 | Phase 1 测试计划初版：静态检查、台架/协议/命令/遥测/自动化/DB/REST/WS/系统故障验收与 Gate |
 | 2026-12-23 | 1.1-phase7 | 追加用户“Phase 7 启动前工作增量”的 T-P7-01…06 实测覆盖；与 SYS-01…12 完整验收区分 |
+| 2026-12-26 | 1.2-phase8 | 追加 Phase 8 本地面板/离线显示/配网页预填的 T-P8-01…05 host/编译证据与 EMQX 端口/deviceId 排障记录；无真机验收 |
