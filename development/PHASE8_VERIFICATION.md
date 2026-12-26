@@ -22,6 +22,8 @@
 
 原因：固件把 `deviceId` 再拼上 `device-` 前缀作为 clientId，并把它放进 `.../devices/{deviceId}/...` 主题；配网页里把 Device ID 填成了 `device-esp32-main`，于是变成双前缀，EMQX 按 `esp32-main` 的 ACL 拒绝。**正确做法：配网页的 Device ID 填 `esp32-main`**（与文档快速约定一致，规则 `^[a-z0-9][a-z0-9-]{2,31}$`）；生成的 clientId 才是 `device-esp32-main`。若确实要使用其他 deviceId，必须同步调整 EMQX 的认证/ACL 与后端设备 ID。`docs/LOCAL_ACCOUNTS.md`（本机忽略文件）记录本地 MQTT 账号，本文不写明文凭据。本次未改固件的 deviceId 前缀逻辑。
 
+**复核（用户反馈仍显示"授权不匹配"后）**：EMQX 日志最新一次连接仍是 `clientid: device-device-esp32-main`，订阅 `smarthome/v1/devices/device-esp32-main/command`，结果 `source: authorization.no_match config`；`iot_device` 表里的设备 ID 只有 `esp32-main`。同一账号直接探测：错误双前缀 clientId/主题 → SUBACK **135**，`device-esp32-main` + `.../devices/esp32-main/command` → SUBACK **1**。因此不是认证或 EMQX 规则失效，而是板上 **NVS 里保存的旧 Device ID 还没改**；仅重新烧录通常不会覆盖 NVS 配网区。处理：串口 115200 输入 `provision`（或 B3 进入重置确认、B1 确认清除配网配置并进入配网模式），连 `SmartHomeHub-Setup-XXXXXX` 打开 `http://192.168.4.1/`，把 Device ID 从 `device-esp32-main` 改为 **`esp32-main`**（Broker 用户名仍是 `device-esp32-main`），保存并等自动重启。不要通过在 EMQX 里放行 `device-esp32-main` 主题来绕过：后端设备表、发布和订阅仍全部使用 `esp32-main`。重启后串口应打印 `clientId=device-esp32-main`，EMQX 日志不再出现 `authorization.no_match`，客户端列表也能看到设备在线。
+
 ## 2. 固件实现
 
 ### 2.1 按键（原理图确认 B3 为 GPIO12）
